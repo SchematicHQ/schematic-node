@@ -1,6 +1,8 @@
+export type { ApplyDiscountRequestBody } from "./ApplyDiscountRequestBody";
 export type { CountBillingInvoicesRequest } from "./CountBillingInvoicesRequest";
 export type { CountBillingProductsRequest } from "./CountBillingProductsRequest";
 export type { CountCustomersRequest } from "./CountCustomersRequest";
+export type { CountDiscountsRequest } from "./CountDiscountsRequest";
 export type { CreateBillingCustomerRequestBody } from "./CreateBillingCustomerRequestBody";
 export type { CreateBillingPriceRequestBody } from "./CreateBillingPriceRequestBody";
 export type { CreateBillingProductRequestBody } from "./CreateBillingProductRequestBody";
@@ -16,6 +18,7 @@ export type { ListBillingProductsRequest } from "./ListBillingProductsRequest";
 export type { ListCompanyBillingProfilesRequest } from "./ListCompanyBillingProfilesRequest";
 export type { ListCouponsRequest } from "./ListCouponsRequest";
 export type { ListCustomersWithSubscriptionsRequest } from "./ListCustomersWithSubscriptionsRequest";
+export type { ListDiscountsRequest } from "./ListDiscountsRequest";
 export type { ListInvoicesRequest } from "./ListInvoicesRequest";
 export type { ListMetersRequest } from "./ListMetersRequest";
 export type { ListPaymentMethodsRequest } from "./ListPaymentMethodsRequest";

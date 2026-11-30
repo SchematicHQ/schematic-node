@@ -5,8 +5,8 @@ import * as core from "../../core";
 import type * as serializers from "../index";
 
 export const InvoiceLineKind: core.serialization.Schema<serializers.InvoiceLineKind.Raw, Schematic.InvoiceLineKind> =
-    core.serialization.enum_(["adjustment", "purchase", "reconciliation", "subscription", "true_up"]);
+    core.serialization.enum_(["adjustment", "discount", "purchase", "reconciliation", "subscription", "true_up"]);
 
 export declare namespace InvoiceLineKind {
-    export type Raw = "adjustment" | "purchase" | "reconciliation" | "subscription" | "true_up";
+    export type Raw = "adjustment" | "discount" | "purchase" | "reconciliation" | "subscription" | "true_up";
 }

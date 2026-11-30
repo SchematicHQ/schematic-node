@@ -1128,6 +1128,781 @@ describe("BillingClient", () => {
         }).rejects.toThrow(Schematic.InternalServerError);
     });
 
+    test("listDiscounts (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {
+            data: [
+                {
+                    amount_off: 1000000,
+                    applies_to: "base",
+                    archived_at: "2024-01-15T09:30:00Z",
+                    created_at: "2024-01-15T09:30:00Z",
+                    currency: "aed",
+                    description: "description",
+                    duration: "forever",
+                    duration_periods: 1000000,
+                    id: "id",
+                    kind: "fixed",
+                    name: "name",
+                    percent_off: 1.1,
+                    updated_at: "2024-01-15T09:30:00Z",
+                },
+            ],
+            params: { archived: true, limit: 1000000, offset: 1000000, q: "q" },
+        };
+
+        server.mockEndpoint().get("/billing/discounts").respondWith().statusCode(200).jsonBody(rawResponseBody).build();
+
+        const response = await client.billing.listDiscounts({
+            archived: true,
+            q: "q",
+            limit: 1000000,
+            offset: 1000000,
+        });
+        expect(response).toEqual({
+            data: [
+                {
+                    amountOff: 1000000,
+                    appliesTo: "base",
+                    archivedAt: new Date("2024-01-15T09:30:00.000Z"),
+                    createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                    currency: "aed",
+                    description: "description",
+                    duration: "forever",
+                    durationPeriods: 1000000,
+                    id: "id",
+                    kind: "fixed",
+                    name: "name",
+                    percentOff: 1.1,
+                    updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                },
+            ],
+            params: {
+                archived: true,
+                limit: 1000000,
+                offset: 1000000,
+                q: "q",
+            },
+        });
+    });
+
+    test("listDiscounts (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server.mockEndpoint().get("/billing/discounts").respondWith().statusCode(400).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.billing.listDiscounts();
+        }).rejects.toThrow(Schematic.BadRequestError);
+    });
+
+    test("listDiscounts (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server.mockEndpoint().get("/billing/discounts").respondWith().statusCode(401).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.billing.listDiscounts();
+        }).rejects.toThrow(Schematic.UnauthorizedError);
+    });
+
+    test("listDiscounts (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server.mockEndpoint().get("/billing/discounts").respondWith().statusCode(403).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.billing.listDiscounts();
+        }).rejects.toThrow(Schematic.ForbiddenError);
+    });
+
+    test("listDiscounts (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server.mockEndpoint().get("/billing/discounts").respondWith().statusCode(404).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.billing.listDiscounts();
+        }).rejects.toThrow(Schematic.NotFoundError);
+    });
+
+    test("listDiscounts (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server.mockEndpoint().get("/billing/discounts").respondWith().statusCode(500).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.billing.listDiscounts();
+        }).rejects.toThrow(Schematic.InternalServerError);
+    });
+
+    test("createDiscount (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { applies_to: "base", duration: "forever", kind: "fixed", name: "name" };
+        const rawResponseBody = {
+            data: {
+                amount_off: 1000000,
+                applies_to: "base",
+                archived_at: "2024-01-15T09:30:00Z",
+                created_at: "2024-01-15T09:30:00Z",
+                currency: "aed",
+                description: "description",
+                duration: "forever",
+                duration_periods: 1000000,
+                id: "id",
+                kind: "fixed",
+                name: "name",
+                percent_off: 1.1,
+                updated_at: "2024-01-15T09:30:00Z",
+            },
+            params: { key: "value" },
+        };
+
+        server
+            .mockEndpoint()
+            .post("/billing/discounts")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.billing.createDiscount({
+            appliesTo: "base",
+            duration: "forever",
+            kind: "fixed",
+            name: "name",
+        });
+        expect(response).toEqual({
+            data: {
+                amountOff: 1000000,
+                appliesTo: "base",
+                archivedAt: new Date("2024-01-15T09:30:00.000Z"),
+                createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                currency: "aed",
+                description: "description",
+                duration: "forever",
+                durationPeriods: 1000000,
+                id: "id",
+                kind: "fixed",
+                name: "name",
+                percentOff: 1.1,
+                updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+            },
+            params: {
+                key: "value",
+            },
+        });
+    });
+
+    test("createDiscount (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { applies_to: "base", duration: "forever", kind: "fixed", name: "name" };
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/billing/discounts")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.createDiscount({
+                appliesTo: "base",
+                duration: "forever",
+                kind: "fixed",
+                name: "name",
+            });
+        }).rejects.toThrow(Schematic.BadRequestError);
+    });
+
+    test("createDiscount (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { applies_to: "base", duration: "forever", kind: "fixed", name: "name" };
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/billing/discounts")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.createDiscount({
+                appliesTo: "base",
+                duration: "forever",
+                kind: "fixed",
+                name: "name",
+            });
+        }).rejects.toThrow(Schematic.UnauthorizedError);
+    });
+
+    test("createDiscount (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { applies_to: "base", duration: "forever", kind: "fixed", name: "name" };
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/billing/discounts")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.createDiscount({
+                appliesTo: "base",
+                duration: "forever",
+                kind: "fixed",
+                name: "name",
+            });
+        }).rejects.toThrow(Schematic.ForbiddenError);
+    });
+
+    test("createDiscount (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { applies_to: "base", duration: "forever", kind: "fixed", name: "name" };
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/billing/discounts")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.createDiscount({
+                appliesTo: "base",
+                duration: "forever",
+                kind: "fixed",
+                name: "name",
+            });
+        }).rejects.toThrow(Schematic.NotFoundError);
+    });
+
+    test("createDiscount (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { applies_to: "base", duration: "forever", kind: "fixed", name: "name" };
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/billing/discounts")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.createDiscount({
+                appliesTo: "base",
+                duration: "forever",
+                kind: "fixed",
+                name: "name",
+            });
+        }).rejects.toThrow(Schematic.InternalServerError);
+    });
+
+    test("updateDiscount (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { applies_to: "base", duration: "forever", kind: "fixed", name: "name" };
+        const rawResponseBody = {
+            data: {
+                amount_off: 1000000,
+                applies_to: "base",
+                archived_at: "2024-01-15T09:30:00Z",
+                created_at: "2024-01-15T09:30:00Z",
+                currency: "aed",
+                description: "description",
+                duration: "forever",
+                duration_periods: 1000000,
+                id: "id",
+                kind: "fixed",
+                name: "name",
+                percent_off: 1.1,
+                updated_at: "2024-01-15T09:30:00Z",
+            },
+            params: { key: "value" },
+        };
+
+        server
+            .mockEndpoint()
+            .put("/billing/discounts/discount_id")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.billing.updateDiscount("discount_id", {
+            appliesTo: "base",
+            duration: "forever",
+            kind: "fixed",
+            name: "name",
+        });
+        expect(response).toEqual({
+            data: {
+                amountOff: 1000000,
+                appliesTo: "base",
+                archivedAt: new Date("2024-01-15T09:30:00.000Z"),
+                createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                currency: "aed",
+                description: "description",
+                duration: "forever",
+                durationPeriods: 1000000,
+                id: "id",
+                kind: "fixed",
+                name: "name",
+                percentOff: 1.1,
+                updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+            },
+            params: {
+                key: "value",
+            },
+        });
+    });
+
+    test("updateDiscount (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { applies_to: "base", duration: "forever", kind: "fixed", name: "name" };
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .put("/billing/discounts/discount_id")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.updateDiscount("discount_id", {
+                appliesTo: "base",
+                duration: "forever",
+                kind: "fixed",
+                name: "name",
+            });
+        }).rejects.toThrow(Schematic.BadRequestError);
+    });
+
+    test("updateDiscount (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { applies_to: "base", duration: "forever", kind: "fixed", name: "name" };
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .put("/billing/discounts/discount_id")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.updateDiscount("discount_id", {
+                appliesTo: "base",
+                duration: "forever",
+                kind: "fixed",
+                name: "name",
+            });
+        }).rejects.toThrow(Schematic.UnauthorizedError);
+    });
+
+    test("updateDiscount (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { applies_to: "base", duration: "forever", kind: "fixed", name: "name" };
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .put("/billing/discounts/discount_id")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.updateDiscount("discount_id", {
+                appliesTo: "base",
+                duration: "forever",
+                kind: "fixed",
+                name: "name",
+            });
+        }).rejects.toThrow(Schematic.ForbiddenError);
+    });
+
+    test("updateDiscount (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { applies_to: "base", duration: "forever", kind: "fixed", name: "name" };
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .put("/billing/discounts/discount_id")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.updateDiscount("discount_id", {
+                appliesTo: "base",
+                duration: "forever",
+                kind: "fixed",
+                name: "name",
+            });
+        }).rejects.toThrow(Schematic.NotFoundError);
+    });
+
+    test("updateDiscount (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { applies_to: "base", duration: "forever", kind: "fixed", name: "name" };
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .put("/billing/discounts/discount_id")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.updateDiscount("discount_id", {
+                appliesTo: "base",
+                duration: "forever",
+                kind: "fixed",
+                name: "name",
+            });
+        }).rejects.toThrow(Schematic.InternalServerError);
+    });
+
+    test("archiveDiscount (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {
+            data: {
+                amount_off: 1000000,
+                applies_to: "base",
+                archived_at: "2024-01-15T09:30:00Z",
+                created_at: "2024-01-15T09:30:00Z",
+                currency: "aed",
+                description: "description",
+                duration: "forever",
+                duration_periods: 1000000,
+                id: "id",
+                kind: "fixed",
+                name: "name",
+                percent_off: 1.1,
+                updated_at: "2024-01-15T09:30:00Z",
+            },
+            params: { key: "value" },
+        };
+
+        server
+            .mockEndpoint()
+            .post("/billing/discounts/discount_id/archive")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.billing.archiveDiscount("discount_id");
+        expect(response).toEqual({
+            data: {
+                amountOff: 1000000,
+                appliesTo: "base",
+                archivedAt: new Date("2024-01-15T09:30:00.000Z"),
+                createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                currency: "aed",
+                description: "description",
+                duration: "forever",
+                durationPeriods: 1000000,
+                id: "id",
+                kind: "fixed",
+                name: "name",
+                percentOff: 1.1,
+                updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+            },
+            params: {
+                key: "value",
+            },
+        });
+    });
+
+    test("archiveDiscount (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/billing/discounts/discount_id/archive")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.archiveDiscount("discount_id");
+        }).rejects.toThrow(Schematic.BadRequestError);
+    });
+
+    test("archiveDiscount (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/billing/discounts/discount_id/archive")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.archiveDiscount("discount_id");
+        }).rejects.toThrow(Schematic.UnauthorizedError);
+    });
+
+    test("archiveDiscount (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/billing/discounts/discount_id/archive")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.archiveDiscount("discount_id");
+        }).rejects.toThrow(Schematic.ForbiddenError);
+    });
+
+    test("archiveDiscount (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/billing/discounts/discount_id/archive")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.archiveDiscount("discount_id");
+        }).rejects.toThrow(Schematic.NotFoundError);
+    });
+
+    test("archiveDiscount (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/billing/discounts/discount_id/archive")
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.archiveDiscount("discount_id");
+        }).rejects.toThrow(Schematic.InternalServerError);
+    });
+
+    test("countDiscounts (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {
+            data: { count: 1000000 },
+            params: { archived: true, limit: 1000000, offset: 1000000, q: "q" },
+        };
+
+        server
+            .mockEndpoint()
+            .get("/billing/discounts/count")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.billing.countDiscounts({
+            archived: true,
+            q: "q",
+            limit: 1000000,
+            offset: 1000000,
+        });
+        expect(response).toEqual({
+            data: {
+                count: 1000000,
+            },
+            params: {
+                archived: true,
+                limit: 1000000,
+                offset: 1000000,
+                q: "q",
+            },
+        });
+    });
+
+    test("countDiscounts (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .get("/billing/discounts/count")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.countDiscounts();
+        }).rejects.toThrow(Schematic.BadRequestError);
+    });
+
+    test("countDiscounts (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .get("/billing/discounts/count")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.countDiscounts();
+        }).rejects.toThrow(Schematic.UnauthorizedError);
+    });
+
+    test("countDiscounts (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .get("/billing/discounts/count")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.countDiscounts();
+        }).rejects.toThrow(Schematic.ForbiddenError);
+    });
+
+    test("countDiscounts (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .get("/billing/discounts/count")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.countDiscounts();
+        }).rejects.toThrow(Schematic.NotFoundError);
+    });
+
+    test("countDiscounts (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .get("/billing/discounts/count")
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.countDiscounts();
+        }).rejects.toThrow(Schematic.InternalServerError);
+    });
+
     test("listInvoices (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
@@ -5524,6 +6299,18 @@ describe("BillingClient", () => {
                 cancel_at: "2024-01-15T09:30:00Z",
                 company_id: "company_id",
                 currency: "aed",
+                discounts: [
+                    {
+                        applies_to: "base",
+                        company_id: "company_id",
+                        created_at: "2024-01-15T09:30:00Z",
+                        id: "id",
+                        periods_used: 1000000,
+                        starts_at: "2024-01-15T09:30:00Z",
+                        status: "active",
+                        subscription_id: "subscription_id",
+                    },
+                ],
                 id: "id",
                 lines: [
                     {
@@ -5585,6 +6372,18 @@ describe("BillingClient", () => {
                 cancelAt: new Date("2024-01-15T09:30:00.000Z"),
                 companyId: "company_id",
                 currency: "aed",
+                discounts: [
+                    {
+                        appliesTo: "base",
+                        companyId: "company_id",
+                        createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                        id: "id",
+                        periodsUsed: 1000000,
+                        startsAt: new Date("2024-01-15T09:30:00.000Z"),
+                        status: "active",
+                        subscriptionId: "subscription_id",
+                    },
+                ],
                 id: "id",
                 lines: [
                     {
@@ -5724,6 +6523,305 @@ describe("BillingClient", () => {
 
         await expect(async () => {
             return await client.billing.getCompanyNativeSubscription("company_id");
+        }).rejects.toThrow(Schematic.InternalServerError);
+    });
+
+    test("applyCompanyDiscount (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { discount_id: "discount_id" };
+        const rawResponseBody = {
+            data: {
+                applies_to: "base",
+                company_id: "company_id",
+                created_at: "2024-01-15T09:30:00Z",
+                discount: {
+                    amount_off: 1000000,
+                    applies_to: "base",
+                    archived_at: "2024-01-15T09:30:00Z",
+                    created_at: "2024-01-15T09:30:00Z",
+                    currency: "aed",
+                    description: "description",
+                    duration: "forever",
+                    duration_periods: 1000000,
+                    id: "id",
+                    kind: "fixed",
+                    name: "name",
+                    percent_off: 1.1,
+                    updated_at: "2024-01-15T09:30:00Z",
+                },
+                ended_at: "2024-01-15T09:30:00Z",
+                id: "id",
+                periods_used: 1000000,
+                starts_at: "2024-01-15T09:30:00Z",
+                status: "active",
+                subscription_id: "subscription_id",
+            },
+            params: { key: "value" },
+        };
+
+        server
+            .mockEndpoint()
+            .post("/companies/company_id/native-subscription/discounts")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.billing.applyCompanyDiscount("company_id", {
+            discountId: "discount_id",
+        });
+        expect(response).toEqual({
+            data: {
+                appliesTo: "base",
+                companyId: "company_id",
+                createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                discount: {
+                    amountOff: 1000000,
+                    appliesTo: "base",
+                    archivedAt: new Date("2024-01-15T09:30:00.000Z"),
+                    createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                    currency: "aed",
+                    description: "description",
+                    duration: "forever",
+                    durationPeriods: 1000000,
+                    id: "id",
+                    kind: "fixed",
+                    name: "name",
+                    percentOff: 1.1,
+                    updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                },
+                endedAt: new Date("2024-01-15T09:30:00.000Z"),
+                id: "id",
+                periodsUsed: 1000000,
+                startsAt: new Date("2024-01-15T09:30:00.000Z"),
+                status: "active",
+                subscriptionId: "subscription_id",
+            },
+            params: {
+                key: "value",
+            },
+        });
+    });
+
+    test("applyCompanyDiscount (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { discount_id: "discount_id" };
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/companies/company_id/native-subscription/discounts")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.applyCompanyDiscount("company_id", {
+                discountId: "discount_id",
+            });
+        }).rejects.toThrow(Schematic.BadRequestError);
+    });
+
+    test("applyCompanyDiscount (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { discount_id: "discount_id" };
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/companies/company_id/native-subscription/discounts")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.applyCompanyDiscount("company_id", {
+                discountId: "discount_id",
+            });
+        }).rejects.toThrow(Schematic.UnauthorizedError);
+    });
+
+    test("applyCompanyDiscount (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { discount_id: "discount_id" };
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/companies/company_id/native-subscription/discounts")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.applyCompanyDiscount("company_id", {
+                discountId: "discount_id",
+            });
+        }).rejects.toThrow(Schematic.ForbiddenError);
+    });
+
+    test("applyCompanyDiscount (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { discount_id: "discount_id" };
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/companies/company_id/native-subscription/discounts")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.applyCompanyDiscount("company_id", {
+                discountId: "discount_id",
+            });
+        }).rejects.toThrow(Schematic.NotFoundError);
+    });
+
+    test("applyCompanyDiscount (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { discount_id: "discount_id" };
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/companies/company_id/native-subscription/discounts")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.applyCompanyDiscount("company_id", {
+                discountId: "discount_id",
+            });
+        }).rejects.toThrow(Schematic.InternalServerError);
+    });
+
+    test("endAppliedDiscount (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        server
+            .mockEndpoint()
+            .post("/companies/company_id/native-subscription/discounts/applied_discount_id/end")
+            .respondWith()
+            .statusCode(200)
+            .build();
+
+        const response = await client.billing.endAppliedDiscount("company_id", "applied_discount_id");
+        expect(response).toEqual(undefined);
+    });
+
+    test("endAppliedDiscount (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/companies/company_id/native-subscription/discounts/applied_discount_id/end")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.endAppliedDiscount("company_id", "applied_discount_id");
+        }).rejects.toThrow(Schematic.BadRequestError);
+    });
+
+    test("endAppliedDiscount (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/companies/company_id/native-subscription/discounts/applied_discount_id/end")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.endAppliedDiscount("company_id", "applied_discount_id");
+        }).rejects.toThrow(Schematic.UnauthorizedError);
+    });
+
+    test("endAppliedDiscount (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/companies/company_id/native-subscription/discounts/applied_discount_id/end")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.endAppliedDiscount("company_id", "applied_discount_id");
+        }).rejects.toThrow(Schematic.ForbiddenError);
+    });
+
+    test("endAppliedDiscount (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/companies/company_id/native-subscription/discounts/applied_discount_id/end")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.endAppliedDiscount("company_id", "applied_discount_id");
+        }).rejects.toThrow(Schematic.NotFoundError);
+    });
+
+    test("endAppliedDiscount (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/companies/company_id/native-subscription/discounts/applied_discount_id/end")
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.endAppliedDiscount("company_id", "applied_discount_id");
         }).rejects.toThrow(Schematic.InternalServerError);
     });
 

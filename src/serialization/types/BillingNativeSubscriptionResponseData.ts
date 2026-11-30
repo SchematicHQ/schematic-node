@@ -3,6 +3,7 @@
 import type * as Schematic from "../../api/index";
 import * as core from "../../core";
 import type * as serializers from "../index";
+import { BillingAppliedDiscountResponseData } from "./BillingAppliedDiscountResponseData";
 import { BillingInvoiceTermsResponseData } from "./BillingInvoiceTermsResponseData";
 import { BillingNativeSubscriptionChangeResponseData } from "./BillingNativeSubscriptionChangeResponseData";
 import { BillingNativeSubscriptionLineResponseData } from "./BillingNativeSubscriptionLineResponseData";
@@ -19,6 +20,7 @@ export const BillingNativeSubscriptionResponseData: core.serialization.ObjectSch
     cancelAt: core.serialization.property("cancel_at", core.serialization.date().optional()),
     companyId: core.serialization.property("company_id", core.serialization.string()),
     currency: Currency,
+    discounts: core.serialization.list(BillingAppliedDiscountResponseData),
     id: core.serialization.string(),
     lines: core.serialization.list(BillingNativeSubscriptionLineResponseData),
     periodEnd: core.serialization.property("period_end", core.serialization.date()),
@@ -41,6 +43,7 @@ export declare namespace BillingNativeSubscriptionResponseData {
         cancel_at?: string | null;
         company_id: string;
         currency: Currency.Raw;
+        discounts: BillingAppliedDiscountResponseData.Raw[];
         id: string;
         lines: BillingNativeSubscriptionLineResponseData.Raw[];
         period_end: string;

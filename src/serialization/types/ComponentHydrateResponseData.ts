@@ -4,6 +4,7 @@ import type * as Schematic from "../../api/index";
 import * as core from "../../core";
 import type * as serializers from "../index";
 import { BillingCreditBundleView } from "./BillingCreditBundleView";
+import { CatalogCustomCreditAmountResponseData } from "./CatalogCustomCreditAmountResponseData";
 import { CheckoutFieldWithValue } from "./CheckoutFieldWithValue";
 import { CompanyDetailResponseData } from "./CompanyDetailResponseData";
 import { CompanyPlanDetailResponseData } from "./CompanyPlanDetailResponseData";
@@ -44,6 +45,10 @@ export const ComponentHydrateResponseData: core.serialization.ObjectSchema<
     customCheckoutFields: core.serialization.property(
         "custom_checkout_fields",
         core.serialization.list(CheckoutFieldWithValue),
+    ),
+    customCreditAmounts: core.serialization.property(
+        "custom_credit_amounts",
+        core.serialization.list(CatalogCustomCreditAmountResponseData),
     ),
     defaultPlan: core.serialization.property("default_plan", PlanDetailResponseData.optional()),
     displaySettings: core.serialization.property("display_settings", ComponentDisplaySettings),
@@ -88,6 +93,7 @@ export declare namespace ComponentHydrateResponseData {
         credit_bundles: BillingCreditBundleView.Raw[];
         credit_grants: CreditCompanyGrantView.Raw[];
         custom_checkout_fields: CheckoutFieldWithValue.Raw[];
+        custom_credit_amounts: CatalogCustomCreditAmountResponseData.Raw[];
         default_plan?: PlanDetailResponseData.Raw | null;
         display_settings: ComponentDisplaySettings.Raw;
         feature_usage?: FeatureUsageDetailResponseData.Raw | null;

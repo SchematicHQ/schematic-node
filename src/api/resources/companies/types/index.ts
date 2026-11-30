@@ -31,6 +31,8 @@ export * from "./GetCompanyBillingEntityParams";
 export * from "./GetCompanyBillingEntityResponse";
 export * from "./GetCompanyInferenceCostParams";
 export * from "./GetCompanyInferenceCostResponse";
+export * from "./GetCompanyInferenceUsageParams";
+export * from "./GetCompanyInferenceUsageResponse";
 export * from "./GetCompanyResponse";
 export * from "./GetEntityTraitDefinitionResponse";
 export * from "./GetEntityTraitDefinitionUsageResponse";

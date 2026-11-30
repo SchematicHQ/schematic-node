@@ -11,6 +11,8 @@ export interface ChangeSubscriptionInternalRequestBody {
     creditBundles: Schematic.UpdateCreditBundleRequestBody[];
     /** ISO 4217 currency this cart is being built in. Prices are still selected by id; this records the intent, and a cart that prices in another currency is reported as a problem. */
     currency?: Schematic.Currency;
+    /** Credits bought in a custom amount, each under a catalog's custom credit amount rule for that credit type. */
+    customCreditAmounts: Schematic.UpdateCustomCreditAmountRequestBody[];
     customFieldValues: Schematic.CheckoutFieldValue[];
     newPlanId: string;
     newPriceId: string;

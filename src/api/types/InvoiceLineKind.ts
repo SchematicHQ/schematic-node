@@ -2,6 +2,7 @@
 
 export const InvoiceLineKind = {
     Adjustment: "adjustment",
+    Discount: "discount",
     Purchase: "purchase",
     Reconciliation: "reconciliation",
     Subscription: "subscription",

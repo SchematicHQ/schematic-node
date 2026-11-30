@@ -6,6 +6,8 @@ export interface PublicCatalogResponseData {
     addOns: Schematic.CatalogPlanResponseData[];
     capabilities: Schematic.CatalogCapabilitiesResponseData;
     creditBundles: Schematic.CatalogCreditBundleResponseData[];
+    /** Credit types a buyer may purchase in any amount between the minimum and maximum, priced per credit. */
+    customCreditAmounts: Schematic.CatalogCustomCreditAmountResponseData[];
     /** Present when the catalog offers a custom plan; absent when custom plans are hidden. */
     customPlanCta?: Schematic.CatalogCustomPlanCtaResponseData;
     /** ISO 4217 currency of every top-level price slot; currency_prices carries the others. */

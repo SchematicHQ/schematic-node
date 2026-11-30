@@ -8,6 +8,7 @@ import { Currency } from "./Currency";
 import { UpdateAddOnRequestBody } from "./UpdateAddOnRequestBody";
 import { UpdateAutoTopupOverrideRequestBody } from "./UpdateAutoTopupOverrideRequestBody";
 import { UpdateCreditBundleRequestBody } from "./UpdateCreditBundleRequestBody";
+import { UpdateCustomCreditAmountRequestBody } from "./UpdateCustomCreditAmountRequestBody";
 import { UpdatePayInAdvanceRequestBody } from "./UpdatePayInAdvanceRequestBody";
 
 export const ChangeSubscriptionInternalRequestBody: core.serialization.ObjectSchema<
@@ -27,6 +28,10 @@ export const ChangeSubscriptionInternalRequestBody: core.serialization.ObjectSch
         core.serialization.list(UpdateCreditBundleRequestBody),
     ),
     currency: Currency.optional(),
+    customCreditAmounts: core.serialization.property(
+        "custom_credit_amounts",
+        core.serialization.list(UpdateCustomCreditAmountRequestBody),
+    ),
     customFieldValues: core.serialization.property("custom_field_values", core.serialization.list(CheckoutFieldValue)),
     newPlanId: core.serialization.property("new_plan_id", core.serialization.string()),
     newPriceId: core.serialization.property("new_price_id", core.serialization.string()),
@@ -46,6 +51,7 @@ export declare namespace ChangeSubscriptionInternalRequestBody {
         coupon_external_id?: string | null;
         credit_bundles: UpdateCreditBundleRequestBody.Raw[];
         currency?: Currency.Raw | null;
+        custom_credit_amounts: UpdateCustomCreditAmountRequestBody.Raw[];
         custom_field_values: CheckoutFieldValue.Raw[];
         new_plan_id: string;
         new_price_id: string;

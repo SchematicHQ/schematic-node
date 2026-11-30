@@ -1,3 +1,4 @@
+export { ApplyDiscountRequestBody } from "./ApplyDiscountRequestBody";
 export { CreateBillingCustomerRequestBody } from "./CreateBillingCustomerRequestBody";
 export { CreateBillingPriceRequestBody } from "./CreateBillingPriceRequestBody";
 export { CreateBillingProductRequestBody } from "./CreateBillingProductRequestBody";

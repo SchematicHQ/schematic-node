@@ -3,6 +3,12 @@
 export interface ZuoraIntegrationConfig {
     /** REST endpoint of the connected Zuora tenant, such as https://rest.zuora.com */
     baseUrl?: string;
+    /** The callout signing secret's first three characters followed by ten asterisks; absent when no secret is set */
+    calloutSigningSecretMasked?: string;
+    /** When the callout signing secret was last set; absent when no secret is set */
+    calloutSigningSecretSetAt?: Date;
     /** OAuth client ID Schematic uses to authenticate with the Zuora tenant */
     clientId?: string;
+    /** Whether a callout signing secret is set. The secret itself is never returned. */
+    hasCalloutSigningSecret: boolean;
 }

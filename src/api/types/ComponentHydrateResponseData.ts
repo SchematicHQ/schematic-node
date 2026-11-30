@@ -14,6 +14,7 @@ export interface ComponentHydrateResponseData {
     creditBundles: Schematic.BillingCreditBundleView[];
     creditGrants: Schematic.CreditCompanyGrantView[];
     customCheckoutFields: Schematic.CheckoutFieldWithValue[];
+    customCreditAmounts: Schematic.CatalogCustomCreditAmountResponseData[];
     defaultPlan?: Schematic.PlanDetailResponseData;
     displaySettings: Schematic.ComponentDisplaySettings;
     featureUsage?: Schematic.FeatureUsageDetailResponseData;

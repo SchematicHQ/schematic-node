@@ -3,6 +3,7 @@
 import type * as Schematic from "../../api/index";
 import * as core from "../../core";
 import type * as serializers from "../index";
+import { CatalogConfigCustomCreditAmountResponseData } from "./CatalogConfigCustomCreditAmountResponseData";
 import { CatalogConfigOrderedBundleResponseData } from "./CatalogConfigOrderedBundleResponseData";
 import { CatalogConfigOrderedPlanResponseData } from "./CatalogConfigOrderedPlanResponseData";
 import { PlanGroupPlanDetailResponseData } from "./PlanGroupPlanDetailResponseData";
@@ -12,6 +13,10 @@ export const CatalogConfigurationResponseData: core.serialization.ObjectSchema<
     Schematic.CatalogConfigurationResponseData
 > = core.serialization.object({
     addOns: core.serialization.property("add_ons", core.serialization.list(PlanGroupPlanDetailResponseData)),
+    customCreditAmounts: core.serialization.property(
+        "custom_credit_amounts",
+        core.serialization.list(CatalogConfigCustomCreditAmountResponseData),
+    ),
     customPlanCtaText: core.serialization.property("custom_plan_cta_text", core.serialization.string().optional()),
     customPlanCtaUrl: core.serialization.property("custom_plan_cta_url", core.serialization.string().optional()),
     customPlanId: core.serialization.property("custom_plan_id", core.serialization.string().optional()),
@@ -37,6 +42,7 @@ export const CatalogConfigurationResponseData: core.serialization.ObjectSchema<
 export declare namespace CatalogConfigurationResponseData {
     export interface Raw {
         add_ons: PlanGroupPlanDetailResponseData.Raw[];
+        custom_credit_amounts: CatalogConfigCustomCreditAmountResponseData.Raw[];
         custom_plan_cta_text?: string | null;
         custom_plan_cta_url?: string | null;
         custom_plan_id?: string | null;

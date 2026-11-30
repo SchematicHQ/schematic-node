@@ -7,6 +7,8 @@ import type * as Schematic from "../../../../index";
  *     {}
  */
 export interface UpdateCatalogConfigurationRequestBody {
+    /** Credit types buyers may purchase in any amount, one entry per credit type, replacing the request environment's rules. An empty list turns the rule off. */
+    customCreditAmounts?: Schematic.CatalogCustomCreditAmount[];
     customPlanCtaText?: string;
     customPlanCtaUrl?: string;
     customPlanId?: string;

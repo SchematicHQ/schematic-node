@@ -13,6 +13,7 @@ describe("CheckoutClient", () => {
             auto_topup_overrides: [{ plan_credit_grant_id: "plan_credit_grant_id" }],
             company_id: "company_id",
             credit_bundles: [{ bundle_id: "bundle_id", quantity: 1000000 }],
+            custom_credit_amounts: [{ catalog_id: "catalog_id", credit_id: "credit_id", quantity: 1000000 }],
             custom_field_values: [{ id: "id", value: "value" }],
             new_plan_id: "new_plan_id",
             new_price_id: "new_price_id",
@@ -78,6 +79,13 @@ describe("CheckoutClient", () => {
             creditBundles: [
                 {
                     bundleId: "bundle_id",
+                    quantity: 1000000,
+                },
+            ],
+            customCreditAmounts: [
+                {
+                    catalogId: "catalog_id",
+                    creditId: "credit_id",
                     quantity: 1000000,
                 },
             ],
@@ -153,6 +161,10 @@ describe("CheckoutClient", () => {
                 { bundle_id: "bundle_id", quantity: 1000000 },
                 { bundle_id: "bundle_id", quantity: 1000000 },
             ],
+            custom_credit_amounts: [
+                { catalog_id: "catalog_id", credit_id: "credit_id", quantity: 1000000 },
+                { catalog_id: "catalog_id", credit_id: "credit_id", quantity: 1000000 },
+            ],
             custom_field_values: [
                 { id: "id", value: "value" },
                 { id: "id", value: "value" },
@@ -207,6 +219,18 @@ describe("CheckoutClient", () => {
                         quantity: 1000000,
                     },
                 ],
+                customCreditAmounts: [
+                    {
+                        catalogId: "catalog_id",
+                        creditId: "credit_id",
+                        quantity: 1000000,
+                    },
+                    {
+                        catalogId: "catalog_id",
+                        creditId: "credit_id",
+                        quantity: 1000000,
+                    },
+                ],
                 customFieldValues: [
                     {
                         id: "id",
@@ -250,6 +274,10 @@ describe("CheckoutClient", () => {
             credit_bundles: [
                 { bundle_id: "bundle_id", quantity: 1000000 },
                 { bundle_id: "bundle_id", quantity: 1000000 },
+            ],
+            custom_credit_amounts: [
+                { catalog_id: "catalog_id", credit_id: "credit_id", quantity: 1000000 },
+                { catalog_id: "catalog_id", credit_id: "credit_id", quantity: 1000000 },
             ],
             custom_field_values: [
                 { id: "id", value: "value" },
@@ -305,6 +333,18 @@ describe("CheckoutClient", () => {
                         quantity: 1000000,
                     },
                 ],
+                customCreditAmounts: [
+                    {
+                        catalogId: "catalog_id",
+                        creditId: "credit_id",
+                        quantity: 1000000,
+                    },
+                    {
+                        catalogId: "catalog_id",
+                        creditId: "credit_id",
+                        quantity: 1000000,
+                    },
+                ],
                 customFieldValues: [
                     {
                         id: "id",
@@ -348,6 +388,10 @@ describe("CheckoutClient", () => {
             credit_bundles: [
                 { bundle_id: "bundle_id", quantity: 1000000 },
                 { bundle_id: "bundle_id", quantity: 1000000 },
+            ],
+            custom_credit_amounts: [
+                { catalog_id: "catalog_id", credit_id: "credit_id", quantity: 1000000 },
+                { catalog_id: "catalog_id", credit_id: "credit_id", quantity: 1000000 },
             ],
             custom_field_values: [
                 { id: "id", value: "value" },
@@ -403,6 +447,18 @@ describe("CheckoutClient", () => {
                         quantity: 1000000,
                     },
                 ],
+                customCreditAmounts: [
+                    {
+                        catalogId: "catalog_id",
+                        creditId: "credit_id",
+                        quantity: 1000000,
+                    },
+                    {
+                        catalogId: "catalog_id",
+                        creditId: "credit_id",
+                        quantity: 1000000,
+                    },
+                ],
                 customFieldValues: [
                     {
                         id: "id",
@@ -446,6 +502,10 @@ describe("CheckoutClient", () => {
             credit_bundles: [
                 { bundle_id: "bundle_id", quantity: 1000000 },
                 { bundle_id: "bundle_id", quantity: 1000000 },
+            ],
+            custom_credit_amounts: [
+                { catalog_id: "catalog_id", credit_id: "credit_id", quantity: 1000000 },
+                { catalog_id: "catalog_id", credit_id: "credit_id", quantity: 1000000 },
             ],
             custom_field_values: [
                 { id: "id", value: "value" },
@@ -501,6 +561,18 @@ describe("CheckoutClient", () => {
                         quantity: 1000000,
                     },
                 ],
+                customCreditAmounts: [
+                    {
+                        catalogId: "catalog_id",
+                        creditId: "credit_id",
+                        quantity: 1000000,
+                    },
+                    {
+                        catalogId: "catalog_id",
+                        creditId: "credit_id",
+                        quantity: 1000000,
+                    },
+                ],
                 customFieldValues: [
                     {
                         id: "id",
@@ -544,6 +616,10 @@ describe("CheckoutClient", () => {
             credit_bundles: [
                 { bundle_id: "bundle_id", quantity: 1000000 },
                 { bundle_id: "bundle_id", quantity: 1000000 },
+            ],
+            custom_credit_amounts: [
+                { catalog_id: "catalog_id", credit_id: "credit_id", quantity: 1000000 },
+                { catalog_id: "catalog_id", credit_id: "credit_id", quantity: 1000000 },
             ],
             custom_field_values: [
                 { id: "id", value: "value" },
@@ -596,6 +672,18 @@ describe("CheckoutClient", () => {
                     },
                     {
                         bundleId: "bundle_id",
+                        quantity: 1000000,
+                    },
+                ],
+                customCreditAmounts: [
+                    {
+                        catalogId: "catalog_id",
+                        creditId: "credit_id",
+                        quantity: 1000000,
+                    },
+                    {
+                        catalogId: "catalog_id",
+                        creditId: "credit_id",
                         quantity: 1000000,
                     },
                 ],
@@ -3102,6 +3190,7 @@ describe("CheckoutClient", () => {
             auto_topup_overrides: [{ plan_credit_grant_id: "plan_credit_grant_id" }],
             company_id: "company_id",
             credit_bundles: [{ bundle_id: "bundle_id", quantity: 1000000 }],
+            custom_credit_amounts: [{ catalog_id: "catalog_id", credit_id: "credit_id", quantity: 1000000 }],
             custom_field_values: [{ id: "id", value: "value" }],
             new_plan_id: "new_plan_id",
             new_price_id: "new_price_id",
@@ -3209,6 +3298,13 @@ describe("CheckoutClient", () => {
             creditBundles: [
                 {
                     bundleId: "bundle_id",
+                    quantity: 1000000,
+                },
+            ],
+            customCreditAmounts: [
+                {
+                    catalogId: "catalog_id",
+                    creditId: "credit_id",
                     quantity: 1000000,
                 },
             ],
@@ -3334,6 +3430,10 @@ describe("CheckoutClient", () => {
                 { bundle_id: "bundle_id", quantity: 1000000 },
                 { bundle_id: "bundle_id", quantity: 1000000 },
             ],
+            custom_credit_amounts: [
+                { catalog_id: "catalog_id", credit_id: "credit_id", quantity: 1000000 },
+                { catalog_id: "catalog_id", credit_id: "credit_id", quantity: 1000000 },
+            ],
             custom_field_values: [
                 { id: "id", value: "value" },
                 { id: "id", value: "value" },
@@ -3388,6 +3488,18 @@ describe("CheckoutClient", () => {
                         quantity: 1000000,
                     },
                 ],
+                customCreditAmounts: [
+                    {
+                        catalogId: "catalog_id",
+                        creditId: "credit_id",
+                        quantity: 1000000,
+                    },
+                    {
+                        catalogId: "catalog_id",
+                        creditId: "credit_id",
+                        quantity: 1000000,
+                    },
+                ],
                 customFieldValues: [
                     {
                         id: "id",
@@ -3431,6 +3543,10 @@ describe("CheckoutClient", () => {
             credit_bundles: [
                 { bundle_id: "bundle_id", quantity: 1000000 },
                 { bundle_id: "bundle_id", quantity: 1000000 },
+            ],
+            custom_credit_amounts: [
+                { catalog_id: "catalog_id", credit_id: "credit_id", quantity: 1000000 },
+                { catalog_id: "catalog_id", credit_id: "credit_id", quantity: 1000000 },
             ],
             custom_field_values: [
                 { id: "id", value: "value" },
@@ -3486,6 +3602,18 @@ describe("CheckoutClient", () => {
                         quantity: 1000000,
                     },
                 ],
+                customCreditAmounts: [
+                    {
+                        catalogId: "catalog_id",
+                        creditId: "credit_id",
+                        quantity: 1000000,
+                    },
+                    {
+                        catalogId: "catalog_id",
+                        creditId: "credit_id",
+                        quantity: 1000000,
+                    },
+                ],
                 customFieldValues: [
                     {
                         id: "id",
@@ -3529,6 +3657,10 @@ describe("CheckoutClient", () => {
             credit_bundles: [
                 { bundle_id: "bundle_id", quantity: 1000000 },
                 { bundle_id: "bundle_id", quantity: 1000000 },
+            ],
+            custom_credit_amounts: [
+                { catalog_id: "catalog_id", credit_id: "credit_id", quantity: 1000000 },
+                { catalog_id: "catalog_id", credit_id: "credit_id", quantity: 1000000 },
             ],
             custom_field_values: [
                 { id: "id", value: "value" },
@@ -3584,6 +3716,18 @@ describe("CheckoutClient", () => {
                         quantity: 1000000,
                     },
                 ],
+                customCreditAmounts: [
+                    {
+                        catalogId: "catalog_id",
+                        creditId: "credit_id",
+                        quantity: 1000000,
+                    },
+                    {
+                        catalogId: "catalog_id",
+                        creditId: "credit_id",
+                        quantity: 1000000,
+                    },
+                ],
                 customFieldValues: [
                     {
                         id: "id",
@@ -3627,6 +3771,10 @@ describe("CheckoutClient", () => {
             credit_bundles: [
                 { bundle_id: "bundle_id", quantity: 1000000 },
                 { bundle_id: "bundle_id", quantity: 1000000 },
+            ],
+            custom_credit_amounts: [
+                { catalog_id: "catalog_id", credit_id: "credit_id", quantity: 1000000 },
+                { catalog_id: "catalog_id", credit_id: "credit_id", quantity: 1000000 },
             ],
             custom_field_values: [
                 { id: "id", value: "value" },
@@ -3682,6 +3830,18 @@ describe("CheckoutClient", () => {
                         quantity: 1000000,
                     },
                 ],
+                customCreditAmounts: [
+                    {
+                        catalogId: "catalog_id",
+                        creditId: "credit_id",
+                        quantity: 1000000,
+                    },
+                    {
+                        catalogId: "catalog_id",
+                        creditId: "credit_id",
+                        quantity: 1000000,
+                    },
+                ],
                 customFieldValues: [
                     {
                         id: "id",
@@ -3725,6 +3885,10 @@ describe("CheckoutClient", () => {
             credit_bundles: [
                 { bundle_id: "bundle_id", quantity: 1000000 },
                 { bundle_id: "bundle_id", quantity: 1000000 },
+            ],
+            custom_credit_amounts: [
+                { catalog_id: "catalog_id", credit_id: "credit_id", quantity: 1000000 },
+                { catalog_id: "catalog_id", credit_id: "credit_id", quantity: 1000000 },
             ],
             custom_field_values: [
                 { id: "id", value: "value" },
@@ -3777,6 +3941,18 @@ describe("CheckoutClient", () => {
                     },
                     {
                         bundleId: "bundle_id",
+                        quantity: 1000000,
+                    },
+                ],
+                customCreditAmounts: [
+                    {
+                        catalogId: "catalog_id",
+                        creditId: "credit_id",
+                        quantity: 1000000,
+                    },
+                    {
+                        catalogId: "catalog_id",
+                        creditId: "credit_id",
                         quantity: 1000000,
                     },
                 ],
