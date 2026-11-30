@@ -11,6 +11,7 @@ export type { GetActiveCompanySubscriptionRequest } from "./GetActiveCompanySubs
 export type { GetBillingEntityChildSubscriptionsRequest } from "./GetBillingEntityChildSubscriptionsRequest";
 export type { GetCompanyBillingEntityRequest } from "./GetCompanyBillingEntityRequest";
 export type { GetCompanyInferenceCostRequest } from "./GetCompanyInferenceCostRequest";
+export type { GetCompanyInferenceUsageRequest } from "./GetCompanyInferenceUsageRequest";
 export type { GetEntityTraitValuesRequest } from "./GetEntityTraitValuesRequest";
 export type { GetOrCreateCompanyMembershipRequestBody } from "./GetOrCreateCompanyMembershipRequestBody";
 export type { ListCompaniesRequest } from "./ListCompaniesRequest";

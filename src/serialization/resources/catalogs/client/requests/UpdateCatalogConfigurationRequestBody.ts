@@ -5,11 +5,16 @@ import * as core from "../../../../../core";
 import type * as serializers from "../../../../index";
 import { CatalogConfigOrderedBundle } from "../../../../types/CatalogConfigOrderedBundle";
 import { CatalogConfigOrderedPlan } from "../../../../types/CatalogConfigOrderedPlan";
+import { CatalogCustomCreditAmount } from "../../../../types/CatalogCustomCreditAmount";
 
 export const UpdateCatalogConfigurationRequestBody: core.serialization.Schema<
     serializers.UpdateCatalogConfigurationRequestBody.Raw,
     Schematic.UpdateCatalogConfigurationRequestBody
 > = core.serialization.object({
+    customCreditAmounts: core.serialization.property(
+        "custom_credit_amounts",
+        core.serialization.list(CatalogCustomCreditAmount).optional(),
+    ),
     customPlanCtaText: core.serialization.property("custom_plan_cta_text", core.serialization.string().optional()),
     customPlanCtaUrl: core.serialization.property("custom_plan_cta_url", core.serialization.string().optional()),
     customPlanId: core.serialization.property("custom_plan_id", core.serialization.string().optional()),
@@ -33,6 +38,7 @@ export const UpdateCatalogConfigurationRequestBody: core.serialization.Schema<
 
 export declare namespace UpdateCatalogConfigurationRequestBody {
     export interface Raw {
+        custom_credit_amounts?: CatalogCustomCreditAmount.Raw[] | null;
         custom_plan_cta_text?: string | null;
         custom_plan_cta_url?: string | null;
         custom_plan_id?: string | null;

@@ -10,7 +10,7 @@ export interface BillingUpcomingInvoiceResponseData {
     /** The subscription change that raises the invoice. Null on an invoice that closes a billing period, and on a Stripe invoice. */
     changeId?: string;
     currency: Schematic.Currency;
-    /** What discounts take off the subtotal, in minor units of the invoice's currency. Zero on a Schematic invoice. */
+    /** What discounts take off the subtotal, in minor units of the invoice's currency. */
     discount: number;
     dueAt?: Date;
     /** The company's balance after this invoice, in minor units. Below zero is credit the next invoice takes off what is due. */

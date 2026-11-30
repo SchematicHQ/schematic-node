@@ -9,12 +9,24 @@ export const ZuoraIntegrationConfig: core.serialization.ObjectSchema<
     Schematic.ZuoraIntegrationConfig
 > = core.serialization.object({
     baseUrl: core.serialization.property("base_url", core.serialization.string().optional()),
+    calloutSigningSecretMasked: core.serialization.property(
+        "callout_signing_secret_masked",
+        core.serialization.string().optional(),
+    ),
+    calloutSigningSecretSetAt: core.serialization.property(
+        "callout_signing_secret_set_at",
+        core.serialization.date().optional(),
+    ),
     clientId: core.serialization.property("client_id", core.serialization.string().optional()),
+    hasCalloutSigningSecret: core.serialization.property("has_callout_signing_secret", core.serialization.boolean()),
 });
 
 export declare namespace ZuoraIntegrationConfig {
     export interface Raw {
         base_url?: string | null;
+        callout_signing_secret_masked?: string | null;
+        callout_signing_secret_set_at?: string | null;
         client_id?: string | null;
+        has_callout_signing_secret: boolean;
     }
 }

@@ -8,6 +8,8 @@ export interface BillingNativeSubscriptionResponseData {
     cancelAt?: Date;
     companyId: string;
     currency: Schematic.Currency;
+    /** Every discount the subscription has carried, oldest first, with where each is in its duration. */
+    discounts: Schematic.BillingAppliedDiscountResponseData[];
     id: string;
     /** The lines in effect now. */
     lines: Schematic.BillingNativeSubscriptionLineResponseData[];

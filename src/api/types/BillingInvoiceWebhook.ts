@@ -9,6 +9,8 @@ export interface BillingInvoiceWebhook {
     companyId: string;
     contractId?: string;
     currency: Schematic.Currency;
+    /** What discounts took off the subtotal, before tax. */
+    discount: number;
     dueDate?: Date;
     id: string;
     number?: string;

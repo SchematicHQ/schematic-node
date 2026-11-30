@@ -15,7 +15,7 @@ export interface BillingInvoiceDetailResponseData {
     contractId?: string;
     createdAt: Date;
     currency: Schematic.Currency;
-    /** What discounts took off the subtotal, in minor units of the invoice's currency. Zero on an invoice Schematic issued. */
+    /** What discounts took off the subtotal, in minor units of the invoice's currency. */
     discount: number;
     /** Null on a Stripe invoice. */
     documentState?: Schematic.InvoiceDocumentState;

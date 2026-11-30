@@ -1627,6 +1627,17 @@ describe("ComponentsClient", () => {
                         stripe_metadata_key: "stripe_metadata_key",
                     },
                 ],
+                custom_credit_amounts: [
+                    {
+                        catalog_id: "catalog_id",
+                        credit_id: "credit_id",
+                        credit_name: "credit_name",
+                        currency_prices: [{ currency: "aed" }],
+                        expiry_type: "duration",
+                        max_quantity: 1000000,
+                        min_quantity: 1000000,
+                    },
+                ],
                 default_plan: {
                     active_version: {
                         created_at: "2024-01-15T09:30:00Z",
@@ -3117,6 +3128,21 @@ describe("ComponentsClient", () => {
                         name: "name",
                         required: true,
                         stripeMetadataKey: "stripe_metadata_key",
+                    },
+                ],
+                customCreditAmounts: [
+                    {
+                        catalogId: "catalog_id",
+                        creditId: "credit_id",
+                        creditName: "credit_name",
+                        currencyPrices: [
+                            {
+                                currency: "aed",
+                            },
+                        ],
+                        expiryType: "duration",
+                        maxQuantity: 1000000,
+                        minQuantity: 1000000,
                     },
                 ],
                 defaultPlan: {

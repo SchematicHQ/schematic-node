@@ -16,6 +16,7 @@ export const BillingInvoiceWebhook: core.serialization.ObjectSchema<
     companyId: core.serialization.property("company_id", core.serialization.string()),
     contractId: core.serialization.property("contract_id", core.serialization.string().optional()),
     currency: Currency,
+    discount: core.serialization.number(),
     dueDate: core.serialization.property("due_date", core.serialization.date().optional()),
     id: core.serialization.string(),
     number: core.serialization.string().optional(),
@@ -36,6 +37,7 @@ export declare namespace BillingInvoiceWebhook {
         company_id: string;
         contract_id?: string | null;
         currency: Currency.Raw;
+        discount: number;
         due_date?: string | null;
         id: string;
         number?: string | null;

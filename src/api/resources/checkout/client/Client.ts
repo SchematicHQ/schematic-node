@@ -50,6 +50,11 @@ export class CheckoutClient {
      *                 bundleId: "bundle_id",
      *                 quantity: 1000000
      *             }],
+     *         customCreditAmounts: [{
+     *                 catalogId: "catalog_id",
+     *                 creditId: "credit_id",
+     *                 quantity: 1000000
+     *             }],
      *         customFieldValues: [{
      *                 id: "id",
      *                 value: "value"
@@ -348,6 +353,11 @@ export class CheckoutClient {
      *         companyId: "company_id",
      *         creditBundles: [{
      *                 bundleId: "bundle_id",
+     *                 quantity: 1000000
+     *             }],
+     *         customCreditAmounts: [{
+     *                 catalogId: "catalog_id",
+     *                 creditId: "credit_id",
      *                 quantity: 1000000
      *             }],
      *         customFieldValues: [{

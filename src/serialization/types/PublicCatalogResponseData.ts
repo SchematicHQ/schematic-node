@@ -5,6 +5,7 @@ import * as core from "../../core";
 import type * as serializers from "../index";
 import { CatalogCapabilitiesResponseData } from "./CatalogCapabilitiesResponseData";
 import { CatalogCreditBundleResponseData } from "./CatalogCreditBundleResponseData";
+import { CatalogCustomCreditAmountResponseData } from "./CatalogCustomCreditAmountResponseData";
 import { CatalogCustomPlanCtaResponseData } from "./CatalogCustomPlanCtaResponseData";
 import { CatalogPlanResponseData } from "./CatalogPlanResponseData";
 import { Currency } from "./Currency";
@@ -18,6 +19,10 @@ export const PublicCatalogResponseData: core.serialization.ObjectSchema<
     creditBundles: core.serialization.property(
         "credit_bundles",
         core.serialization.list(CatalogCreditBundleResponseData),
+    ),
+    customCreditAmounts: core.serialization.property(
+        "custom_credit_amounts",
+        core.serialization.list(CatalogCustomCreditAmountResponseData),
     ),
     customPlanCta: core.serialization.property("custom_plan_cta", CatalogCustomPlanCtaResponseData.optional()),
     defaultCurrency: core.serialization.property("default_currency", Currency),
@@ -34,6 +39,7 @@ export declare namespace PublicCatalogResponseData {
         add_ons: CatalogPlanResponseData.Raw[];
         capabilities: CatalogCapabilitiesResponseData.Raw;
         credit_bundles: CatalogCreditBundleResponseData.Raw[];
+        custom_credit_amounts: CatalogCustomCreditAmountResponseData.Raw[];
         custom_plan_cta?: CatalogCustomPlanCtaResponseData.Raw | null;
         default_currency: Currency.Raw;
         description?: string | null;

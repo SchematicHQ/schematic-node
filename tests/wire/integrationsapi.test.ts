@@ -1950,6 +1950,110 @@ describe("IntegrationsapiClient", () => {
         }).rejects.toThrow(Schematic.InternalServerError);
     });
 
+    test("getZuoraCalloutSigningSecret (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {
+            data: { callout_signing_secret: "callout_signing_secret" },
+            params: { key: "value" },
+        };
+
+        server
+            .mockEndpoint()
+            .get("/integrations/zuora/callout-signing-secret")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.integrationsapi.getZuoraCalloutSigningSecret();
+        expect(response).toEqual({
+            data: {
+                calloutSigningSecret: "callout_signing_secret",
+            },
+            params: {
+                key: "value",
+            },
+        });
+    });
+
+    test("getZuoraCalloutSigningSecret (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .get("/integrations/zuora/callout-signing-secret")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrationsapi.getZuoraCalloutSigningSecret();
+        }).rejects.toThrow(Schematic.UnauthorizedError);
+    });
+
+    test("getZuoraCalloutSigningSecret (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .get("/integrations/zuora/callout-signing-secret")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrationsapi.getZuoraCalloutSigningSecret();
+        }).rejects.toThrow(Schematic.ForbiddenError);
+    });
+
+    test("getZuoraCalloutSigningSecret (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .get("/integrations/zuora/callout-signing-secret")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrationsapi.getZuoraCalloutSigningSecret();
+        }).rejects.toThrow(Schematic.NotFoundError);
+    });
+
+    test("getZuoraCalloutSigningSecret (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .get("/integrations/zuora/callout-signing-secret")
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrationsapi.getZuoraCalloutSigningSecret();
+        }).rejects.toThrow(Schematic.InternalServerError);
+    });
+
     test("getZuoraConnectionHealth (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
@@ -2053,6 +2157,116 @@ describe("IntegrationsapiClient", () => {
 
         await expect(async () => {
             return await client.integrationsapi.getZuoraConnectionHealth();
+        }).rejects.toThrow(Schematic.InternalServerError);
+    });
+
+    test("getZuoraNotifications (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {
+            data: { notifications: [{ created_at: "2024-01-15T09:30:00Z", name: "name", zuora_id: "zuora_id" }] },
+            params: { key: "value" },
+        };
+
+        server
+            .mockEndpoint()
+            .get("/integrations/zuora/notifications")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.integrationsapi.getZuoraNotifications();
+        expect(response).toEqual({
+            data: {
+                notifications: [
+                    {
+                        createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                        name: "name",
+                        zuoraId: "zuora_id",
+                    },
+                ],
+            },
+            params: {
+                key: "value",
+            },
+        });
+    });
+
+    test("getZuoraNotifications (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .get("/integrations/zuora/notifications")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrationsapi.getZuoraNotifications();
+        }).rejects.toThrow(Schematic.UnauthorizedError);
+    });
+
+    test("getZuoraNotifications (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .get("/integrations/zuora/notifications")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrationsapi.getZuoraNotifications();
+        }).rejects.toThrow(Schematic.ForbiddenError);
+    });
+
+    test("getZuoraNotifications (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .get("/integrations/zuora/notifications")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrationsapi.getZuoraNotifications();
+        }).rejects.toThrow(Schematic.NotFoundError);
+    });
+
+    test("getZuoraNotifications (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .get("/integrations/zuora/notifications")
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrationsapi.getZuoraNotifications();
         }).rejects.toThrow(Schematic.InternalServerError);
     });
 });

@@ -840,6 +840,15 @@ describe("CatalogsClient", () => {
                         ],
                     },
                 ],
+                custom_credit_amounts: [
+                    {
+                        credit_id: "credit_id",
+                        currency_prices: [{ currency: "aed", price_per_unit: 1000000 }],
+                        expiry_type: "duration",
+                        max_quantity: 1000000,
+                        min_quantity: 1000000,
+                    },
+                ],
                 custom_plan_cta_text: "custom_plan_cta_text",
                 custom_plan_cta_url: "custom_plan_cta_url",
                 custom_plan_id: "custom_plan_id",
@@ -1146,6 +1155,20 @@ describe("CatalogsClient", () => {
                                 version: 1000000,
                             },
                         ],
+                    },
+                ],
+                customCreditAmounts: [
+                    {
+                        creditId: "credit_id",
+                        currencyPrices: [
+                            {
+                                currency: "aed",
+                                pricePerUnit: 1000000,
+                            },
+                        ],
+                        expiryType: "duration",
+                        maxQuantity: 1000000,
+                        minQuantity: 1000000,
                     },
                 ],
                 customPlanCtaText: "custom_plan_cta_text",
@@ -2379,6 +2402,17 @@ describe("CatalogsClient", () => {
                         name: "name",
                     },
                 ],
+                custom_credit_amounts: [
+                    {
+                        catalog_id: "catalog_id",
+                        credit_id: "credit_id",
+                        credit_name: "credit_name",
+                        currency_prices: [{ currency: "aed" }],
+                        expiry_type: "duration",
+                        max_quantity: 1000000,
+                        min_quantity: 1000000,
+                    },
+                ],
                 custom_plan_cta: { cta_text: "cta_text", cta_url: "cta_url", price_text: "price_text" },
                 default_currency: "aed",
                 description: "description",
@@ -2495,6 +2529,21 @@ describe("CatalogsClient", () => {
                         expiryUnit: "billing_periods",
                         id: "id",
                         name: "name",
+                    },
+                ],
+                customCreditAmounts: [
+                    {
+                        catalogId: "catalog_id",
+                        creditId: "credit_id",
+                        creditName: "credit_name",
+                        currencyPrices: [
+                            {
+                                currency: "aed",
+                            },
+                        ],
+                        expiryType: "duration",
+                        maxQuantity: 1000000,
+                        minQuantity: 1000000,
                     },
                 ],
                 customPlanCta: {
@@ -2668,6 +2717,17 @@ describe("CatalogsClient", () => {
                         name: "name",
                     },
                 ],
+                custom_credit_amounts: [
+                    {
+                        catalog_id: "catalog_id",
+                        credit_id: "credit_id",
+                        credit_name: "credit_name",
+                        currency_prices: [{ currency: "aed" }],
+                        expiry_type: "duration",
+                        max_quantity: 1000000,
+                        min_quantity: 1000000,
+                    },
+                ],
                 custom_plan_cta: { cta_text: "cta_text", cta_url: "cta_url", price_text: "price_text" },
                 default_currency: "aed",
                 description: "description",
@@ -2790,6 +2850,21 @@ describe("CatalogsClient", () => {
                         expiryUnit: "billing_periods",
                         id: "id",
                         name: "name",
+                    },
+                ],
+                customCreditAmounts: [
+                    {
+                        catalogId: "catalog_id",
+                        creditId: "credit_id",
+                        creditName: "credit_name",
+                        currencyPrices: [
+                            {
+                                currency: "aed",
+                            },
+                        ],
+                        expiryType: "duration",
+                        maxQuantity: 1000000,
+                        minQuantity: 1000000,
                     },
                 ],
                 customPlanCta: {

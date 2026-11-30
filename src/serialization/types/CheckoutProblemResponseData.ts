@@ -14,6 +14,7 @@ export const CheckoutProblemResponseData: core.serialization.ObjectSchema<
     blocking: core.serialization.boolean(),
     bundleId: core.serialization.property("bundle_id", core.serialization.string().optional()),
     code: CheckoutProblemCode,
+    creditId: core.serialization.property("credit_id", core.serialization.string().optional()),
     currency: Currency.optional(),
     detail: core.serialization.string().optional(),
     featureId: core.serialization.property("feature_id", core.serialization.string().optional()),
@@ -30,6 +31,7 @@ export declare namespace CheckoutProblemResponseData {
         blocking: boolean;
         bundle_id?: string | null;
         code: CheckoutProblemCode.Raw;
+        credit_id?: string | null;
         currency?: Currency.Raw | null;
         detail?: string | null;
         feature_id?: string | null;

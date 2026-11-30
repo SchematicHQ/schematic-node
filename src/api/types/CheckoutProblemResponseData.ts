@@ -7,6 +7,7 @@ export interface CheckoutProblemResponseData {
     blocking: boolean;
     bundleId?: string;
     code: Schematic.CheckoutProblemCode;
+    creditId?: string;
     /** The currency this problem is about, when it is about one. */
     currency?: Schematic.Currency;
     /** Diagnostic detail for operators, including what the billing provider said. Never shown to a customer. */

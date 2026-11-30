@@ -4,6 +4,7 @@ import type * as Schematic from "../index";
 
 export interface CatalogConfigurationResponseData {
     addOns: Schematic.PlanGroupPlanDetailResponseData[];
+    customCreditAmounts: Schematic.CatalogConfigCustomCreditAmountResponseData[];
     customPlanCtaText?: string;
     customPlanCtaUrl?: string;
     customPlanId?: string;

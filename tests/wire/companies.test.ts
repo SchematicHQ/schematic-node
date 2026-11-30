@@ -2983,6 +2983,161 @@ describe("CompaniesClient", () => {
         }).rejects.toThrow(Schematic.InternalServerError);
     });
 
+    test("getCompanyInferenceUsage (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {
+            data: {
+                company_id: "company_id",
+                end_time: "2024-01-15T09:30:00Z",
+                event_subtype: "event_subtype",
+                points: [
+                    {
+                        costs: [{ cost: "cost", currency: "currency", event_count: 1000000 }],
+                        credit_burns: [{ credit_id: "credit_id", quantity: 1.1 }],
+                        event_count: 1000000,
+                        input_tokens: 1000000,
+                        output_tokens: 1000000,
+                        requests: 1000000,
+                        timestamp: "2024-01-15T09:30:00Z",
+                    },
+                ],
+                start_time: "2024-01-15T09:30:00Z",
+            },
+            params: {
+                end_time: "2024-01-15T09:30:00Z",
+                event_subtype: "event_subtype",
+                start_time: "2024-01-15T09:30:00Z",
+            },
+        };
+
+        server
+            .mockEndpoint()
+            .get("/companies/company_id/inference-usage")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.companies.getCompanyInferenceUsage("company_id", {
+            endTime: new Date("2024-01-15T09:30:00.000Z"),
+            eventSubtype: "event_subtype",
+            startTime: new Date("2024-01-15T09:30:00.000Z"),
+        });
+        expect(response).toEqual({
+            data: {
+                companyId: "company_id",
+                endTime: new Date("2024-01-15T09:30:00.000Z"),
+                eventSubtype: "event_subtype",
+                points: [
+                    {
+                        costs: [
+                            {
+                                cost: "cost",
+                                currency: "currency",
+                                eventCount: 1000000,
+                            },
+                        ],
+                        creditBurns: [
+                            {
+                                creditId: "credit_id",
+                                quantity: 1.1,
+                            },
+                        ],
+                        eventCount: 1000000,
+                        inputTokens: 1000000,
+                        outputTokens: 1000000,
+                        requests: 1000000,
+                        timestamp: new Date("2024-01-15T09:30:00.000Z"),
+                    },
+                ],
+                startTime: new Date("2024-01-15T09:30:00.000Z"),
+            },
+            params: {
+                endTime: new Date("2024-01-15T09:30:00.000Z"),
+                eventSubtype: "event_subtype",
+                startTime: new Date("2024-01-15T09:30:00.000Z"),
+            },
+        });
+    });
+
+    test("getCompanyInferenceUsage (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .get("/companies/company_id/inference-usage")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.companies.getCompanyInferenceUsage("company_id");
+        }).rejects.toThrow(Schematic.UnauthorizedError);
+    });
+
+    test("getCompanyInferenceUsage (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .get("/companies/company_id/inference-usage")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.companies.getCompanyInferenceUsage("company_id");
+        }).rejects.toThrow(Schematic.ForbiddenError);
+    });
+
+    test("getCompanyInferenceUsage (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .get("/companies/company_id/inference-usage")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.companies.getCompanyInferenceUsage("company_id");
+        }).rejects.toThrow(Schematic.NotFoundError);
+    });
+
+    test("getCompanyInferenceUsage (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .get("/companies/company_id/inference-usage")
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.companies.getCompanyInferenceUsage("company_id");
+        }).rejects.toThrow(Schematic.InternalServerError);
+    });
+
     test("countCompanies (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
@@ -5455,6 +5610,7 @@ describe("CompaniesClient", () => {
                                 blocking: true,
                                 bundle_id: "bundle_id",
                                 code: "add_on_conflicts_with_plan",
+                                credit_id: "credit_id",
                                 currency: "aed",
                                 detail: "detail",
                                 feature_id: "feature_id",
@@ -5469,6 +5625,7 @@ describe("CompaniesClient", () => {
                                 blocking: true,
                                 bundle_id: "bundle_id",
                                 code: "add_on_conflicts_with_plan",
+                                credit_id: "credit_id",
                                 currency: "aed",
                                 detail: "detail",
                                 feature_id: "feature_id",
@@ -5508,6 +5665,7 @@ describe("CompaniesClient", () => {
                                 blocking: true,
                                 bundle_id: "bundle_id",
                                 code: "add_on_conflicts_with_plan",
+                                credit_id: "credit_id",
                                 currency: "aed",
                                 detail: "detail",
                                 feature_id: "feature_id",
@@ -5522,6 +5680,7 @@ describe("CompaniesClient", () => {
                                 blocking: true,
                                 bundle_id: "bundle_id",
                                 code: "add_on_conflicts_with_plan",
+                                credit_id: "credit_id",
                                 currency: "aed",
                                 detail: "detail",
                                 feature_id: "feature_id",
@@ -7627,6 +7786,7 @@ describe("CompaniesClient", () => {
                                 blocking: true,
                                 bundleId: "bundle_id",
                                 code: "add_on_conflicts_with_plan",
+                                creditId: "credit_id",
                                 currency: "aed",
                                 detail: "detail",
                                 featureId: "feature_id",
@@ -7641,6 +7801,7 @@ describe("CompaniesClient", () => {
                                 blocking: true,
                                 bundleId: "bundle_id",
                                 code: "add_on_conflicts_with_plan",
+                                creditId: "credit_id",
                                 currency: "aed",
                                 detail: "detail",
                                 featureId: "feature_id",
@@ -7680,6 +7841,7 @@ describe("CompaniesClient", () => {
                                 blocking: true,
                                 bundleId: "bundle_id",
                                 code: "add_on_conflicts_with_plan",
+                                creditId: "credit_id",
                                 currency: "aed",
                                 detail: "detail",
                                 featureId: "feature_id",
@@ -7694,6 +7856,7 @@ describe("CompaniesClient", () => {
                                 blocking: true,
                                 bundleId: "bundle_id",
                                 code: "add_on_conflicts_with_plan",
+                                creditId: "credit_id",
                                 currency: "aed",
                                 detail: "detail",
                                 featureId: "feature_id",
