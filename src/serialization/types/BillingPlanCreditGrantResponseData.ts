@@ -61,6 +61,8 @@ export const BillingPlanCreditGrantResponseData: core.serialization.ObjectSchema
     id: core.serialization.string(),
     licenseId: core.serialization.property("license_id", core.serialization.string().optional()),
     overdraftLimit: core.serialization.property("overdraft_limit", core.serialization.number().optional()),
+    overdraftMaxLimit: core.serialization.property("overdraft_max_limit", core.serialization.number().optional()),
+    overdraftUserControlled: core.serialization.property("overdraft_user_controlled", core.serialization.boolean()),
     plan: PreviewObjectResponseData.optional(),
     planId: core.serialization.property("plan_id", core.serialization.string()),
     planName: core.serialization.property("plan_name", core.serialization.string()),
@@ -121,6 +123,8 @@ export declare namespace BillingPlanCreditGrantResponseData {
         id: string;
         license_id?: string | null;
         overdraft_limit?: number | null;
+        overdraft_max_limit?: number | null;
+        overdraft_user_controlled: boolean;
         plan?: PreviewObjectResponseData.Raw | null;
         plan_id: string;
         plan_name: string;

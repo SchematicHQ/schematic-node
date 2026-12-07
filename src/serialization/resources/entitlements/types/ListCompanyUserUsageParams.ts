@@ -3,6 +3,7 @@
 import type * as Schematic from "../../../../api/index";
 import * as core from "../../../../core";
 import type * as serializers from "../../../index";
+import { Currency } from "../../../types/Currency";
 import { UserUsageMetric } from "../../../types/UserUsageMetric";
 
 export const ListCompanyUserUsageParams: core.serialization.ObjectSchema<
@@ -10,6 +11,7 @@ export const ListCompanyUserUsageParams: core.serialization.ObjectSchema<
     Schematic.ListCompanyUserUsageParams
 > = core.serialization.object({
     companyId: core.serialization.property("company_id", core.serialization.string().optional()),
+    currency: Currency.optional(),
     endTime: core.serialization.property("end_time", core.serialization.date().optional()),
     featureId: core.serialization.property("feature_id", core.serialization.string().optional()),
     limit: core.serialization.number().optional(),
@@ -21,6 +23,7 @@ export const ListCompanyUserUsageParams: core.serialization.ObjectSchema<
 export declare namespace ListCompanyUserUsageParams {
     export interface Raw {
         company_id?: string | null;
+        currency?: Currency.Raw | null;
         end_time?: string | null;
         feature_id?: string | null;
         limit?: number | null;

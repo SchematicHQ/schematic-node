@@ -4,6 +4,7 @@ import type * as Schematic from "../../api/index";
 import * as core from "../../core";
 import type * as serializers from "../index";
 import { BillingDiscountResponseData } from "./BillingDiscountResponseData";
+import { Currency } from "./Currency";
 import { DiscountStatus } from "./DiscountStatus";
 import { DiscountTarget } from "./DiscountTarget";
 
@@ -11,12 +12,15 @@ export const BillingAppliedDiscountResponseData: core.serialization.ObjectSchema
     serializers.BillingAppliedDiscountResponseData.Raw,
     Schematic.BillingAppliedDiscountResponseData
 > = core.serialization.object({
+    amountOffPerPeriod: core.serialization.property("amount_off_per_period", core.serialization.number().optional()),
     appliesTo: core.serialization.property("applies_to", DiscountTarget),
     companyId: core.serialization.property("company_id", core.serialization.string()),
     createdAt: core.serialization.property("created_at", core.serialization.date()),
+    currency: Currency.optional(),
     discount: BillingDiscountResponseData.optional(),
     endedAt: core.serialization.property("ended_at", core.serialization.date().optional()),
     id: core.serialization.string(),
+    lineKey: core.serialization.property("line_key", core.serialization.string().optional()),
     periodsUsed: core.serialization.property("periods_used", core.serialization.number()),
     startsAt: core.serialization.property("starts_at", core.serialization.date()),
     status: DiscountStatus,
@@ -25,12 +29,15 @@ export const BillingAppliedDiscountResponseData: core.serialization.ObjectSchema
 
 export declare namespace BillingAppliedDiscountResponseData {
     export interface Raw {
+        amount_off_per_period?: number | null;
         applies_to: DiscountTarget.Raw;
         company_id: string;
         created_at: string;
+        currency?: Currency.Raw | null;
         discount?: BillingDiscountResponseData.Raw | null;
         ended_at?: string | null;
         id: string;
+        line_key?: string | null;
         periods_used: number;
         starts_at: string;
         status: DiscountStatus.Raw;

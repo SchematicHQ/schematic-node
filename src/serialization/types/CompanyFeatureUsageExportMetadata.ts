@@ -39,10 +39,6 @@ export const CompanyFeatureUsageExportMetadata: core.serialization.ObjectSchema<
         "monetized_subscriptions",
         core.serialization.boolean().optional(),
     ),
-    notificationEmailRecipientEmailAddresses: core.serialization.property(
-        "notification_email_recipient_email_addresses",
-        core.serialization.list(core.serialization.string()).optional(),
-    ),
     planId: core.serialization.property("plan_id", core.serialization.string().optional()),
     planIds: core.serialization.property("plan_ids", core.serialization.list(core.serialization.string()).optional()),
     planVersionId: core.serialization.property("plan_version_id", core.serialization.string().optional()),
@@ -88,7 +84,6 @@ export declare namespace CompanyFeatureUsageExportMetadata {
         feature_ids?: string[] | null;
         has_scheduled_downgrade?: boolean | null;
         monetized_subscriptions?: boolean | null;
-        notification_email_recipient_email_addresses?: string[] | null;
         plan_id?: string | null;
         plan_ids?: string[] | null;
         plan_version_id?: string | null;

@@ -3,6 +3,7 @@
 import type * as Schematic from "../../api/index";
 import * as core from "../../core";
 import type * as serializers from "../index";
+import { BillingNativeIncludedCreditResponseData } from "./BillingNativeIncludedCreditResponseData";
 import { BillingProductPriceInterval } from "./BillingProductPriceInterval";
 import { BillingTiersMode } from "./BillingTiersMode";
 import { ChargeTiming } from "./ChargeTiming";
@@ -26,7 +27,12 @@ export const BillingNativeSubscriptionLineResponseData: core.serialization.Objec
     effectiveTo: core.serialization.property("effective_to", core.serialization.date().optional()),
     featureName: core.serialization.property("feature_name", core.serialization.string().optional()),
     id: core.serialization.string(),
+    includedCredits: core.serialization.property(
+        "included_credits",
+        core.serialization.list(BillingNativeIncludedCreditResponseData),
+    ),
     kind: LineKind,
+    lineKey: core.serialization.property("line_key", core.serialization.string().optional()),
     quantity: core.serialization.number(),
     sourceId: core.serialization.property("source_id", core.serialization.string()),
     sourceName: core.serialization.property("source_name", core.serialization.string().optional()),
@@ -51,7 +57,9 @@ export declare namespace BillingNativeSubscriptionLineResponseData {
         effective_to?: string | null;
         feature_name?: string | null;
         id: string;
+        included_credits: BillingNativeIncludedCreditResponseData.Raw[];
         kind: LineKind.Raw;
+        line_key?: string | null;
         quantity: number;
         source_id: string;
         source_name?: string | null;

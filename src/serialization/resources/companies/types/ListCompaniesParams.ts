@@ -12,10 +12,12 @@ export const ListCompaniesParams: core.serialization.ObjectSchema<
     Schematic.ListCompaniesParams
 > = core.serialization.object({
     cancelAtPeriodEnd: core.serialization.property("cancel_at_period_end", core.serialization.boolean().optional()),
+    companyType: core.serialization.property("company_type", core.serialization.string().optional()),
     creditTypeIds: core.serialization.property(
         "credit_type_ids",
         core.serialization.list(core.serialization.string()).optional(),
     ),
+    excludeChildren: core.serialization.property("exclude_children", core.serialization.boolean().optional()),
     hasScheduledDowngrade: core.serialization.property(
         "has_scheduled_downgrade",
         core.serialization.boolean().optional(),
@@ -27,6 +29,7 @@ export const ListCompaniesParams: core.serialization.ObjectSchema<
         core.serialization.boolean().optional(),
     ),
     offset: core.serialization.number().optional(),
+    parentId: core.serialization.property("parent_id", core.serialization.string().optional()),
     planId: core.serialization.property("plan_id", core.serialization.string().optional()),
     planIds: core.serialization.property("plan_ids", core.serialization.list(core.serialization.string()).optional()),
     planVersionId: core.serialization.property("plan_version_id", core.serialization.string().optional()),
@@ -62,12 +65,15 @@ export const ListCompaniesParams: core.serialization.ObjectSchema<
 export declare namespace ListCompaniesParams {
     export interface Raw {
         cancel_at_period_end?: boolean | null;
+        company_type?: string | null;
         credit_type_ids?: string[] | null;
+        exclude_children?: boolean | null;
         has_scheduled_downgrade?: boolean | null;
         ids?: string[] | null;
         limit?: number | null;
         monetized_subscriptions?: boolean | null;
         offset?: number | null;
+        parent_id?: string | null;
         plan_id?: string | null;
         plan_ids?: string[] | null;
         plan_version_id?: string | null;

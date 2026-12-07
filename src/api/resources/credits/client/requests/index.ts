@@ -17,12 +17,14 @@ export type { GetCreditSpendPolicyUsageRequest } from "./GetCreditSpendPolicyUsa
 export type { ListBillingCreditsRequest } from "./ListBillingCreditsRequest";
 export type { ListBillingPlanCreditGrantsRequest } from "./ListBillingPlanCreditGrantsRequest";
 export type { ListCompanyCreditBalancesRequest } from "./ListCompanyCreditBalancesRequest";
+export type { ListCompanyCreditOverdraftsRequest } from "./ListCompanyCreditOverdraftsRequest";
 export type { ListCompanyGrantsRequest } from "./ListCompanyGrantsRequest";
 export type { ListCreditBundlesRequest } from "./ListCreditBundlesRequest";
 export type { ListCreditEventLedgerRequest } from "./ListCreditEventLedgerRequest";
 export type { ListCreditSpendPoliciesRequest } from "./ListCreditSpendPoliciesRequest";
 export type { ListGrantsForCreditRequest } from "./ListGrantsForCreditRequest";
 export type { ReserveCreditsRequestBody } from "./ReserveCreditsRequestBody";
+export type { SaveCompanyCreditOverdraftRequestBody } from "./SaveCompanyCreditOverdraftRequestBody";
 export type { UpdateBillingCreditRequestBody } from "./UpdateBillingCreditRequestBody";
 export type { UpdateCreditBundleDetailsRequestBody } from "./UpdateCreditBundleDetailsRequestBody";
 export type { UpdateCreditSpendPolicyRequestBody } from "./UpdateCreditSpendPolicyRequestBody";

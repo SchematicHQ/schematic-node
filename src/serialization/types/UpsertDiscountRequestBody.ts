@@ -19,6 +19,7 @@ export const UpsertDiscountRequestBody: core.serialization.ObjectSchema<
     duration: DiscountDuration,
     durationPeriods: core.serialization.property("duration_periods", core.serialization.number().optional()),
     kind: DiscountKind,
+    lineKey: core.serialization.property("line_key", core.serialization.string().optional()),
     name: core.serialization.string(),
     percentOff: core.serialization.property("percent_off", core.serialization.number().optional()),
 });
@@ -32,6 +33,7 @@ export declare namespace UpsertDiscountRequestBody {
         duration: DiscountDuration.Raw;
         duration_periods?: number | null;
         kind: DiscountKind.Raw;
+        line_key?: string | null;
         name: string;
         percent_off?: number | null;
     }

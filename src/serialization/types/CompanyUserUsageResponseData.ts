@@ -4,11 +4,13 @@ import type * as Schematic from "../../api/index";
 import * as core from "../../core";
 import type * as serializers from "../index";
 import { CompanyUserUsageRowResponseData } from "./CompanyUserUsageRowResponseData";
+import { Currency } from "./Currency";
 
 export const CompanyUserUsageResponseData: core.serialization.ObjectSchema<
     serializers.CompanyUserUsageResponseData.Raw,
     Schematic.CompanyUserUsageResponseData
 > = core.serialization.object({
+    currency: Currency.optional(),
     endTime: core.serialization.property("end_time", core.serialization.date()),
     rows: core.serialization.list(CompanyUserUsageRowResponseData),
     startTime: core.serialization.property("start_time", core.serialization.date()),
@@ -19,6 +21,7 @@ export const CompanyUserUsageResponseData: core.serialization.ObjectSchema<
 
 export declare namespace CompanyUserUsageResponseData {
     export interface Raw {
+        currency?: Currency.Raw | null;
         end_time: string;
         rows: CompanyUserUsageRowResponseData.Raw[];
         start_time: string;

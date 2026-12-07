@@ -5,8 +5,8 @@ import * as core from "../../core";
 import type * as serializers from "../index";
 
 export const DiscountTarget: core.serialization.Schema<serializers.DiscountTarget.Raw, Schematic.DiscountTarget> =
-    core.serialization.enum_(["base", "subscription"]);
+    core.serialization.enum_(["base", "line", "subscription"]);
 
 export declare namespace DiscountTarget {
-    export type Raw = "base" | "subscription";
+    export type Raw = "base" | "line" | "subscription";
 }

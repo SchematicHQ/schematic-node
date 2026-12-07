@@ -6,9 +6,10 @@ import type * as Schematic from "../../../../index";
  * @example
  *     {
  *         companyId: "company_id",
+ *         currency: "aed",
  *         endTime: new Date("2024-01-15T09:30:00.000Z"),
  *         featureId: "feature_id",
- *         metric: "credits",
+ *         metric: "cost",
  *         limit: 1000000,
  *         offset: 1000000,
  *         startTime: new Date("2024-01-15T09:30:00.000Z")
@@ -17,6 +18,8 @@ import type * as Schematic from "../../../../index";
 export interface ListCompanyUserUsageRequest {
     /** Company to break usage down for */
     companyId: string;
+    /** Currency to report cost in when metric is cost; defaults to the currency most of the company's priced model calls are in */
+    currency?: Schematic.Currency;
     /** End of the usage window (exclusive); defaults to now */
     endTime?: Date;
     /** The event-based feature to break down; required when metric is feature */

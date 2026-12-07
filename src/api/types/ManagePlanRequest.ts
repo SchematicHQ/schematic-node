@@ -31,6 +31,8 @@ export interface ManagePlanRequest {
     customFieldValues: Schematic.CheckoutFieldValue[];
     /** Payment terms in days for an invoiced subscription. Defaults to 30. */
     daysUntilDue?: number;
+    /** For a company Schematic bills, the whole set of discounts the subscription carries from the next period: discounts left out end then and new ones start then. Leave empty to keep its discounts as they are. */
+    discounts?: Schematic.SetDiscount[];
     /** If true, the first invoice is recorded in Stripe as paid outside Stripe and the company gets the plan straight away. Requires collection_method to be send_invoice, and the invoice is not emailed. Defaults to false. */
     paidOutsideStripe?: boolean;
     payInAdvanceEntitlements: Schematic.UpdatePayInAdvanceRequestBody[];

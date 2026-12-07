@@ -77,6 +77,14 @@ export const PlanCreditGrantView: core.serialization.ObjectSchema<
         "billing_credit_overdraft_limit",
         core.serialization.number().optional(),
     ),
+    billingCreditOverdraftMaxLimit: core.serialization.property(
+        "billing_credit_overdraft_max_limit",
+        core.serialization.number().optional(),
+    ),
+    billingCreditOverdraftUserControlled: core.serialization.property(
+        "billing_credit_overdraft_user_controlled",
+        core.serialization.boolean(),
+    ),
     billingCreditPostpaidEnabled: core.serialization.property(
         "billing_credit_postpaid_enabled",
         core.serialization.boolean(),
@@ -137,6 +145,8 @@ export declare namespace PlanCreditGrantView {
         billing_credit_auto_topup_threshold_percent?: number | null;
         billing_credit_can_buy_bundles: boolean;
         billing_credit_overdraft_limit?: number | null;
+        billing_credit_overdraft_max_limit?: number | null;
+        billing_credit_overdraft_user_controlled: boolean;
         billing_credit_postpaid_enabled: boolean;
         billing_credit_postpaid_rate_per_unit?: number | null;
         billing_credit_postpaid_rate_per_unit_decimal?: string | null;

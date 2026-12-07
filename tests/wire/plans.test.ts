@@ -19,6 +19,7 @@ describe("PlansClient", () => {
                                 billing_credit_auto_topup_enabled: true,
                                 billing_credit_auto_topup_self_service: true,
                                 billing_credit_can_buy_bundles: true,
+                                billing_credit_overdraft_user_controlled: true,
                                 billing_credit_postpaid_enabled: true,
                                 billing_mode: "granted",
                                 company_credit_amount: 1000000,
@@ -55,7 +56,7 @@ describe("PlansClient", () => {
                     is_default: true,
                     name: "name",
                     overdraft_limit: 1000000,
-                    payment_gating: "keep_serving",
+                    payment_gating: "default",
                     payment_method_id: "payment_method_id",
                     proration_behavior: "create_prorations",
                     provider_type: "metronome",
@@ -72,7 +73,7 @@ describe("PlansClient", () => {
                         gating_days: 1000000,
                         id: "id",
                         is_default: true,
-                        payment_gating: "keep_serving",
+                        payment_gating: "default",
                         provider_type: "metronome",
                         updated_at: "2024-01-15T09:30:00Z",
                     },
@@ -211,6 +212,8 @@ describe("PlansClient", () => {
                         total_price: 1000000,
                     },
                 ],
+                children_count: 1000000,
+                company_type: "company_type",
                 created_at: "2024-01-15T09:30:00Z",
                 custom_plan_billings: [
                     {
@@ -297,6 +300,7 @@ describe("PlansClient", () => {
                     },
                 ],
                 name: "name",
+                parent: { id: "id", keys: { key: "value" }, name: "name" },
                 payment_methods: [
                     {
                         created_at: "2024-01-15T09:30:00Z",
@@ -331,6 +335,7 @@ describe("PlansClient", () => {
                             billing_credit_auto_topup_enabled: true,
                             billing_credit_auto_topup_self_service: true,
                             billing_credit_can_buy_bundles: true,
+                            billing_credit_overdraft_user_controlled: true,
                             billing_credit_postpaid_enabled: true,
                             billing_mode: "granted",
                             company_credit_amount: 1000000,
@@ -405,6 +410,14 @@ describe("PlansClient", () => {
                     to_plan_id: "to_plan_id",
                     to_plan_name: "to_plan_name",
                 },
+                subscription_conflicts: [
+                    {
+                        kind: "kind",
+                        message: "message",
+                        plan_ids: ["plan_ids"],
+                        subscription_ids: ["subscription_ids"],
+                    },
+                ],
                 traits: { key: "value" },
                 updated_at: "2024-01-15T09:30:00Z",
                 user_count: 1000000,
@@ -434,6 +447,7 @@ describe("PlansClient", () => {
                                 billingCreditAutoTopupEnabled: true,
                                 billingCreditAutoTopupSelfService: true,
                                 billingCreditCanBuyBundles: true,
+                                billingCreditOverdraftUserControlled: true,
                                 billingCreditPostpaidEnabled: true,
                                 billingMode: "granted",
                                 companyCreditAmount: 1000000,
@@ -472,7 +486,7 @@ describe("PlansClient", () => {
                     isDefault: true,
                     name: "name",
                     overdraftLimit: 1000000,
-                    paymentGating: "keep_serving",
+                    paymentGating: "default",
                     paymentMethodId: "payment_method_id",
                     prorationBehavior: "create_prorations",
                     providerType: "metronome",
@@ -489,7 +503,7 @@ describe("PlansClient", () => {
                         gatingDays: 1000000,
                         id: "id",
                         isDefault: true,
-                        paymentGating: "keep_serving",
+                        paymentGating: "default",
                         providerType: "metronome",
                         updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                     },
@@ -630,6 +644,8 @@ describe("PlansClient", () => {
                         totalPrice: 1000000,
                     },
                 ],
+                childrenCount: 1000000,
+                companyType: "company_type",
                 createdAt: new Date("2024-01-15T09:30:00.000Z"),
                 customPlanBillings: [
                     {
@@ -722,6 +738,13 @@ describe("PlansClient", () => {
                     },
                 ],
                 name: "name",
+                parent: {
+                    id: "id",
+                    keys: {
+                        key: "value",
+                    },
+                    name: "name",
+                },
                 paymentMethods: [
                     {
                         createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -756,6 +779,7 @@ describe("PlansClient", () => {
                             billingCreditAutoTopupEnabled: true,
                             billingCreditAutoTopupSelfService: true,
                             billingCreditCanBuyBundles: true,
+                            billingCreditOverdraftUserControlled: true,
                             billingCreditPostpaidEnabled: true,
                             billingMode: "granted",
                             companyCreditAmount: 1000000,
@@ -835,6 +859,14 @@ describe("PlansClient", () => {
                     toPlanId: "to_plan_id",
                     toPlanName: "to_plan_name",
                 },
+                subscriptionConflicts: [
+                    {
+                        kind: "kind",
+                        message: "message",
+                        planIds: ["plan_ids"],
+                        subscriptionIds: ["subscription_ids"],
+                    },
+                ],
                 traits: {
                     key: "value",
                 },
@@ -1760,6 +1792,7 @@ describe("PlansClient", () => {
                         credit_id: "credit_id",
                         credit_name: "credit_name",
                         id: "id",
+                        overdraft_user_controlled: true,
                         plan_id: "plan_id",
                         plan_name: "plan_name",
                         postpaid_enabled: true,
@@ -2093,6 +2126,7 @@ describe("PlansClient", () => {
                         creditId: "credit_id",
                         creditName: "credit_name",
                         id: "id",
+                        overdraftUserControlled: true,
                         planId: "plan_id",
                         planName: "plan_name",
                         postpaidEnabled: true,
@@ -2497,6 +2531,7 @@ describe("PlansClient", () => {
                             credit_id: "credit_id",
                             credit_name: "credit_name",
                             id: "id",
+                            overdraft_user_controlled: true,
                             plan_id: "plan_id",
                             plan_name: "plan_name",
                             postpaid_enabled: true,
@@ -2845,6 +2880,7 @@ describe("PlansClient", () => {
                             creditId: "credit_id",
                             creditName: "credit_name",
                             id: "id",
+                            overdraftUserControlled: true,
                             planId: "plan_id",
                             planName: "plan_name",
                             postpaidEnabled: true,
@@ -3215,6 +3251,7 @@ describe("PlansClient", () => {
                         credit_id: "credit_id",
                         credit_name: "credit_name",
                         id: "id",
+                        overdraft_user_controlled: true,
                         plan_id: "plan_id",
                         plan_name: "plan_name",
                         postpaid_enabled: true,
@@ -3548,6 +3585,7 @@ describe("PlansClient", () => {
                         creditId: "credit_id",
                         creditName: "credit_name",
                         id: "id",
+                        overdraftUserControlled: true,
                         planId: "plan_id",
                         planName: "plan_name",
                         postpaidEnabled: true,
@@ -3956,6 +3994,7 @@ describe("PlansClient", () => {
                         credit_id: "credit_id",
                         credit_name: "credit_name",
                         id: "id",
+                        overdraft_user_controlled: true,
                         plan_id: "plan_id",
                         plan_name: "plan_name",
                         postpaid_enabled: true,
@@ -4281,6 +4320,7 @@ describe("PlansClient", () => {
                         creditId: "credit_id",
                         creditName: "credit_name",
                         id: "id",
+                        overdraftUserControlled: true,
                         planId: "plan_id",
                         planName: "plan_name",
                         postpaidEnabled: true,
@@ -4626,6 +4666,7 @@ describe("PlansClient", () => {
                         credit_id: "credit_id",
                         credit_name: "credit_name",
                         id: "id",
+                        overdraft_user_controlled: true,
                         plan_id: "plan_id",
                         plan_name: "plan_name",
                         postpaid_enabled: true,
@@ -4958,6 +4999,7 @@ describe("PlansClient", () => {
                         creditId: "credit_id",
                         creditName: "credit_name",
                         id: "id",
+                        overdraftUserControlled: true,
                         planId: "plan_id",
                         planName: "plan_name",
                         postpaidEnabled: true,
@@ -5623,6 +5665,7 @@ describe("PlansClient", () => {
                         credit_id: "credit_id",
                         credit_name: "credit_name",
                         id: "id",
+                        overdraft_user_controlled: true,
                         plan_id: "plan_id",
                         plan_name: "plan_name",
                         postpaid_enabled: true,
@@ -5958,6 +6001,7 @@ describe("PlansClient", () => {
                         creditId: "credit_id",
                         creditName: "credit_name",
                         id: "id",
+                        overdraftUserControlled: true,
                         planId: "plan_id",
                         planName: "plan_name",
                         postpaidEnabled: true,
@@ -6219,6 +6263,7 @@ describe("PlansClient", () => {
                                     billing_credit_auto_topup_enabled: true,
                                     billing_credit_auto_topup_self_service: true,
                                     billing_credit_can_buy_bundles: true,
+                                    billing_credit_overdraft_user_controlled: true,
                                     billing_credit_postpaid_enabled: true,
                                     billing_mode: "granted",
                                     company_credit_amount: 1000000,
@@ -6249,7 +6294,7 @@ describe("PlansClient", () => {
                         gating_days: 1000000,
                         id: "id",
                         is_default: true,
-                        payment_gating: "keep_serving",
+                        payment_gating: "default",
                         provider_type: "metronome",
                         updated_at: "2024-01-15T09:30:00Z",
                     },
@@ -6263,7 +6308,7 @@ describe("PlansClient", () => {
                             gating_days: 1000000,
                             id: "id",
                             is_default: true,
-                            payment_gating: "keep_serving",
+                            payment_gating: "default",
                             provider_type: "metronome",
                             updated_at: "2024-01-15T09:30:00Z",
                         },
@@ -6364,6 +6409,8 @@ describe("PlansClient", () => {
                             total_price: 1000000,
                         },
                     ],
+                    children_count: 1000000,
+                    company_type: "company_type",
                     created_at: "2024-01-15T09:30:00Z",
                     custom_plan_billings: [
                         {
@@ -6440,6 +6487,7 @@ describe("PlansClient", () => {
                         },
                     ],
                     name: "name",
+                    parent: { id: "id", keys: { key: "value" }, name: "name" },
                     payment_methods: [
                         {
                             created_at: "2024-01-15T09:30:00Z",
@@ -6466,6 +6514,7 @@ describe("PlansClient", () => {
                                 billing_credit_auto_topup_enabled: true,
                                 billing_credit_auto_topup_self_service: true,
                                 billing_credit_can_buy_bundles: true,
+                                billing_credit_overdraft_user_controlled: true,
                                 billing_credit_postpaid_enabled: true,
                                 billing_mode: "granted",
                                 company_credit_amount: 1000000,
@@ -6534,6 +6583,14 @@ describe("PlansClient", () => {
                         to_plan_id: "to_plan_id",
                         to_plan_name: "to_plan_name",
                     },
+                    subscription_conflicts: [
+                        {
+                            kind: "kind",
+                            message: "message",
+                            plan_ids: ["plan_ids"],
+                            subscription_ids: ["subscription_ids"],
+                        },
+                    ],
                     traits: { key: "value" },
                     updated_at: "2024-01-15T09:30:00Z",
                     user_count: 1000000,
@@ -6567,6 +6624,7 @@ describe("PlansClient", () => {
                                     billingCreditAutoTopupEnabled: true,
                                     billingCreditAutoTopupSelfService: true,
                                     billingCreditCanBuyBundles: true,
+                                    billingCreditOverdraftUserControlled: true,
                                     billingCreditPostpaidEnabled: true,
                                     billingMode: "granted",
                                     companyCreditAmount: 1000000,
@@ -6599,7 +6657,7 @@ describe("PlansClient", () => {
                         gatingDays: 1000000,
                         id: "id",
                         isDefault: true,
-                        paymentGating: "keep_serving",
+                        paymentGating: "default",
                         providerType: "metronome",
                         updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                     },
@@ -6613,7 +6671,7 @@ describe("PlansClient", () => {
                             gatingDays: 1000000,
                             id: "id",
                             isDefault: true,
-                            paymentGating: "keep_serving",
+                            paymentGating: "default",
                             providerType: "metronome",
                             updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                         },
@@ -6714,6 +6772,8 @@ describe("PlansClient", () => {
                             totalPrice: 1000000,
                         },
                     ],
+                    childrenCount: 1000000,
+                    companyType: "company_type",
                     createdAt: new Date("2024-01-15T09:30:00.000Z"),
                     customPlanBillings: [
                         {
@@ -6796,6 +6856,13 @@ describe("PlansClient", () => {
                         },
                     ],
                     name: "name",
+                    parent: {
+                        id: "id",
+                        keys: {
+                            key: "value",
+                        },
+                        name: "name",
+                    },
                     paymentMethods: [
                         {
                             createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -6822,6 +6889,7 @@ describe("PlansClient", () => {
                                 billingCreditAutoTopupEnabled: true,
                                 billingCreditAutoTopupSelfService: true,
                                 billingCreditCanBuyBundles: true,
+                                billingCreditOverdraftUserControlled: true,
                                 billingCreditPostpaidEnabled: true,
                                 billingMode: "granted",
                                 companyCreditAmount: 1000000,
@@ -6895,6 +6963,14 @@ describe("PlansClient", () => {
                         toPlanId: "to_plan_id",
                         toPlanName: "to_plan_name",
                     },
+                    subscriptionConflicts: [
+                        {
+                            kind: "kind",
+                            message: "message",
+                            planIds: ["plan_ids"],
+                            subscriptionIds: ["subscription_ids"],
+                        },
+                    ],
                     traits: {
                         key: "value",
                     },
@@ -7843,6 +7919,186 @@ describe("PlansClient", () => {
 
         await expect(async () => {
             return await client.plans.getPlanVersionDiff("plan_version_id");
+        }).rejects.toThrow(Schematic.InternalServerError);
+    });
+
+    test("previewNativePublish (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = {
+            excluded_company_ids: ["excluded_company_ids"],
+            migration_strategy: "end_of_billing_period",
+        };
+        const rawResponseBody = {
+            data: {
+                currency: "aed",
+                discount: 1000000,
+                discounts: [{ amount_off: 1000000, applies_to: "base" }],
+                subtotal: 1000000,
+                total: 1000000,
+            },
+            params: { key: "value" },
+        };
+
+        server
+            .mockEndpoint()
+            .post("/plans/version/plan_version_id/native-publish-preview")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.plans.previewNativePublish("plan_version_id", {
+            excludedCompanyIds: ["excluded_company_ids"],
+            migrationStrategy: "end_of_billing_period",
+        });
+        expect(response).toEqual({
+            data: {
+                currency: "aed",
+                discount: 1000000,
+                discounts: [
+                    {
+                        amountOff: 1000000,
+                        appliesTo: "base",
+                    },
+                ],
+                subtotal: 1000000,
+                total: 1000000,
+            },
+            params: {
+                key: "value",
+            },
+        });
+    });
+
+    test("previewNativePublish (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = {
+            excluded_company_ids: ["excluded_company_ids", "excluded_company_ids"],
+            migration_strategy: "end_of_billing_period",
+        };
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/plans/version/plan_version_id/native-publish-preview")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.plans.previewNativePublish("plan_version_id", {
+                excludedCompanyIds: ["excluded_company_ids", "excluded_company_ids"],
+                migrationStrategy: "end_of_billing_period",
+            });
+        }).rejects.toThrow(Schematic.BadRequestError);
+    });
+
+    test("previewNativePublish (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = {
+            excluded_company_ids: ["excluded_company_ids", "excluded_company_ids"],
+            migration_strategy: "end_of_billing_period",
+        };
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/plans/version/plan_version_id/native-publish-preview")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.plans.previewNativePublish("plan_version_id", {
+                excludedCompanyIds: ["excluded_company_ids", "excluded_company_ids"],
+                migrationStrategy: "end_of_billing_period",
+            });
+        }).rejects.toThrow(Schematic.UnauthorizedError);
+    });
+
+    test("previewNativePublish (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = {
+            excluded_company_ids: ["excluded_company_ids", "excluded_company_ids"],
+            migration_strategy: "end_of_billing_period",
+        };
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/plans/version/plan_version_id/native-publish-preview")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.plans.previewNativePublish("plan_version_id", {
+                excludedCompanyIds: ["excluded_company_ids", "excluded_company_ids"],
+                migrationStrategy: "end_of_billing_period",
+            });
+        }).rejects.toThrow(Schematic.ForbiddenError);
+    });
+
+    test("previewNativePublish (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = {
+            excluded_company_ids: ["excluded_company_ids", "excluded_company_ids"],
+            migration_strategy: "end_of_billing_period",
+        };
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/plans/version/plan_version_id/native-publish-preview")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.plans.previewNativePublish("plan_version_id", {
+                excludedCompanyIds: ["excluded_company_ids", "excluded_company_ids"],
+                migrationStrategy: "end_of_billing_period",
+            });
+        }).rejects.toThrow(Schematic.NotFoundError);
+    });
+
+    test("previewNativePublish (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = {
+            excluded_company_ids: ["excluded_company_ids", "excluded_company_ids"],
+            migration_strategy: "end_of_billing_period",
+        };
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/plans/version/plan_version_id/native-publish-preview")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.plans.previewNativePublish("plan_version_id", {
+                excludedCompanyIds: ["excluded_company_ids", "excluded_company_ids"],
+                migrationStrategy: "end_of_billing_period",
+            });
         }).rejects.toThrow(Schematic.InternalServerError);
     });
 

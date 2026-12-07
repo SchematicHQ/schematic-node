@@ -11,6 +11,10 @@ export interface CreditEventLedgerResponseData {
     burnBreakdown?: Schematic.CreditBurnBreakdownLine[];
     company?: Schematic.CompanyLedgerResponseData;
     companyId: string;
+    /** The inference call's cost as a decimal amount in cost_currency (dollars, not cents, for usd). Absent unless one priced inference event drew the row. A draw that spans several grants repeats the whole cost on each row. */
+    cost?: string;
+    /** Lowercase ISO currency code for cost. Absent when cost is. */
+    costCurrency?: string;
     credit?: Schematic.BillingCreditLedgerResponseData;
     creditName: string;
     currency?: Schematic.Currency;

@@ -10,10 +10,6 @@ export const AuditLogExportMetadata: core.serialization.ObjectSchema<
 > = core.serialization.object({
     actorType: core.serialization.property("actor_type", core.serialization.string().optional()),
     endTime: core.serialization.property("end_time", core.serialization.date().optional()),
-    notificationEmailRecipientEmailAddresses: core.serialization.property(
-        "notification_email_recipient_email_addresses",
-        core.serialization.list(core.serialization.string()).optional(),
-    ),
     q: core.serialization.string().optional(),
     startTime: core.serialization.property("start_time", core.serialization.date().optional()),
 });
@@ -22,7 +18,6 @@ export declare namespace AuditLogExportMetadata {
     export interface Raw {
         actor_type?: string | null;
         end_time?: string | null;
-        notification_email_recipient_email_addresses?: string[] | null;
         q?: string | null;
         start_time?: string | null;
     }

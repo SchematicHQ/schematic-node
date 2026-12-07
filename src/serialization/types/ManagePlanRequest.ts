@@ -8,6 +8,7 @@ import { CheckoutFieldValue } from "./CheckoutFieldValue";
 import { Currency } from "./Currency";
 import { PlanPriceCadence } from "./PlanPriceCadence";
 import { PlanSelection } from "./PlanSelection";
+import { SetDiscount } from "./SetDiscount";
 import { UpdateCreditBundleRequestBody } from "./UpdateCreditBundleRequestBody";
 import { UpdatePayInAdvanceRequestBody } from "./UpdatePayInAdvanceRequestBody";
 
@@ -39,6 +40,7 @@ export const ManagePlanRequest: core.serialization.ObjectSchema<
     currency: Currency.optional(),
     customFieldValues: core.serialization.property("custom_field_values", core.serialization.list(CheckoutFieldValue)),
     daysUntilDue: core.serialization.property("days_until_due", core.serialization.number().optional()),
+    discounts: core.serialization.list(SetDiscount).optional(),
     paidOutsideStripe: core.serialization.property("paid_outside_stripe", core.serialization.boolean().optional()),
     payInAdvanceEntitlements: core.serialization.property(
         "pay_in_advance_entitlements",
@@ -75,6 +77,7 @@ export declare namespace ManagePlanRequest {
         currency?: Currency.Raw | null;
         custom_field_values: CheckoutFieldValue.Raw[];
         days_until_due?: number | null;
+        discounts?: SetDiscount.Raw[] | null;
         paid_outside_stripe?: boolean | null;
         pay_in_advance_entitlements: UpdatePayInAdvanceRequestBody.Raw[];
         payment_method_external_id?: string | null;

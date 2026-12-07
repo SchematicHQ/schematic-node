@@ -8,8 +8,12 @@ import type * as Schematic from "../../../index";
 export interface CountCompaniesParams {
     /** If true, filter companies with an active subscription that is set to cancel at the end of the current period; if false, filter companies without one */
     cancelAtPeriodEnd?: boolean;
+    /** Filter companies by their type label */
+    companyType?: string;
     /** Filter companies by one or more credit type IDs (each ID starts with bcrd_) */
     creditTypeIds?: string[];
+    /** If true, leave out companies that have a parent. Ignored when parent_id or ids is set. */
+    excludeChildren?: boolean;
     /** If true, filter companies that have a pending scheduled downgrade; if false, filter companies that do not */
     hasScheduledDowngrade?: boolean;
     /** Filter companies by multiple company IDs (starts with comp_) */
@@ -20,6 +24,8 @@ export interface CountCompaniesParams {
     monetizedSubscriptions?: boolean;
     /** Page offset (default 0) */
     offset?: number;
+    /** Filter to the children of this company (starts with comp_) */
+    parentId?: string;
     /** Filter companies by plan ID (starts with plan_) */
     planId?: string;
     /** Filter companies by one or more plan IDs (each ID starts with plan_) */

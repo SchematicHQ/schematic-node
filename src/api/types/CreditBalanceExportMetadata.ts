@@ -8,6 +8,4 @@ export interface CreditBalanceExportMetadata {
     billingCreditId?: string;
     /** Restrict the export to balances for this company ID (starting with 'comp_') */
     companyId?: string;
-    /** Account member emails to notify when the export completes; empty means the artifact is only retrievable via the API */
-    notificationEmailRecipientEmailAddresses?: string[];
 }

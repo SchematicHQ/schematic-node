@@ -6,6 +6,7 @@ import type * as serializers from "../index";
 import { BillingSubscriptionView } from "./BillingSubscriptionView";
 import { CompanyBillingProfileResponseData } from "./CompanyBillingProfileResponseData";
 import { CompanyEventPeriodMetricsResponseData } from "./CompanyEventPeriodMetricsResponseData";
+import { CompanyParentResponseData } from "./CompanyParentResponseData";
 import { CompanyPlanWithBillingSubView } from "./CompanyPlanWithBillingSubView";
 import { CustomPlanBillingResponseData } from "./CustomPlanBillingResponseData";
 import { EntityKeyDetailResponseData } from "./EntityKeyDetailResponseData";
@@ -16,6 +17,7 @@ import { PaymentMethodResponseData } from "./PaymentMethodResponseData";
 import { PendingMigrationResponseData } from "./PendingMigrationResponseData";
 import { Rule } from "./Rule";
 import { ScheduledDowngradeResponseData } from "./ScheduledDowngradeResponseData";
+import { SubscriptionConflictResponseData } from "./SubscriptionConflictResponseData";
 
 export const CompanyDetailResponseData: core.serialization.ObjectSchema<
     serializers.CompanyDetailResponseData.Raw,
@@ -37,6 +39,8 @@ export const CompanyDetailResponseData: core.serialization.ObjectSchema<
         "billing_subscriptions",
         core.serialization.list(BillingSubscriptionView),
     ),
+    childrenCount: core.serialization.property("children_count", core.serialization.number()),
+    companyType: core.serialization.property("company_type", core.serialization.string().optional()),
     createdAt: core.serialization.property("created_at", core.serialization.date()),
     customPlanBillings: core.serialization.property(
         "custom_plan_billings",
@@ -52,12 +56,17 @@ export const CompanyDetailResponseData: core.serialization.ObjectSchema<
     logoUrl: core.serialization.property("logo_url", core.serialization.string().optional()),
     metrics: core.serialization.list(CompanyEventPeriodMetricsResponseData),
     name: core.serialization.string(),
+    parent: CompanyParentResponseData.optional(),
     paymentMethods: core.serialization.property("payment_methods", core.serialization.list(PaymentMethodResponseData)),
     pendingMigration: core.serialization.property("pending_migration", PendingMigrationResponseData.optional()),
     plan: CompanyPlanWithBillingSubView.optional(),
     plans: core.serialization.list(GenericPreviewObject),
     rules: core.serialization.list(Rule),
     scheduledDowngrade: core.serialization.property("scheduled_downgrade", ScheduledDowngradeResponseData.optional()),
+    subscriptionConflicts: core.serialization.property(
+        "subscription_conflicts",
+        core.serialization.list(SubscriptionConflictResponseData).optional(),
+    ),
     traits: core.serialization.record(core.serialization.string(), core.serialization.unknown()).optional(),
     updatedAt: core.serialization.property("updated_at", core.serialization.date()),
     userCount: core.serialization.property("user_count", core.serialization.number()),
@@ -72,6 +81,8 @@ export declare namespace CompanyDetailResponseData {
         billing_profiles?: CompanyBillingProfileResponseData.Raw[] | null;
         billing_subscription?: BillingSubscriptionView.Raw | null;
         billing_subscriptions: BillingSubscriptionView.Raw[];
+        children_count: number;
+        company_type?: string | null;
         created_at: string;
         custom_plan_billings: CustomPlanBillingResponseData.Raw[];
         default_payment_method?: PaymentMethodResponseData.Raw | null;
@@ -84,12 +95,14 @@ export declare namespace CompanyDetailResponseData {
         logo_url?: string | null;
         metrics: CompanyEventPeriodMetricsResponseData.Raw[];
         name: string;
+        parent?: CompanyParentResponseData.Raw | null;
         payment_methods: PaymentMethodResponseData.Raw[];
         pending_migration?: PendingMigrationResponseData.Raw | null;
         plan?: CompanyPlanWithBillingSubView.Raw | null;
         plans: GenericPreviewObject.Raw[];
         rules: Rule.Raw[];
         scheduled_downgrade?: ScheduledDowngradeResponseData.Raw | null;
+        subscription_conflicts?: SubscriptionConflictResponseData.Raw[] | null;
         traits?: Record<string, unknown> | null;
         updated_at: string;
         user_count: number;

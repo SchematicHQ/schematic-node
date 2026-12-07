@@ -795,6 +795,181 @@ describe("IntegrationsapiClient", () => {
         }).rejects.toThrow(Schematic.InternalServerError);
     });
 
+    test("setStripePaymentsOnly (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = {};
+        const rawResponseBody = {
+            data: {
+                capabilities: { author_plans: true, checkout: true, edit_billing: true },
+                config: {
+                    company_matching_criteria: "billing_meta_object",
+                    company_matching_field: "company_matching_field",
+                    config: { type: "clerk" },
+                    created_at: "2024-01-15T09:30:00Z",
+                    id: "id",
+                    integration_id: "integration_id",
+                    is_app_install: true,
+                    is_connect_install: true,
+                    live_mode: true,
+                    updated_at: "2024-01-15T09:30:00Z",
+                },
+                integration: {
+                    created_at: "2024-01-15T09:30:00Z",
+                    id: "id",
+                    state: "active",
+                    type: "clerk",
+                    updated_at: "2024-01-15T09:30:00Z",
+                },
+            },
+            params: { key: "value" },
+        };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/stripe/payments-only")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.integrationsapi.setStripePaymentsOnly();
+        expect(response).toEqual({
+            data: {
+                capabilities: {
+                    authorPlans: true,
+                    checkout: true,
+                    editBilling: true,
+                },
+                config: {
+                    companyMatchingCriteria: "billing_meta_object",
+                    companyMatchingField: "company_matching_field",
+                    config: {
+                        type: "clerk",
+                    },
+                    createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                    id: "id",
+                    integrationId: "integration_id",
+                    isAppInstall: true,
+                    isConnectInstall: true,
+                    liveMode: true,
+                    updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                },
+                integration: {
+                    createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                    id: "id",
+                    state: "active",
+                    type: "clerk",
+                    updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                },
+            },
+            params: {
+                key: "value",
+            },
+        });
+    });
+
+    test("setStripePaymentsOnly (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = {};
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/stripe/payments-only")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrationsapi.setStripePaymentsOnly();
+        }).rejects.toThrow(Schematic.BadRequestError);
+    });
+
+    test("setStripePaymentsOnly (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = {};
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/stripe/payments-only")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrationsapi.setStripePaymentsOnly();
+        }).rejects.toThrow(Schematic.UnauthorizedError);
+    });
+
+    test("setStripePaymentsOnly (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = {};
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/stripe/payments-only")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrationsapi.setStripePaymentsOnly();
+        }).rejects.toThrow(Schematic.ForbiddenError);
+    });
+
+    test("setStripePaymentsOnly (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = {};
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/stripe/payments-only")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrationsapi.setStripePaymentsOnly();
+        }).rejects.toThrow(Schematic.NotFoundError);
+    });
+
+    test("setStripePaymentsOnly (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = {};
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/stripe/payments-only")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrationsapi.setStripePaymentsOnly();
+        }).rejects.toThrow(Schematic.InternalServerError);
+    });
+
     test("getStripeSandboxClaimLink (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
@@ -2051,6 +2226,444 @@ describe("IntegrationsapiClient", () => {
 
         await expect(async () => {
             return await client.integrationsapi.getZuoraCalloutSigningSecret();
+        }).rejects.toThrow(Schematic.InternalServerError);
+    });
+
+    test("listZuoraCreditBundleMappings (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {
+            data: [
+                {
+                    created_at: "2024-01-15T09:30:00Z",
+                    credit_bundle_id: "credit_bundle_id",
+                    credit_bundle_name: "credit_bundle_name",
+                    credit_bundle_quantity: 1000000,
+                    credit_bundle_status: "active",
+                    credit_id: "credit_id",
+                    credit_name: "credit_name",
+                    id: "id",
+                    rate_plan_id: "rate_plan_id",
+                    updated_at: "2024-01-15T09:30:00Z",
+                },
+            ],
+            params: { limit: 1000000, offset: 1000000 },
+        };
+
+        server
+            .mockEndpoint()
+            .get("/integrations/zuora/credit-bundle-mappings")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.integrationsapi.listZuoraCreditBundleMappings({
+            limit: 1000000,
+            offset: 1000000,
+        });
+        expect(response).toEqual({
+            data: [
+                {
+                    createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                    creditBundleId: "credit_bundle_id",
+                    creditBundleName: "credit_bundle_name",
+                    creditBundleQuantity: 1000000,
+                    creditBundleStatus: "active",
+                    creditId: "credit_id",
+                    creditName: "credit_name",
+                    id: "id",
+                    ratePlanId: "rate_plan_id",
+                    updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                },
+            ],
+            params: {
+                limit: 1000000,
+                offset: 1000000,
+            },
+        });
+    });
+
+    test("listZuoraCreditBundleMappings (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .get("/integrations/zuora/credit-bundle-mappings")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrationsapi.listZuoraCreditBundleMappings();
+        }).rejects.toThrow(Schematic.BadRequestError);
+    });
+
+    test("listZuoraCreditBundleMappings (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .get("/integrations/zuora/credit-bundle-mappings")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrationsapi.listZuoraCreditBundleMappings();
+        }).rejects.toThrow(Schematic.UnauthorizedError);
+    });
+
+    test("listZuoraCreditBundleMappings (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .get("/integrations/zuora/credit-bundle-mappings")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrationsapi.listZuoraCreditBundleMappings();
+        }).rejects.toThrow(Schematic.ForbiddenError);
+    });
+
+    test("listZuoraCreditBundleMappings (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .get("/integrations/zuora/credit-bundle-mappings")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrationsapi.listZuoraCreditBundleMappings();
+        }).rejects.toThrow(Schematic.NotFoundError);
+    });
+
+    test("listZuoraCreditBundleMappings (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .get("/integrations/zuora/credit-bundle-mappings")
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrationsapi.listZuoraCreditBundleMappings();
+        }).rejects.toThrow(Schematic.InternalServerError);
+    });
+
+    test("upsertZuoraCreditBundleMapping (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { credit_bundle_id: "credit_bundle_id", rate_plan_id: "rate_plan_id" };
+        const rawResponseBody = {
+            data: {
+                created_at: "2024-01-15T09:30:00Z",
+                credit_bundle_id: "credit_bundle_id",
+                credit_bundle_name: "credit_bundle_name",
+                credit_bundle_quantity: 1000000,
+                credit_bundle_status: "active",
+                credit_id: "credit_id",
+                credit_name: "credit_name",
+                id: "id",
+                rate_plan_id: "rate_plan_id",
+                updated_at: "2024-01-15T09:30:00Z",
+            },
+            params: { key: "value" },
+        };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/zuora/credit-bundle-mappings")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.integrationsapi.upsertZuoraCreditBundleMapping({
+            creditBundleId: "credit_bundle_id",
+            ratePlanId: "rate_plan_id",
+        });
+        expect(response).toEqual({
+            data: {
+                createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                creditBundleId: "credit_bundle_id",
+                creditBundleName: "credit_bundle_name",
+                creditBundleQuantity: 1000000,
+                creditBundleStatus: "active",
+                creditId: "credit_id",
+                creditName: "credit_name",
+                id: "id",
+                ratePlanId: "rate_plan_id",
+                updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+            },
+            params: {
+                key: "value",
+            },
+        });
+    });
+
+    test("upsertZuoraCreditBundleMapping (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { credit_bundle_id: "credit_bundle_id", rate_plan_id: "rate_plan_id" };
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/zuora/credit-bundle-mappings")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrationsapi.upsertZuoraCreditBundleMapping({
+                creditBundleId: "credit_bundle_id",
+                ratePlanId: "rate_plan_id",
+            });
+        }).rejects.toThrow(Schematic.BadRequestError);
+    });
+
+    test("upsertZuoraCreditBundleMapping (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { credit_bundle_id: "credit_bundle_id", rate_plan_id: "rate_plan_id" };
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/zuora/credit-bundle-mappings")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrationsapi.upsertZuoraCreditBundleMapping({
+                creditBundleId: "credit_bundle_id",
+                ratePlanId: "rate_plan_id",
+            });
+        }).rejects.toThrow(Schematic.UnauthorizedError);
+    });
+
+    test("upsertZuoraCreditBundleMapping (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { credit_bundle_id: "credit_bundle_id", rate_plan_id: "rate_plan_id" };
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/zuora/credit-bundle-mappings")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrationsapi.upsertZuoraCreditBundleMapping({
+                creditBundleId: "credit_bundle_id",
+                ratePlanId: "rate_plan_id",
+            });
+        }).rejects.toThrow(Schematic.ForbiddenError);
+    });
+
+    test("upsertZuoraCreditBundleMapping (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { credit_bundle_id: "credit_bundle_id", rate_plan_id: "rate_plan_id" };
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/zuora/credit-bundle-mappings")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrationsapi.upsertZuoraCreditBundleMapping({
+                creditBundleId: "credit_bundle_id",
+                ratePlanId: "rate_plan_id",
+            });
+        }).rejects.toThrow(Schematic.NotFoundError);
+    });
+
+    test("upsertZuoraCreditBundleMapping (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { credit_bundle_id: "credit_bundle_id", rate_plan_id: "rate_plan_id" };
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/zuora/credit-bundle-mappings")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrationsapi.upsertZuoraCreditBundleMapping({
+                creditBundleId: "credit_bundle_id",
+                ratePlanId: "rate_plan_id",
+            });
+        }).rejects.toThrow(Schematic.InternalServerError);
+    });
+
+    test("deleteZuoraCreditBundleMapping (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { data: { deleted: true }, params: { key: "value" } };
+
+        server
+            .mockEndpoint()
+            .delete("/integrations/zuora/credit-bundle-mappings/mapping_id")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.integrationsapi.deleteZuoraCreditBundleMapping("mapping_id");
+        expect(response).toEqual({
+            data: {
+                deleted: true,
+            },
+            params: {
+                key: "value",
+            },
+        });
+    });
+
+    test("deleteZuoraCreditBundleMapping (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .delete("/integrations/zuora/credit-bundle-mappings/mapping_id")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrationsapi.deleteZuoraCreditBundleMapping("mapping_id");
+        }).rejects.toThrow(Schematic.BadRequestError);
+    });
+
+    test("deleteZuoraCreditBundleMapping (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .delete("/integrations/zuora/credit-bundle-mappings/mapping_id")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrationsapi.deleteZuoraCreditBundleMapping("mapping_id");
+        }).rejects.toThrow(Schematic.UnauthorizedError);
+    });
+
+    test("deleteZuoraCreditBundleMapping (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .delete("/integrations/zuora/credit-bundle-mappings/mapping_id")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrationsapi.deleteZuoraCreditBundleMapping("mapping_id");
+        }).rejects.toThrow(Schematic.ForbiddenError);
+    });
+
+    test("deleteZuoraCreditBundleMapping (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .delete("/integrations/zuora/credit-bundle-mappings/mapping_id")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrationsapi.deleteZuoraCreditBundleMapping("mapping_id");
+        }).rejects.toThrow(Schematic.NotFoundError);
+    });
+
+    test("deleteZuoraCreditBundleMapping (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .delete("/integrations/zuora/credit-bundle-mappings/mapping_id")
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrationsapi.deleteZuoraCreditBundleMapping("mapping_id");
         }).rejects.toThrow(Schematic.InternalServerError);
     });
 

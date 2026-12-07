@@ -3,13 +3,18 @@
 import type * as Schematic from "../index";
 
 export interface BillingAppliedDiscountResponseData {
+    /** For a discount still to run, what it takes off a full period of the subscription's recurring lines, in minor units of currency. Usage billed in arrears is left out. */
+    amountOffPerPeriod?: number;
     appliesTo: Schematic.DiscountTarget;
     companyId: string;
     createdAt: Date;
+    /** What amount_off_per_period is in: the subscription's currency when the discount starts. */
+    currency?: Schematic.Currency;
     discount?: Schematic.BillingDiscountResponseData;
     /** When the discount was ended. Null while it runs or waits to begin. */
     endedAt?: Date;
     id: string;
+    lineKey?: string;
     /** How many billing periods the discount has taken money off. */
     periodsUsed: number;
     startsAt: Date;

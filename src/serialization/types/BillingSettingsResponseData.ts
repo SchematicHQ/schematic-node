@@ -13,6 +13,7 @@ export const BillingSettingsResponseData: core.serialization.ObjectSchema<
     defaultCollector: core.serialization.property("default_collector", Collector),
     defaultProviderType: core.serialization.property("default_provider_type", BillingProviderType.optional()),
     invoiceReplyToEmail: core.serialization.property("invoice_reply_to_email", core.serialization.string().optional()),
+    schematicBillingEnabled: core.serialization.property("schematic_billing_enabled", core.serialization.boolean()),
 });
 
 export declare namespace BillingSettingsResponseData {
@@ -20,5 +21,6 @@ export declare namespace BillingSettingsResponseData {
         default_collector: Collector.Raw;
         default_provider_type?: BillingProviderType.Raw | null;
         invoice_reply_to_email?: string | null;
+        schematic_billing_enabled: boolean;
     }
 }

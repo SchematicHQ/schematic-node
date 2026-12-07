@@ -13,8 +13,6 @@ export interface EventExportMetadata {
     eventTypes?: Schematic.EventExportMetadataEventTypesItem[];
     /** Restrict the export to flag-check events for this flag ID (starting with 'flag_') */
     flagId?: string;
-    /** Account member emails to notify when the export completes; empty means the artifact is only retrievable via the API */
-    notificationEmailRecipientEmailAddresses?: string[];
     /** Restrict the export to events captured at or after this time */
     startTime?: Date;
     /** Restrict the export to events for this user ID (starting with 'user_') */

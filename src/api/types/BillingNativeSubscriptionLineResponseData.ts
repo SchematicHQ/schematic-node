@@ -20,7 +20,11 @@ export interface BillingNativeSubscriptionLineResponseData {
     /** The feature the line bills for when its price belongs to a plan entitlement, such as seats. Null on a plan's own price, an add-on's and a credit's. */
     featureName?: string;
     id: string;
+    /** The credits the plan grants inside its price, which are no line of their own. Empty except on the base line. */
+    includedCredits: Schematic.BillingNativeIncludedCreditResponseData[];
     kind: Schematic.LineKind;
+    /** What a discount on just this line names it by: feature:<feature_id>, addon:<add_on_id> or credit:<credit_id>:grant_billed. Null on the plan's own price. */
+    lineKey?: string;
     quantity: number;
     /** The plan, add-on or plan credit grant the line compiles from. */
     sourceId: string;

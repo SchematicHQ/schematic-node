@@ -1028,6 +1028,7 @@ describe("CheckoutClient", () => {
                             credit_id: "credit_id",
                             credit_name: "credit_name",
                             id: "id",
+                            overdraft_user_controlled: true,
                             plan_id: "plan_id",
                             plan_name: "plan_name",
                             postpaid_enabled: true,
@@ -1127,6 +1128,7 @@ describe("CheckoutClient", () => {
                                     billing_credit_auto_topup_enabled: true,
                                     billing_credit_auto_topup_self_service: true,
                                     billing_credit_can_buy_bundles: true,
+                                    billing_credit_overdraft_user_controlled: true,
                                     billing_credit_postpaid_enabled: true,
                                     billing_mode: "granted",
                                     company_credit_amount: 1000000,
@@ -1157,7 +1159,7 @@ describe("CheckoutClient", () => {
                         gating_days: 1000000,
                         id: "id",
                         is_default: true,
-                        payment_gating: "keep_serving",
+                        payment_gating: "default",
                         provider_type: "metronome",
                         updated_at: "2024-01-15T09:30:00Z",
                     },
@@ -1171,7 +1173,7 @@ describe("CheckoutClient", () => {
                             gating_days: 1000000,
                             id: "id",
                             is_default: true,
-                            payment_gating: "keep_serving",
+                            payment_gating: "default",
                             provider_type: "metronome",
                             updated_at: "2024-01-15T09:30:00Z",
                         },
@@ -1272,6 +1274,8 @@ describe("CheckoutClient", () => {
                             total_price: 1000000,
                         },
                     ],
+                    children_count: 1000000,
+                    company_type: "company_type",
                     created_at: "2024-01-15T09:30:00Z",
                     custom_plan_billings: [
                         {
@@ -1348,6 +1352,7 @@ describe("CheckoutClient", () => {
                         },
                     ],
                     name: "name",
+                    parent: { id: "id", keys: { key: "value" }, name: "name" },
                     payment_methods: [
                         {
                             created_at: "2024-01-15T09:30:00Z",
@@ -1374,6 +1379,7 @@ describe("CheckoutClient", () => {
                                 billing_credit_auto_topup_enabled: true,
                                 billing_credit_auto_topup_self_service: true,
                                 billing_credit_can_buy_bundles: true,
+                                billing_credit_overdraft_user_controlled: true,
                                 billing_credit_postpaid_enabled: true,
                                 billing_mode: "granted",
                                 company_credit_amount: 1000000,
@@ -1442,6 +1448,14 @@ describe("CheckoutClient", () => {
                         to_plan_id: "to_plan_id",
                         to_plan_name: "to_plan_name",
                     },
+                    subscription_conflicts: [
+                        {
+                            kind: "kind",
+                            message: "message",
+                            plan_ids: ["plan_ids"],
+                            subscription_ids: ["subscription_ids"],
+                        },
+                    ],
                     traits: { key: "value" },
                     updated_at: "2024-01-15T09:30:00Z",
                     user_count: 1000000,
@@ -1654,6 +1668,7 @@ describe("CheckoutClient", () => {
                             credit_id: "credit_id",
                             credit_name: "credit_name",
                             id: "id",
+                            overdraft_user_controlled: true,
                             plan_id: "plan_id",
                             plan_name: "plan_name",
                             postpaid_enabled: true,
@@ -2194,6 +2209,7 @@ describe("CheckoutClient", () => {
                             creditId: "credit_id",
                             creditName: "credit_name",
                             id: "id",
+                            overdraftUserControlled: true,
                             planId: "plan_id",
                             planName: "plan_name",
                             postpaidEnabled: true,
@@ -2312,6 +2328,7 @@ describe("CheckoutClient", () => {
                                     billingCreditAutoTopupEnabled: true,
                                     billingCreditAutoTopupSelfService: true,
                                     billingCreditCanBuyBundles: true,
+                                    billingCreditOverdraftUserControlled: true,
                                     billingCreditPostpaidEnabled: true,
                                     billingMode: "granted",
                                     companyCreditAmount: 1000000,
@@ -2344,7 +2361,7 @@ describe("CheckoutClient", () => {
                         gatingDays: 1000000,
                         id: "id",
                         isDefault: true,
-                        paymentGating: "keep_serving",
+                        paymentGating: "default",
                         providerType: "metronome",
                         updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                     },
@@ -2358,7 +2375,7 @@ describe("CheckoutClient", () => {
                             gatingDays: 1000000,
                             id: "id",
                             isDefault: true,
-                            paymentGating: "keep_serving",
+                            paymentGating: "default",
                             providerType: "metronome",
                             updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                         },
@@ -2459,6 +2476,8 @@ describe("CheckoutClient", () => {
                             totalPrice: 1000000,
                         },
                     ],
+                    childrenCount: 1000000,
+                    companyType: "company_type",
                     createdAt: new Date("2024-01-15T09:30:00.000Z"),
                     customPlanBillings: [
                         {
@@ -2541,6 +2560,13 @@ describe("CheckoutClient", () => {
                         },
                     ],
                     name: "name",
+                    parent: {
+                        id: "id",
+                        keys: {
+                            key: "value",
+                        },
+                        name: "name",
+                    },
                     paymentMethods: [
                         {
                             createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -2567,6 +2593,7 @@ describe("CheckoutClient", () => {
                                 billingCreditAutoTopupEnabled: true,
                                 billingCreditAutoTopupSelfService: true,
                                 billingCreditCanBuyBundles: true,
+                                billingCreditOverdraftUserControlled: true,
                                 billingCreditPostpaidEnabled: true,
                                 billingMode: "granted",
                                 companyCreditAmount: 1000000,
@@ -2640,6 +2667,14 @@ describe("CheckoutClient", () => {
                         toPlanId: "to_plan_id",
                         toPlanName: "to_plan_name",
                     },
+                    subscriptionConflicts: [
+                        {
+                            kind: "kind",
+                            message: "message",
+                            planIds: ["plan_ids"],
+                            subscriptionIds: ["subscription_ids"],
+                        },
+                    ],
                     traits: {
                         key: "value",
                     },
@@ -2897,6 +2932,7 @@ describe("CheckoutClient", () => {
                             creditId: "credit_id",
                             creditName: "credit_name",
                             id: "id",
+                            overdraftUserControlled: true,
                             planId: "plan_id",
                             planName: "plan_name",
                             postpaidEnabled: true,
@@ -4443,6 +4479,7 @@ describe("CheckoutClient", () => {
                                     billing_credit_auto_topup_enabled: true,
                                     billing_credit_auto_topup_self_service: true,
                                     billing_credit_can_buy_bundles: true,
+                                    billing_credit_overdraft_user_controlled: true,
                                     billing_credit_postpaid_enabled: true,
                                     billing_mode: "granted",
                                     company_credit_amount: 1000000,
@@ -4473,7 +4510,7 @@ describe("CheckoutClient", () => {
                         gating_days: 1000000,
                         id: "id",
                         is_default: true,
-                        payment_gating: "keep_serving",
+                        payment_gating: "default",
                         provider_type: "metronome",
                         updated_at: "2024-01-15T09:30:00Z",
                     },
@@ -4487,7 +4524,7 @@ describe("CheckoutClient", () => {
                             gating_days: 1000000,
                             id: "id",
                             is_default: true,
-                            payment_gating: "keep_serving",
+                            payment_gating: "default",
                             provider_type: "metronome",
                             updated_at: "2024-01-15T09:30:00Z",
                         },
@@ -4588,6 +4625,8 @@ describe("CheckoutClient", () => {
                             total_price: 1000000,
                         },
                     ],
+                    children_count: 1000000,
+                    company_type: "company_type",
                     created_at: "2024-01-15T09:30:00Z",
                     custom_plan_billings: [
                         {
@@ -4664,6 +4703,7 @@ describe("CheckoutClient", () => {
                         },
                     ],
                     name: "name",
+                    parent: { id: "id", keys: { key: "value" }, name: "name" },
                     payment_methods: [
                         {
                             created_at: "2024-01-15T09:30:00Z",
@@ -4690,6 +4730,7 @@ describe("CheckoutClient", () => {
                                 billing_credit_auto_topup_enabled: true,
                                 billing_credit_auto_topup_self_service: true,
                                 billing_credit_can_buy_bundles: true,
+                                billing_credit_overdraft_user_controlled: true,
                                 billing_credit_postpaid_enabled: true,
                                 billing_mode: "granted",
                                 company_credit_amount: 1000000,
@@ -4758,6 +4799,14 @@ describe("CheckoutClient", () => {
                         to_plan_id: "to_plan_id",
                         to_plan_name: "to_plan_name",
                     },
+                    subscription_conflicts: [
+                        {
+                            kind: "kind",
+                            message: "message",
+                            plan_ids: ["plan_ids"],
+                            subscription_ids: ["subscription_ids"],
+                        },
+                    ],
                     traits: { key: "value" },
                     updated_at: "2024-01-15T09:30:00Z",
                     user_count: 1000000,
@@ -4818,6 +4867,7 @@ describe("CheckoutClient", () => {
                                     billingCreditAutoTopupEnabled: true,
                                     billingCreditAutoTopupSelfService: true,
                                     billingCreditCanBuyBundles: true,
+                                    billingCreditOverdraftUserControlled: true,
                                     billingCreditPostpaidEnabled: true,
                                     billingMode: "granted",
                                     companyCreditAmount: 1000000,
@@ -4850,7 +4900,7 @@ describe("CheckoutClient", () => {
                         gatingDays: 1000000,
                         id: "id",
                         isDefault: true,
-                        paymentGating: "keep_serving",
+                        paymentGating: "default",
                         providerType: "metronome",
                         updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                     },
@@ -4864,7 +4914,7 @@ describe("CheckoutClient", () => {
                             gatingDays: 1000000,
                             id: "id",
                             isDefault: true,
-                            paymentGating: "keep_serving",
+                            paymentGating: "default",
                             providerType: "metronome",
                             updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                         },
@@ -4965,6 +5015,8 @@ describe("CheckoutClient", () => {
                             totalPrice: 1000000,
                         },
                     ],
+                    childrenCount: 1000000,
+                    companyType: "company_type",
                     createdAt: new Date("2024-01-15T09:30:00.000Z"),
                     customPlanBillings: [
                         {
@@ -5047,6 +5099,13 @@ describe("CheckoutClient", () => {
                         },
                     ],
                     name: "name",
+                    parent: {
+                        id: "id",
+                        keys: {
+                            key: "value",
+                        },
+                        name: "name",
+                    },
                     paymentMethods: [
                         {
                             createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -5073,6 +5132,7 @@ describe("CheckoutClient", () => {
                                 billingCreditAutoTopupEnabled: true,
                                 billingCreditAutoTopupSelfService: true,
                                 billingCreditCanBuyBundles: true,
+                                billingCreditOverdraftUserControlled: true,
                                 billingCreditPostpaidEnabled: true,
                                 billingMode: "granted",
                                 companyCreditAmount: 1000000,
@@ -5146,6 +5206,14 @@ describe("CheckoutClient", () => {
                         toPlanId: "to_plan_id",
                         toPlanName: "to_plan_name",
                     },
+                    subscriptionConflicts: [
+                        {
+                            kind: "kind",
+                            message: "message",
+                            planIds: ["plan_ids"],
+                            subscriptionIds: ["subscription_ids"],
+                        },
+                    ],
                     traits: {
                         key: "value",
                     },
@@ -6131,6 +6199,7 @@ describe("CheckoutClient", () => {
                                     billing_credit_auto_topup_enabled: true,
                                     billing_credit_auto_topup_self_service: true,
                                     billing_credit_can_buy_bundles: true,
+                                    billing_credit_overdraft_user_controlled: true,
                                     billing_credit_postpaid_enabled: true,
                                     billing_mode: "granted",
                                     company_credit_amount: 1000000,
@@ -6161,7 +6230,7 @@ describe("CheckoutClient", () => {
                         gating_days: 1000000,
                         id: "id",
                         is_default: true,
-                        payment_gating: "keep_serving",
+                        payment_gating: "default",
                         provider_type: "metronome",
                         updated_at: "2024-01-15T09:30:00Z",
                     },
@@ -6175,7 +6244,7 @@ describe("CheckoutClient", () => {
                             gating_days: 1000000,
                             id: "id",
                             is_default: true,
-                            payment_gating: "keep_serving",
+                            payment_gating: "default",
                             provider_type: "metronome",
                             updated_at: "2024-01-15T09:30:00Z",
                         },
@@ -6276,6 +6345,8 @@ describe("CheckoutClient", () => {
                             total_price: 1000000,
                         },
                     ],
+                    children_count: 1000000,
+                    company_type: "company_type",
                     created_at: "2024-01-15T09:30:00Z",
                     custom_plan_billings: [
                         {
@@ -6352,6 +6423,7 @@ describe("CheckoutClient", () => {
                         },
                     ],
                     name: "name",
+                    parent: { id: "id", keys: { key: "value" }, name: "name" },
                     payment_methods: [
                         {
                             created_at: "2024-01-15T09:30:00Z",
@@ -6378,6 +6450,7 @@ describe("CheckoutClient", () => {
                                 billing_credit_auto_topup_enabled: true,
                                 billing_credit_auto_topup_self_service: true,
                                 billing_credit_can_buy_bundles: true,
+                                billing_credit_overdraft_user_controlled: true,
                                 billing_credit_postpaid_enabled: true,
                                 billing_mode: "granted",
                                 company_credit_amount: 1000000,
@@ -6446,6 +6519,14 @@ describe("CheckoutClient", () => {
                         to_plan_id: "to_plan_id",
                         to_plan_name: "to_plan_name",
                     },
+                    subscription_conflicts: [
+                        {
+                            kind: "kind",
+                            message: "message",
+                            plan_ids: ["plan_ids"],
+                            subscription_ids: ["subscription_ids"],
+                        },
+                    ],
                     traits: { key: "value" },
                     updated_at: "2024-01-15T09:30:00Z",
                     user_count: 1000000,
@@ -6483,6 +6564,7 @@ describe("CheckoutClient", () => {
                                     billingCreditAutoTopupEnabled: true,
                                     billingCreditAutoTopupSelfService: true,
                                     billingCreditCanBuyBundles: true,
+                                    billingCreditOverdraftUserControlled: true,
                                     billingCreditPostpaidEnabled: true,
                                     billingMode: "granted",
                                     companyCreditAmount: 1000000,
@@ -6515,7 +6597,7 @@ describe("CheckoutClient", () => {
                         gatingDays: 1000000,
                         id: "id",
                         isDefault: true,
-                        paymentGating: "keep_serving",
+                        paymentGating: "default",
                         providerType: "metronome",
                         updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                     },
@@ -6529,7 +6611,7 @@ describe("CheckoutClient", () => {
                             gatingDays: 1000000,
                             id: "id",
                             isDefault: true,
-                            paymentGating: "keep_serving",
+                            paymentGating: "default",
                             providerType: "metronome",
                             updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                         },
@@ -6630,6 +6712,8 @@ describe("CheckoutClient", () => {
                             totalPrice: 1000000,
                         },
                     ],
+                    childrenCount: 1000000,
+                    companyType: "company_type",
                     createdAt: new Date("2024-01-15T09:30:00.000Z"),
                     customPlanBillings: [
                         {
@@ -6712,6 +6796,13 @@ describe("CheckoutClient", () => {
                         },
                     ],
                     name: "name",
+                    parent: {
+                        id: "id",
+                        keys: {
+                            key: "value",
+                        },
+                        name: "name",
+                    },
                     paymentMethods: [
                         {
                             createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -6738,6 +6829,7 @@ describe("CheckoutClient", () => {
                                 billingCreditAutoTopupEnabled: true,
                                 billingCreditAutoTopupSelfService: true,
                                 billingCreditCanBuyBundles: true,
+                                billingCreditOverdraftUserControlled: true,
                                 billingCreditPostpaidEnabled: true,
                                 billingMode: "granted",
                                 companyCreditAmount: 1000000,
@@ -6811,6 +6903,14 @@ describe("CheckoutClient", () => {
                         toPlanId: "to_plan_id",
                         toPlanName: "to_plan_name",
                     },
+                    subscriptionConflicts: [
+                        {
+                            kind: "kind",
+                            message: "message",
+                            planIds: ["plan_ids"],
+                            subscriptionIds: ["subscription_ids"],
+                        },
+                    ],
                     traits: {
                         key: "value",
                     },
@@ -6960,6 +7060,7 @@ describe("CheckoutClient", () => {
                                     billing_credit_auto_topup_enabled: true,
                                     billing_credit_auto_topup_self_service: true,
                                     billing_credit_can_buy_bundles: true,
+                                    billing_credit_overdraft_user_controlled: true,
                                     billing_credit_postpaid_enabled: true,
                                     billing_mode: "granted",
                                     company_credit_amount: 1000000,
@@ -6990,7 +7091,7 @@ describe("CheckoutClient", () => {
                         gating_days: 1000000,
                         id: "id",
                         is_default: true,
-                        payment_gating: "keep_serving",
+                        payment_gating: "default",
                         provider_type: "metronome",
                         updated_at: "2024-01-15T09:30:00Z",
                     },
@@ -7004,7 +7105,7 @@ describe("CheckoutClient", () => {
                             gating_days: 1000000,
                             id: "id",
                             is_default: true,
-                            payment_gating: "keep_serving",
+                            payment_gating: "default",
                             provider_type: "metronome",
                             updated_at: "2024-01-15T09:30:00Z",
                         },
@@ -7105,6 +7206,8 @@ describe("CheckoutClient", () => {
                             total_price: 1000000,
                         },
                     ],
+                    children_count: 1000000,
+                    company_type: "company_type",
                     created_at: "2024-01-15T09:30:00Z",
                     custom_plan_billings: [
                         {
@@ -7181,6 +7284,7 @@ describe("CheckoutClient", () => {
                         },
                     ],
                     name: "name",
+                    parent: { id: "id", keys: { key: "value" }, name: "name" },
                     payment_methods: [
                         {
                             created_at: "2024-01-15T09:30:00Z",
@@ -7207,6 +7311,7 @@ describe("CheckoutClient", () => {
                                 billing_credit_auto_topup_enabled: true,
                                 billing_credit_auto_topup_self_service: true,
                                 billing_credit_can_buy_bundles: true,
+                                billing_credit_overdraft_user_controlled: true,
                                 billing_credit_postpaid_enabled: true,
                                 billing_mode: "granted",
                                 company_credit_amount: 1000000,
@@ -7275,6 +7380,14 @@ describe("CheckoutClient", () => {
                         to_plan_id: "to_plan_id",
                         to_plan_name: "to_plan_name",
                     },
+                    subscription_conflicts: [
+                        {
+                            kind: "kind",
+                            message: "message",
+                            plan_ids: ["plan_ids"],
+                            subscription_ids: ["subscription_ids"],
+                        },
+                    ],
                     traits: { key: "value" },
                     updated_at: "2024-01-15T09:30:00Z",
                     user_count: 1000000,
@@ -7313,6 +7426,7 @@ describe("CheckoutClient", () => {
                                     billingCreditAutoTopupEnabled: true,
                                     billingCreditAutoTopupSelfService: true,
                                     billingCreditCanBuyBundles: true,
+                                    billingCreditOverdraftUserControlled: true,
                                     billingCreditPostpaidEnabled: true,
                                     billingMode: "granted",
                                     companyCreditAmount: 1000000,
@@ -7345,7 +7459,7 @@ describe("CheckoutClient", () => {
                         gatingDays: 1000000,
                         id: "id",
                         isDefault: true,
-                        paymentGating: "keep_serving",
+                        paymentGating: "default",
                         providerType: "metronome",
                         updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                     },
@@ -7359,7 +7473,7 @@ describe("CheckoutClient", () => {
                             gatingDays: 1000000,
                             id: "id",
                             isDefault: true,
-                            paymentGating: "keep_serving",
+                            paymentGating: "default",
                             providerType: "metronome",
                             updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                         },
@@ -7460,6 +7574,8 @@ describe("CheckoutClient", () => {
                             totalPrice: 1000000,
                         },
                     ],
+                    childrenCount: 1000000,
+                    companyType: "company_type",
                     createdAt: new Date("2024-01-15T09:30:00.000Z"),
                     customPlanBillings: [
                         {
@@ -7542,6 +7658,13 @@ describe("CheckoutClient", () => {
                         },
                     ],
                     name: "name",
+                    parent: {
+                        id: "id",
+                        keys: {
+                            key: "value",
+                        },
+                        name: "name",
+                    },
                     paymentMethods: [
                         {
                             createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -7568,6 +7691,7 @@ describe("CheckoutClient", () => {
                                 billingCreditAutoTopupEnabled: true,
                                 billingCreditAutoTopupSelfService: true,
                                 billingCreditCanBuyBundles: true,
+                                billingCreditOverdraftUserControlled: true,
                                 billingCreditPostpaidEnabled: true,
                                 billingMode: "granted",
                                 companyCreditAmount: 1000000,
@@ -7641,6 +7765,14 @@ describe("CheckoutClient", () => {
                         toPlanId: "to_plan_id",
                         toPlanName: "to_plan_name",
                     },
+                    subscriptionConflicts: [
+                        {
+                            kind: "kind",
+                            message: "message",
+                            planIds: ["plan_ids"],
+                            subscriptionIds: ["subscription_ids"],
+                        },
+                    ],
                     traits: {
                         key: "value",
                     },
@@ -7795,6 +7927,7 @@ describe("CheckoutClient", () => {
                                     billing_credit_auto_topup_enabled: true,
                                     billing_credit_auto_topup_self_service: true,
                                     billing_credit_can_buy_bundles: true,
+                                    billing_credit_overdraft_user_controlled: true,
                                     billing_credit_postpaid_enabled: true,
                                     billing_mode: "granted",
                                     company_credit_amount: 1000000,
@@ -7825,7 +7958,7 @@ describe("CheckoutClient", () => {
                         gating_days: 1000000,
                         id: "id",
                         is_default: true,
-                        payment_gating: "keep_serving",
+                        payment_gating: "default",
                         provider_type: "metronome",
                         updated_at: "2024-01-15T09:30:00Z",
                     },
@@ -7839,7 +7972,7 @@ describe("CheckoutClient", () => {
                             gating_days: 1000000,
                             id: "id",
                             is_default: true,
-                            payment_gating: "keep_serving",
+                            payment_gating: "default",
                             provider_type: "metronome",
                             updated_at: "2024-01-15T09:30:00Z",
                         },
@@ -7940,6 +8073,8 @@ describe("CheckoutClient", () => {
                             total_price: 1000000,
                         },
                     ],
+                    children_count: 1000000,
+                    company_type: "company_type",
                     created_at: "2024-01-15T09:30:00Z",
                     custom_plan_billings: [
                         {
@@ -8016,6 +8151,7 @@ describe("CheckoutClient", () => {
                         },
                     ],
                     name: "name",
+                    parent: { id: "id", keys: { key: "value" }, name: "name" },
                     payment_methods: [
                         {
                             created_at: "2024-01-15T09:30:00Z",
@@ -8042,6 +8178,7 @@ describe("CheckoutClient", () => {
                                 billing_credit_auto_topup_enabled: true,
                                 billing_credit_auto_topup_self_service: true,
                                 billing_credit_can_buy_bundles: true,
+                                billing_credit_overdraft_user_controlled: true,
                                 billing_credit_postpaid_enabled: true,
                                 billing_mode: "granted",
                                 company_credit_amount: 1000000,
@@ -8110,6 +8247,14 @@ describe("CheckoutClient", () => {
                         to_plan_id: "to_plan_id",
                         to_plan_name: "to_plan_name",
                     },
+                    subscription_conflicts: [
+                        {
+                            kind: "kind",
+                            message: "message",
+                            plan_ids: ["plan_ids"],
+                            subscription_ids: ["subscription_ids"],
+                        },
+                    ],
                     traits: { key: "value" },
                     updated_at: "2024-01-15T09:30:00Z",
                     user_count: 1000000,
@@ -8147,6 +8292,7 @@ describe("CheckoutClient", () => {
                                     billingCreditAutoTopupEnabled: true,
                                     billingCreditAutoTopupSelfService: true,
                                     billingCreditCanBuyBundles: true,
+                                    billingCreditOverdraftUserControlled: true,
                                     billingCreditPostpaidEnabled: true,
                                     billingMode: "granted",
                                     companyCreditAmount: 1000000,
@@ -8179,7 +8325,7 @@ describe("CheckoutClient", () => {
                         gatingDays: 1000000,
                         id: "id",
                         isDefault: true,
-                        paymentGating: "keep_serving",
+                        paymentGating: "default",
                         providerType: "metronome",
                         updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                     },
@@ -8193,7 +8339,7 @@ describe("CheckoutClient", () => {
                             gatingDays: 1000000,
                             id: "id",
                             isDefault: true,
-                            paymentGating: "keep_serving",
+                            paymentGating: "default",
                             providerType: "metronome",
                             updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                         },
@@ -8294,6 +8440,8 @@ describe("CheckoutClient", () => {
                             totalPrice: 1000000,
                         },
                     ],
+                    childrenCount: 1000000,
+                    companyType: "company_type",
                     createdAt: new Date("2024-01-15T09:30:00.000Z"),
                     customPlanBillings: [
                         {
@@ -8376,6 +8524,13 @@ describe("CheckoutClient", () => {
                         },
                     ],
                     name: "name",
+                    parent: {
+                        id: "id",
+                        keys: {
+                            key: "value",
+                        },
+                        name: "name",
+                    },
                     paymentMethods: [
                         {
                             createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -8402,6 +8557,7 @@ describe("CheckoutClient", () => {
                                 billingCreditAutoTopupEnabled: true,
                                 billingCreditAutoTopupSelfService: true,
                                 billingCreditCanBuyBundles: true,
+                                billingCreditOverdraftUserControlled: true,
                                 billingCreditPostpaidEnabled: true,
                                 billingMode: "granted",
                                 companyCreditAmount: 1000000,
@@ -8475,6 +8631,14 @@ describe("CheckoutClient", () => {
                         toPlanId: "to_plan_id",
                         toPlanName: "to_plan_name",
                     },
+                    subscriptionConflicts: [
+                        {
+                            kind: "kind",
+                            message: "message",
+                            planIds: ["plan_ids"],
+                            subscriptionIds: ["subscription_ids"],
+                        },
+                    ],
                     traits: {
                         key: "value",
                     },

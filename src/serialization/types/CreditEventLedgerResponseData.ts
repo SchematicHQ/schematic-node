@@ -35,6 +35,8 @@ export const CreditEventLedgerResponseData: core.serialization.ObjectSchema<
     ),
     company: CompanyLedgerResponseData.optional(),
     companyId: core.serialization.property("company_id", core.serialization.string()),
+    cost: core.serialization.string().optional(),
+    costCurrency: core.serialization.property("cost_currency", core.serialization.string().optional()),
     credit: BillingCreditLedgerResponseData.optional(),
     creditName: core.serialization.property("credit_name", core.serialization.string()),
     currency: Currency.optional(),
@@ -85,6 +87,8 @@ export declare namespace CreditEventLedgerResponseData {
         burn_breakdown?: CreditBurnBreakdownLine.Raw[] | null;
         company?: CompanyLedgerResponseData.Raw | null;
         company_id: string;
+        cost?: string | null;
+        cost_currency?: string | null;
         credit?: BillingCreditLedgerResponseData.Raw | null;
         credit_name: string;
         currency?: Currency.Raw | null;

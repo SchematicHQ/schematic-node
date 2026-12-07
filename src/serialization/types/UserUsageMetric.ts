@@ -5,8 +5,8 @@ import * as core from "../../core";
 import type * as serializers from "../index";
 
 export const UserUsageMetric: core.serialization.Schema<serializers.UserUsageMetric.Raw, Schematic.UserUsageMetric> =
-    core.serialization.enum_(["credits", "feature"]);
+    core.serialization.enum_(["cost", "credits", "feature"]);
 
 export declare namespace UserUsageMetric {
-    export type Raw = "credits" | "feature";
+    export type Raw = "cost" | "credits" | "feature";
 }

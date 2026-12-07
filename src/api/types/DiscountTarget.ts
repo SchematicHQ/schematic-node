@@ -2,6 +2,7 @@
 
 export const DiscountTarget = {
     Base: "base",
+    Line: "line",
     Subscription: "subscription",
 } as const;
 export type DiscountTarget = (typeof DiscountTarget)[keyof typeof DiscountTarget];

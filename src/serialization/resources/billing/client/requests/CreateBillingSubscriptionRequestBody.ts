@@ -18,6 +18,7 @@ export const CreateBillingSubscriptionRequestBody: core.serialization.Schema<
     billingCycleAnchor: core.serialization.property("billing_cycle_anchor", core.serialization.date().optional()),
     cancelAt: core.serialization.property("cancel_at", core.serialization.number().optional()),
     cancelAtPeriodEnd: core.serialization.property("cancel_at_period_end", core.serialization.boolean()),
+    cancellationReason: core.serialization.property("cancellation_reason", core.serialization.string().optional()),
     companyId: core.serialization.property("company_id", core.serialization.string().optional()),
     currency: Currency,
     customerExternalId: core.serialization.property("customer_external_id", core.serialization.string()),
@@ -56,6 +57,7 @@ export declare namespace CreateBillingSubscriptionRequestBody {
         billing_cycle_anchor?: string | null;
         cancel_at?: number | null;
         cancel_at_period_end: boolean;
+        cancellation_reason?: string | null;
         company_id?: string | null;
         currency: Currency.Raw;
         customer_external_id: string;

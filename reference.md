@@ -1285,6 +1285,55 @@ await client.billing.createDiscount({
 </dl>
 </details>
 
+<details><summary><code>client.billing.<a href="/src/api/resources/billing/client/Client.ts">getDiscount</a>(discount_id) -> Schematic.GetDiscountResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.billing.getDiscount("discount_id");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**discount_id:** `string` — discount_id
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BillingClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.billing.<a href="/src/api/resources/billing/client/Client.ts">updateDiscount</a>(discount_id, { ...params }) -> Schematic.UpdateDiscountResponse</code></summary>
 <dl>
 <dd>
@@ -1361,6 +1410,55 @@ await client.billing.updateDiscount("discount_id", {
 
 ```typescript
 await client.billing.archiveDiscount("discount_id");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**discount_id:** `string` — discount_id
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BillingClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.billing.<a href="/src/api/resources/billing/client/Client.ts">getDiscountUsage</a>(discount_id) -> Schematic.GetDiscountUsageResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.billing.getDiscountUsage("discount_id");
 
 ```
 </dd>
@@ -3041,6 +3139,55 @@ await client.billing.moveToDefaultPlan("company_id");
 </dl>
 </details>
 
+<details><summary><code>client.billing.<a href="/src/api/resources/billing/client/Client.ts">moveStripeToDefaultPlan</a>(company_id) -> Schematic.MoveStripeToDefaultPlanResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.billing.moveStripeToDefaultPlan("company_id");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**company_id:** `string` — company_id
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BillingClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.billing.<a href="/src/api/resources/billing/client/Client.ts">getCompanyTrial</a>(company_id) -> Schematic.GetCompanyTrialResponse</code></summary>
 <dl>
 <dd>
@@ -4599,6 +4746,166 @@ await client.credits.countCreditBundles({
 <dd>
 
 **request:** `Schematic.CountCreditBundlesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CreditsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.credits.<a href="/src/api/resources/credits/client/Client.ts">listCompanyCreditOverdrafts</a>({ ...params }) -> Schematic.ListCompanyCreditOverdraftsResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.credits.listCompanyCreditOverdrafts({
+    companyId: "company_id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Schematic.ListCompanyCreditOverdraftsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CreditsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.credits.<a href="/src/api/resources/credits/client/Client.ts">saveCompanyCreditOverdraft</a>({ ...params }) -> Schematic.SaveCompanyCreditOverdraftResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.credits.saveCompanyCreditOverdraft({
+    companyId: "company_id",
+    creditId: "credit_id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Schematic.SaveCompanyCreditOverdraftRequestBody` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CreditsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.credits.<a href="/src/api/resources/credits/client/Client.ts">deleteCompanyCreditOverdraft</a>(company_id, credit_id) -> void</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.credits.deleteCompanyCreditOverdraft("company_id", "credit_id");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**company_id:** `string` — company_id
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**credit_id:** `string` — credit_id
     
 </dd>
 </dl>
@@ -7653,10 +7960,13 @@ await client.checkout.updateCustomerSubscriptionTrialEnd("subscription_id");
 ```typescript
 await client.companies.listCompanies({
     cancelAtPeriodEnd: true,
+    companyType: "company_type",
     creditTypeIds: ["credit_type_ids"],
+    excludeChildren: true,
     hasScheduledDowngrade: true,
     ids: ["ids"],
     monetizedSubscriptions: true,
+    parentId: "parent_id",
     planId: "plan_id",
     planIds: ["plan_ids"],
     planVersionId: "plan_version_id",
@@ -7993,6 +8303,112 @@ await client.companies.getCompanyInferenceUsage("company_id", {
 </dl>
 </details>
 
+<details><summary><code>client.companies.<a href="/src/api/resources/companies/client/Client.ts">setCompanyParent</a>(company_id, { ...params }) -> Schematic.SetCompanyParentResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.companies.setCompanyParent("company_id");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**company_id:** `string` — company_id
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Schematic.SetCompanyParentRequestBody` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CompaniesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.companies.<a href="/src/api/resources/companies/client/Client.ts">clearCompanyParent</a>(company_id) -> Schematic.ClearCompanyParentResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.companies.clearCompanyParent("company_id");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**company_id:** `string` — company_id
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CompaniesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.companies.<a href="/src/api/resources/companies/client/Client.ts">countCompanies</a>({ ...params }) -> Schematic.CountCompaniesResponse</code></summary>
 <dl>
 <dd>
@@ -8008,10 +8424,13 @@ await client.companies.getCompanyInferenceUsage("company_id", {
 ```typescript
 await client.companies.countCompanies({
     cancelAtPeriodEnd: true,
+    companyType: "company_type",
     creditTypeIds: ["credit_type_ids"],
+    excludeChildren: true,
     hasScheduledDowngrade: true,
     ids: ["ids"],
     monetizedSubscriptions: true,
+    parentId: "parent_id",
     planId: "plan_id",
     planIds: ["plan_ids"],
     planVersionId: "plan_version_id",
@@ -11594,9 +12013,10 @@ await client.entitlements.getCompanyUserUsageMetrics({
 ```typescript
 await client.entitlements.listCompanyUserUsage({
     companyId: "company_id",
+    currency: "aed",
     endTime: new Date("2024-01-15T09:30:00.000Z"),
     featureId: "feature_id",
-    metric: "credits",
+    metric: "cost",
     limit: 1000000,
     offset: 1000000,
     startTime: new Date("2024-01-15T09:30:00.000Z")
@@ -11651,9 +12071,10 @@ await client.entitlements.listCompanyUserUsage({
 ```typescript
 await client.entitlements.countCompanyUserUsage({
     companyId: "company_id",
+    currency: "aed",
     endTime: new Date("2024-01-15T09:30:00.000Z"),
     featureId: "feature_id",
-    metric: "credits",
+    metric: "cost",
     limit: 1000000,
     offset: 1000000,
     startTime: new Date("2024-01-15T09:30:00.000Z")
@@ -12768,6 +13189,66 @@ await client.plans.getPlanVersionDiff("plan_version_id", {
 <dd>
 
 **request:** `Schematic.GetPlanVersionDiffRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PlansClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.plans.<a href="/src/api/resources/plans/client/Client.ts">previewNativePublish</a>(plan_version_id, { ...params }) -> Schematic.PreviewNativePublishResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.plans.previewNativePublish("plan_version_id", {
+    excludedCompanyIds: ["excluded_company_ids"],
+    migrationStrategy: "end_of_billing_period"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**plan_version_id:** `string` — plan_version_id
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Schematic.PublishPlanVersionRequestBody` 
     
 </dd>
 </dl>
@@ -16365,6 +16846,55 @@ await client.integrationsapi.loadSampleDataSet();
 </dl>
 </details>
 
+<details><summary><code>client.integrationsapi.<a href="/src/api/resources/integrationsapi/client/Client.ts">setStripePaymentsOnly</a>({ ...params }) -> Schematic.SetStripePaymentsOnlyResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.integrationsapi.setStripePaymentsOnly();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Schematic.SetStripePaymentsOnlyRequestBody` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `IntegrationsapiClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.integrationsapi.<a href="/src/api/resources/integrationsapi/client/Client.ts">getStripeSandboxClaimLink</a>() -> Schematic.GetStripeSandboxClaimLinkResponse</code></summary>
 <dl>
 <dd>
@@ -16766,6 +17296,159 @@ await client.integrationsapi.getZuoraCalloutSigningSecret();
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `IntegrationsapiClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.integrationsapi.<a href="/src/api/resources/integrationsapi/client/Client.ts">listZuoraCreditBundleMappings</a>({ ...params }) -> Schematic.ListZuoraCreditBundleMappingsResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.integrationsapi.listZuoraCreditBundleMappings({
+    limit: 1000000,
+    offset: 1000000
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Schematic.ListZuoraCreditBundleMappingsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `IntegrationsapiClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.integrationsapi.<a href="/src/api/resources/integrationsapi/client/Client.ts">upsertZuoraCreditBundleMapping</a>({ ...params }) -> Schematic.UpsertZuoraCreditBundleMappingResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.integrationsapi.upsertZuoraCreditBundleMapping({
+    creditBundleId: "credit_bundle_id",
+    ratePlanId: "rate_plan_id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Schematic.UpsertZuoraCreditBundleMappingRequestBody` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `IntegrationsapiClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.integrationsapi.<a href="/src/api/resources/integrationsapi/client/Client.ts">deleteZuoraCreditBundleMapping</a>(mapping_id) -> Schematic.DeleteZuoraCreditBundleMappingResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.integrationsapi.deleteZuoraCreditBundleMapping("mapping_id");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**mapping_id:** `string` — mapping_id
+    
+</dd>
+</dl>
 
 <dl>
 <dd>

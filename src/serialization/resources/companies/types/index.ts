@@ -1,3 +1,4 @@
+export * from "./ClearCompanyParentResponse";
 export * from "./CountCompaniesParams";
 export * from "./CountCompaniesResponse";
 export * from "./CountEntityKeyDefinitionsParams";
@@ -61,6 +62,7 @@ export * from "./LookupCompanyParams";
 export * from "./LookupCompanyResponse";
 export * from "./LookupUserParams";
 export * from "./LookupUserResponse";
+export * from "./SetCompanyParentResponse";
 export * from "./UpdateBillingEntitySettingsResponse";
 export * from "./UpdateEntityTraitDefinitionResponse";
 export * from "./UpdatePlanTraitsBulkResponse";

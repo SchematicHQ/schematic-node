@@ -20,6 +20,7 @@ describe("CompaniesClient", () => {
                                     billing_credit_auto_topup_enabled: true,
                                     billing_credit_auto_topup_self_service: true,
                                     billing_credit_can_buy_bundles: true,
+                                    billing_credit_overdraft_user_controlled: true,
                                     billing_credit_postpaid_enabled: true,
                                     billing_mode: "granted",
                                     company_credit_amount: 1000000,
@@ -50,7 +51,7 @@ describe("CompaniesClient", () => {
                         gating_days: 1000000,
                         id: "id",
                         is_default: true,
-                        payment_gating: "keep_serving",
+                        payment_gating: "default",
                         provider_type: "metronome",
                         updated_at: "2024-01-15T09:30:00Z",
                     },
@@ -64,7 +65,7 @@ describe("CompaniesClient", () => {
                             gating_days: 1000000,
                             id: "id",
                             is_default: true,
-                            payment_gating: "keep_serving",
+                            payment_gating: "default",
                             provider_type: "metronome",
                             updated_at: "2024-01-15T09:30:00Z",
                         },
@@ -165,6 +166,8 @@ describe("CompaniesClient", () => {
                             total_price: 1000000,
                         },
                     ],
+                    children_count: 1000000,
+                    company_type: "company_type",
                     created_at: "2024-01-15T09:30:00Z",
                     custom_plan_billings: [
                         {
@@ -241,6 +244,7 @@ describe("CompaniesClient", () => {
                         },
                     ],
                     name: "name",
+                    parent: { id: "id", keys: { key: "value" }, name: "name" },
                     payment_methods: [
                         {
                             created_at: "2024-01-15T09:30:00Z",
@@ -267,6 +271,7 @@ describe("CompaniesClient", () => {
                                 billing_credit_auto_topup_enabled: true,
                                 billing_credit_auto_topup_self_service: true,
                                 billing_credit_can_buy_bundles: true,
+                                billing_credit_overdraft_user_controlled: true,
                                 billing_credit_postpaid_enabled: true,
                                 billing_mode: "granted",
                                 company_credit_amount: 1000000,
@@ -335,6 +340,14 @@ describe("CompaniesClient", () => {
                         to_plan_id: "to_plan_id",
                         to_plan_name: "to_plan_name",
                     },
+                    subscription_conflicts: [
+                        {
+                            kind: "kind",
+                            message: "message",
+                            plan_ids: ["plan_ids"],
+                            subscription_ids: ["subscription_ids"],
+                        },
+                    ],
                     traits: { key: "value" },
                     updated_at: "2024-01-15T09:30:00Z",
                     user_count: 1000000,
@@ -342,12 +355,15 @@ describe("CompaniesClient", () => {
             ],
             params: {
                 cancel_at_period_end: true,
+                company_type: "company_type",
                 credit_type_ids: ["credit_type_ids"],
+                exclude_children: true,
                 has_scheduled_downgrade: true,
                 ids: ["ids"],
                 limit: 1000000,
                 monetized_subscriptions: true,
                 offset: 1000000,
+                parent_id: "parent_id",
                 plan_id: "plan_id",
                 plan_ids: ["plan_ids"],
                 plan_version_id: "plan_version_id",
@@ -370,10 +386,13 @@ describe("CompaniesClient", () => {
 
         const response = await client.companies.listCompanies({
             cancelAtPeriodEnd: true,
+            companyType: "company_type",
             creditTypeIds: ["credit_type_ids"],
+            excludeChildren: true,
             hasScheduledDowngrade: true,
             ids: ["ids"],
             monetizedSubscriptions: true,
+            parentId: "parent_id",
             planId: "plan_id",
             planIds: ["plan_ids"],
             planVersionId: "plan_version_id",
@@ -403,6 +422,7 @@ describe("CompaniesClient", () => {
                                     billingCreditAutoTopupEnabled: true,
                                     billingCreditAutoTopupSelfService: true,
                                     billingCreditCanBuyBundles: true,
+                                    billingCreditOverdraftUserControlled: true,
                                     billingCreditPostpaidEnabled: true,
                                     billingMode: "granted",
                                     companyCreditAmount: 1000000,
@@ -435,7 +455,7 @@ describe("CompaniesClient", () => {
                         gatingDays: 1000000,
                         id: "id",
                         isDefault: true,
-                        paymentGating: "keep_serving",
+                        paymentGating: "default",
                         providerType: "metronome",
                         updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                     },
@@ -449,7 +469,7 @@ describe("CompaniesClient", () => {
                             gatingDays: 1000000,
                             id: "id",
                             isDefault: true,
-                            paymentGating: "keep_serving",
+                            paymentGating: "default",
                             providerType: "metronome",
                             updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                         },
@@ -550,6 +570,8 @@ describe("CompaniesClient", () => {
                             totalPrice: 1000000,
                         },
                     ],
+                    childrenCount: 1000000,
+                    companyType: "company_type",
                     createdAt: new Date("2024-01-15T09:30:00.000Z"),
                     customPlanBillings: [
                         {
@@ -632,6 +654,13 @@ describe("CompaniesClient", () => {
                         },
                     ],
                     name: "name",
+                    parent: {
+                        id: "id",
+                        keys: {
+                            key: "value",
+                        },
+                        name: "name",
+                    },
                     paymentMethods: [
                         {
                             createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -658,6 +687,7 @@ describe("CompaniesClient", () => {
                                 billingCreditAutoTopupEnabled: true,
                                 billingCreditAutoTopupSelfService: true,
                                 billingCreditCanBuyBundles: true,
+                                billingCreditOverdraftUserControlled: true,
                                 billingCreditPostpaidEnabled: true,
                                 billingMode: "granted",
                                 companyCreditAmount: 1000000,
@@ -731,6 +761,14 @@ describe("CompaniesClient", () => {
                         toPlanId: "to_plan_id",
                         toPlanName: "to_plan_name",
                     },
+                    subscriptionConflicts: [
+                        {
+                            kind: "kind",
+                            message: "message",
+                            planIds: ["plan_ids"],
+                            subscriptionIds: ["subscription_ids"],
+                        },
+                    ],
                     traits: {
                         key: "value",
                     },
@@ -740,12 +778,15 @@ describe("CompaniesClient", () => {
             ],
             params: {
                 cancelAtPeriodEnd: true,
+                companyType: "company_type",
                 creditTypeIds: ["credit_type_ids"],
+                excludeChildren: true,
                 hasScheduledDowngrade: true,
                 ids: ["ids"],
                 limit: 1000000,
                 monetizedSubscriptions: true,
                 offset: 1000000,
+                parentId: "parent_id",
                 planId: "plan_id",
                 planIds: ["plan_ids"],
                 planVersionId: "plan_version_id",
@@ -844,6 +885,7 @@ describe("CompaniesClient", () => {
                                 billing_credit_auto_topup_enabled: true,
                                 billing_credit_auto_topup_self_service: true,
                                 billing_credit_can_buy_bundles: true,
+                                billing_credit_overdraft_user_controlled: true,
                                 billing_credit_postpaid_enabled: true,
                                 billing_mode: "granted",
                                 company_credit_amount: 1000000,
@@ -880,7 +922,7 @@ describe("CompaniesClient", () => {
                     is_default: true,
                     name: "name",
                     overdraft_limit: 1000000,
-                    payment_gating: "keep_serving",
+                    payment_gating: "default",
                     payment_method_id: "payment_method_id",
                     proration_behavior: "create_prorations",
                     provider_type: "metronome",
@@ -897,7 +939,7 @@ describe("CompaniesClient", () => {
                         gating_days: 1000000,
                         id: "id",
                         is_default: true,
-                        payment_gating: "keep_serving",
+                        payment_gating: "default",
                         provider_type: "metronome",
                         updated_at: "2024-01-15T09:30:00Z",
                     },
@@ -1036,6 +1078,8 @@ describe("CompaniesClient", () => {
                         total_price: 1000000,
                     },
                 ],
+                children_count: 1000000,
+                company_type: "company_type",
                 created_at: "2024-01-15T09:30:00Z",
                 custom_plan_billings: [
                     {
@@ -1122,6 +1166,7 @@ describe("CompaniesClient", () => {
                     },
                 ],
                 name: "name",
+                parent: { id: "id", keys: { key: "value" }, name: "name" },
                 payment_methods: [
                     {
                         created_at: "2024-01-15T09:30:00Z",
@@ -1156,6 +1201,7 @@ describe("CompaniesClient", () => {
                             billing_credit_auto_topup_enabled: true,
                             billing_credit_auto_topup_self_service: true,
                             billing_credit_can_buy_bundles: true,
+                            billing_credit_overdraft_user_controlled: true,
                             billing_credit_postpaid_enabled: true,
                             billing_mode: "granted",
                             company_credit_amount: 1000000,
@@ -1230,6 +1276,14 @@ describe("CompaniesClient", () => {
                     to_plan_id: "to_plan_id",
                     to_plan_name: "to_plan_name",
                 },
+                subscription_conflicts: [
+                    {
+                        kind: "kind",
+                        message: "message",
+                        plan_ids: ["plan_ids"],
+                        subscription_ids: ["subscription_ids"],
+                    },
+                ],
                 traits: { key: "value" },
                 updated_at: "2024-01-15T09:30:00Z",
                 user_count: 1000000,
@@ -1261,6 +1315,7 @@ describe("CompaniesClient", () => {
                                 billingCreditAutoTopupEnabled: true,
                                 billingCreditAutoTopupSelfService: true,
                                 billingCreditCanBuyBundles: true,
+                                billingCreditOverdraftUserControlled: true,
                                 billingCreditPostpaidEnabled: true,
                                 billingMode: "granted",
                                 companyCreditAmount: 1000000,
@@ -1299,7 +1354,7 @@ describe("CompaniesClient", () => {
                     isDefault: true,
                     name: "name",
                     overdraftLimit: 1000000,
-                    paymentGating: "keep_serving",
+                    paymentGating: "default",
                     paymentMethodId: "payment_method_id",
                     prorationBehavior: "create_prorations",
                     providerType: "metronome",
@@ -1316,7 +1371,7 @@ describe("CompaniesClient", () => {
                         gatingDays: 1000000,
                         id: "id",
                         isDefault: true,
-                        paymentGating: "keep_serving",
+                        paymentGating: "default",
                         providerType: "metronome",
                         updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                     },
@@ -1457,6 +1512,8 @@ describe("CompaniesClient", () => {
                         totalPrice: 1000000,
                     },
                 ],
+                childrenCount: 1000000,
+                companyType: "company_type",
                 createdAt: new Date("2024-01-15T09:30:00.000Z"),
                 customPlanBillings: [
                     {
@@ -1549,6 +1606,13 @@ describe("CompaniesClient", () => {
                     },
                 ],
                 name: "name",
+                parent: {
+                    id: "id",
+                    keys: {
+                        key: "value",
+                    },
+                    name: "name",
+                },
                 paymentMethods: [
                     {
                         createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -1583,6 +1647,7 @@ describe("CompaniesClient", () => {
                             billingCreditAutoTopupEnabled: true,
                             billingCreditAutoTopupSelfService: true,
                             billingCreditCanBuyBundles: true,
+                            billingCreditOverdraftUserControlled: true,
                             billingCreditPostpaidEnabled: true,
                             billingMode: "granted",
                             companyCreditAmount: 1000000,
@@ -1662,6 +1727,14 @@ describe("CompaniesClient", () => {
                     toPlanId: "to_plan_id",
                     toPlanName: "to_plan_name",
                 },
+                subscriptionConflicts: [
+                    {
+                        kind: "kind",
+                        message: "message",
+                        planIds: ["plan_ids"],
+                        subscriptionIds: ["subscription_ids"],
+                    },
+                ],
                 traits: {
                     key: "value",
                 },
@@ -1808,6 +1881,7 @@ describe("CompaniesClient", () => {
                                 billing_credit_auto_topup_enabled: true,
                                 billing_credit_auto_topup_self_service: true,
                                 billing_credit_can_buy_bundles: true,
+                                billing_credit_overdraft_user_controlled: true,
                                 billing_credit_postpaid_enabled: true,
                                 billing_mode: "granted",
                                 company_credit_amount: 1000000,
@@ -1844,7 +1918,7 @@ describe("CompaniesClient", () => {
                     is_default: true,
                     name: "name",
                     overdraft_limit: 1000000,
-                    payment_gating: "keep_serving",
+                    payment_gating: "default",
                     payment_method_id: "payment_method_id",
                     proration_behavior: "create_prorations",
                     provider_type: "metronome",
@@ -1861,7 +1935,7 @@ describe("CompaniesClient", () => {
                         gating_days: 1000000,
                         id: "id",
                         is_default: true,
-                        payment_gating: "keep_serving",
+                        payment_gating: "default",
                         provider_type: "metronome",
                         updated_at: "2024-01-15T09:30:00Z",
                     },
@@ -2000,6 +2074,8 @@ describe("CompaniesClient", () => {
                         total_price: 1000000,
                     },
                 ],
+                children_count: 1000000,
+                company_type: "company_type",
                 created_at: "2024-01-15T09:30:00Z",
                 custom_plan_billings: [
                     {
@@ -2086,6 +2162,7 @@ describe("CompaniesClient", () => {
                     },
                 ],
                 name: "name",
+                parent: { id: "id", keys: { key: "value" }, name: "name" },
                 payment_methods: [
                     {
                         created_at: "2024-01-15T09:30:00Z",
@@ -2120,6 +2197,7 @@ describe("CompaniesClient", () => {
                             billing_credit_auto_topup_enabled: true,
                             billing_credit_auto_topup_self_service: true,
                             billing_credit_can_buy_bundles: true,
+                            billing_credit_overdraft_user_controlled: true,
                             billing_credit_postpaid_enabled: true,
                             billing_mode: "granted",
                             company_credit_amount: 1000000,
@@ -2194,6 +2272,14 @@ describe("CompaniesClient", () => {
                     to_plan_id: "to_plan_id",
                     to_plan_name: "to_plan_name",
                 },
+                subscription_conflicts: [
+                    {
+                        kind: "kind",
+                        message: "message",
+                        plan_ids: ["plan_ids"],
+                        subscription_ids: ["subscription_ids"],
+                    },
+                ],
                 traits: { key: "value" },
                 updated_at: "2024-01-15T09:30:00Z",
                 user_count: 1000000,
@@ -2220,6 +2306,7 @@ describe("CompaniesClient", () => {
                                 billingCreditAutoTopupEnabled: true,
                                 billingCreditAutoTopupSelfService: true,
                                 billingCreditCanBuyBundles: true,
+                                billingCreditOverdraftUserControlled: true,
                                 billingCreditPostpaidEnabled: true,
                                 billingMode: "granted",
                                 companyCreditAmount: 1000000,
@@ -2258,7 +2345,7 @@ describe("CompaniesClient", () => {
                     isDefault: true,
                     name: "name",
                     overdraftLimit: 1000000,
-                    paymentGating: "keep_serving",
+                    paymentGating: "default",
                     paymentMethodId: "payment_method_id",
                     prorationBehavior: "create_prorations",
                     providerType: "metronome",
@@ -2275,7 +2362,7 @@ describe("CompaniesClient", () => {
                         gatingDays: 1000000,
                         id: "id",
                         isDefault: true,
-                        paymentGating: "keep_serving",
+                        paymentGating: "default",
                         providerType: "metronome",
                         updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                     },
@@ -2416,6 +2503,8 @@ describe("CompaniesClient", () => {
                         totalPrice: 1000000,
                     },
                 ],
+                childrenCount: 1000000,
+                companyType: "company_type",
                 createdAt: new Date("2024-01-15T09:30:00.000Z"),
                 customPlanBillings: [
                     {
@@ -2508,6 +2597,13 @@ describe("CompaniesClient", () => {
                     },
                 ],
                 name: "name",
+                parent: {
+                    id: "id",
+                    keys: {
+                        key: "value",
+                    },
+                    name: "name",
+                },
                 paymentMethods: [
                     {
                         createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -2542,6 +2638,7 @@ describe("CompaniesClient", () => {
                             billingCreditAutoTopupEnabled: true,
                             billingCreditAutoTopupSelfService: true,
                             billingCreditCanBuyBundles: true,
+                            billingCreditOverdraftUserControlled: true,
                             billingCreditPostpaidEnabled: true,
                             billingMode: "granted",
                             companyCreditAmount: 1000000,
@@ -2621,6 +2718,14 @@ describe("CompaniesClient", () => {
                     toPlanId: "to_plan_id",
                     toPlanName: "to_plan_name",
                 },
+                subscriptionConflicts: [
+                    {
+                        kind: "kind",
+                        message: "message",
+                        planIds: ["plan_ids"],
+                        subscriptionIds: ["subscription_ids"],
+                    },
+                ],
                 traits: {
                     key: "value",
                 },
@@ -3138,164 +3243,10 @@ describe("CompaniesClient", () => {
         }).rejects.toThrow(Schematic.InternalServerError);
     });
 
-    test("countCompanies (1)", async () => {
+    test("setCompanyParent (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
-
-        const rawResponseBody = {
-            data: { count: 1000000 },
-            params: {
-                cancel_at_period_end: true,
-                credit_type_ids: ["credit_type_ids"],
-                has_scheduled_downgrade: true,
-                ids: ["ids"],
-                limit: 1000000,
-                monetized_subscriptions: true,
-                offset: 1000000,
-                plan_id: "plan_id",
-                plan_ids: ["plan_ids"],
-                plan_version_id: "plan_version_id",
-                plan_version_ids: ["plan_version_ids"],
-                plan_version_unpublished: true,
-                q: "q",
-                sort_order_column: "sort_order_column",
-                sort_order_direction: "asc",
-                subscription_statuses: ["active"],
-                subscription_types: ["free"],
-                with_entitlement_for: "with_entitlement_for",
-                with_subscription: true,
-                without_feature_override_for: "without_feature_override_for",
-                without_plan: true,
-                without_subscription: true,
-            },
-        };
-
-        server.mockEndpoint().get("/companies/count").respondWith().statusCode(200).jsonBody(rawResponseBody).build();
-
-        const response = await client.companies.countCompanies({
-            cancelAtPeriodEnd: true,
-            creditTypeIds: ["credit_type_ids"],
-            hasScheduledDowngrade: true,
-            ids: ["ids"],
-            monetizedSubscriptions: true,
-            planId: "plan_id",
-            planIds: ["plan_ids"],
-            planVersionId: "plan_version_id",
-            planVersionIds: ["plan_version_ids"],
-            planVersionUnpublished: true,
-            q: "q",
-            sortOrderColumn: "sort_order_column",
-            sortOrderDirection: "asc",
-            subscriptionStatuses: ["active"],
-            subscriptionTypes: ["free"],
-            withEntitlementFor: "with_entitlement_for",
-            withoutFeatureOverrideFor: "without_feature_override_for",
-            withoutPlan: true,
-            withoutSubscription: true,
-            withSubscription: true,
-            limit: 1000000,
-            offset: 1000000,
-        });
-        expect(response).toEqual({
-            data: {
-                count: 1000000,
-            },
-            params: {
-                cancelAtPeriodEnd: true,
-                creditTypeIds: ["credit_type_ids"],
-                hasScheduledDowngrade: true,
-                ids: ["ids"],
-                limit: 1000000,
-                monetizedSubscriptions: true,
-                offset: 1000000,
-                planId: "plan_id",
-                planIds: ["plan_ids"],
-                planVersionId: "plan_version_id",
-                planVersionIds: ["plan_version_ids"],
-                planVersionUnpublished: true,
-                q: "q",
-                sortOrderColumn: "sort_order_column",
-                sortOrderDirection: "asc",
-                subscriptionStatuses: ["active"],
-                subscriptionTypes: ["free"],
-                withEntitlementFor: "with_entitlement_for",
-                withSubscription: true,
-                withoutFeatureOverrideFor: "without_feature_override_for",
-                withoutPlan: true,
-                withoutSubscription: true,
-            },
-        });
-    });
-
-    test("countCompanies (2)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
-
-        const rawResponseBody = { error: "error" };
-
-        server.mockEndpoint().get("/companies/count").respondWith().statusCode(400).jsonBody(rawResponseBody).build();
-
-        await expect(async () => {
-            return await client.companies.countCompanies();
-        }).rejects.toThrow(Schematic.BadRequestError);
-    });
-
-    test("countCompanies (3)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
-
-        const rawResponseBody = { error: "error" };
-
-        server.mockEndpoint().get("/companies/count").respondWith().statusCode(401).jsonBody(rawResponseBody).build();
-
-        await expect(async () => {
-            return await client.companies.countCompanies();
-        }).rejects.toThrow(Schematic.UnauthorizedError);
-    });
-
-    test("countCompanies (4)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
-
-        const rawResponseBody = { error: "error" };
-
-        server.mockEndpoint().get("/companies/count").respondWith().statusCode(403).jsonBody(rawResponseBody).build();
-
-        await expect(async () => {
-            return await client.companies.countCompanies();
-        }).rejects.toThrow(Schematic.ForbiddenError);
-    });
-
-    test("countCompanies (5)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
-
-        const rawResponseBody = { error: "error" };
-
-        server.mockEndpoint().get("/companies/count").respondWith().statusCode(404).jsonBody(rawResponseBody).build();
-
-        await expect(async () => {
-            return await client.companies.countCompanies();
-        }).rejects.toThrow(Schematic.NotFoundError);
-    });
-
-    test("countCompanies (6)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
-
-        const rawResponseBody = { error: "error" };
-
-        server.mockEndpoint().get("/companies/count").respondWith().statusCode(500).jsonBody(rawResponseBody).build();
-
-        await expect(async () => {
-            return await client.companies.countCompanies();
-        }).rejects.toThrow(Schematic.InternalServerError);
-    });
-
-    test("createCompany (1)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
-        const rawRequestBody = { keys: { key: "value" } };
+        const rawRequestBody = {};
         const rawResponseBody = {
             data: {
                 add_ons: [
@@ -3306,6 +3257,7 @@ describe("CompaniesClient", () => {
                                 billing_credit_auto_topup_enabled: true,
                                 billing_credit_auto_topup_self_service: true,
                                 billing_credit_can_buy_bundles: true,
+                                billing_credit_overdraft_user_controlled: true,
                                 billing_credit_postpaid_enabled: true,
                                 billing_mode: "granted",
                                 company_credit_amount: 1000000,
@@ -3342,7 +3294,7 @@ describe("CompaniesClient", () => {
                     is_default: true,
                     name: "name",
                     overdraft_limit: 1000000,
-                    payment_gating: "keep_serving",
+                    payment_gating: "default",
                     payment_method_id: "payment_method_id",
                     proration_behavior: "create_prorations",
                     provider_type: "metronome",
@@ -3359,7 +3311,7 @@ describe("CompaniesClient", () => {
                         gating_days: 1000000,
                         id: "id",
                         is_default: true,
-                        payment_gating: "keep_serving",
+                        payment_gating: "default",
                         provider_type: "metronome",
                         updated_at: "2024-01-15T09:30:00Z",
                     },
@@ -3498,6 +3450,8 @@ describe("CompaniesClient", () => {
                         total_price: 1000000,
                     },
                 ],
+                children_count: 1000000,
+                company_type: "company_type",
                 created_at: "2024-01-15T09:30:00Z",
                 custom_plan_billings: [
                     {
@@ -3584,6 +3538,7 @@ describe("CompaniesClient", () => {
                     },
                 ],
                 name: "name",
+                parent: { id: "id", keys: { key: "value" }, name: "name" },
                 payment_methods: [
                     {
                         created_at: "2024-01-15T09:30:00Z",
@@ -3618,6 +3573,7 @@ describe("CompaniesClient", () => {
                             billing_credit_auto_topup_enabled: true,
                             billing_credit_auto_topup_self_service: true,
                             billing_credit_can_buy_bundles: true,
+                            billing_credit_overdraft_user_controlled: true,
                             billing_credit_postpaid_enabled: true,
                             billing_mode: "granted",
                             company_credit_amount: 1000000,
@@ -3692,6 +3648,14 @@ describe("CompaniesClient", () => {
                     to_plan_id: "to_plan_id",
                     to_plan_name: "to_plan_name",
                 },
+                subscription_conflicts: [
+                    {
+                        kind: "kind",
+                        message: "message",
+                        plan_ids: ["plan_ids"],
+                        subscription_ids: ["subscription_ids"],
+                    },
+                ],
                 traits: { key: "value" },
                 updated_at: "2024-01-15T09:30:00Z",
                 user_count: 1000000,
@@ -3701,18 +3665,14 @@ describe("CompaniesClient", () => {
 
         server
             .mockEndpoint()
-            .post("/companies/create")
+            .put("/companies/company_id/parent")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(200)
             .jsonBody(rawResponseBody)
             .build();
 
-        const response = await client.companies.createCompany({
-            keys: {
-                key: "value",
-            },
-        });
+        const response = await client.companies.setCompanyParent("company_id");
         expect(response).toEqual({
             data: {
                 addOns: [
@@ -3723,6 +3683,7 @@ describe("CompaniesClient", () => {
                                 billingCreditAutoTopupEnabled: true,
                                 billingCreditAutoTopupSelfService: true,
                                 billingCreditCanBuyBundles: true,
+                                billingCreditOverdraftUserControlled: true,
                                 billingCreditPostpaidEnabled: true,
                                 billingMode: "granted",
                                 companyCreditAmount: 1000000,
@@ -3761,7 +3722,7 @@ describe("CompaniesClient", () => {
                     isDefault: true,
                     name: "name",
                     overdraftLimit: 1000000,
-                    paymentGating: "keep_serving",
+                    paymentGating: "default",
                     paymentMethodId: "payment_method_id",
                     prorationBehavior: "create_prorations",
                     providerType: "metronome",
@@ -3778,7 +3739,7 @@ describe("CompaniesClient", () => {
                         gatingDays: 1000000,
                         id: "id",
                         isDefault: true,
-                        paymentGating: "keep_serving",
+                        paymentGating: "default",
                         providerType: "metronome",
                         updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                     },
@@ -3919,6 +3880,8 @@ describe("CompaniesClient", () => {
                         totalPrice: 1000000,
                     },
                 ],
+                childrenCount: 1000000,
+                companyType: "company_type",
                 createdAt: new Date("2024-01-15T09:30:00.000Z"),
                 customPlanBillings: [
                     {
@@ -4011,6 +3974,13 @@ describe("CompaniesClient", () => {
                     },
                 ],
                 name: "name",
+                parent: {
+                    id: "id",
+                    keys: {
+                        key: "value",
+                    },
+                    name: "name",
+                },
                 paymentMethods: [
                     {
                         createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -4045,6 +4015,7 @@ describe("CompaniesClient", () => {
                             billingCreditAutoTopupEnabled: true,
                             billingCreditAutoTopupSelfService: true,
                             billingCreditCanBuyBundles: true,
+                            billingCreditOverdraftUserControlled: true,
                             billingCreditPostpaidEnabled: true,
                             billingMode: "granted",
                             companyCreditAmount: 1000000,
@@ -4124,6 +4095,2119 @@ describe("CompaniesClient", () => {
                     toPlanId: "to_plan_id",
                     toPlanName: "to_plan_name",
                 },
+                subscriptionConflicts: [
+                    {
+                        kind: "kind",
+                        message: "message",
+                        planIds: ["plan_ids"],
+                        subscriptionIds: ["subscription_ids"],
+                    },
+                ],
+                traits: {
+                    key: "value",
+                },
+                updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                userCount: 1000000,
+            },
+            params: {
+                key: "value",
+            },
+        });
+    });
+
+    test("setCompanyParent (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = {};
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .put("/companies/company_id/parent")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.companies.setCompanyParent("company_id");
+        }).rejects.toThrow(Schematic.BadRequestError);
+    });
+
+    test("setCompanyParent (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = {};
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .put("/companies/company_id/parent")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.companies.setCompanyParent("company_id");
+        }).rejects.toThrow(Schematic.UnauthorizedError);
+    });
+
+    test("setCompanyParent (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = {};
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .put("/companies/company_id/parent")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.companies.setCompanyParent("company_id");
+        }).rejects.toThrow(Schematic.ForbiddenError);
+    });
+
+    test("setCompanyParent (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = {};
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .put("/companies/company_id/parent")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.companies.setCompanyParent("company_id");
+        }).rejects.toThrow(Schematic.NotFoundError);
+    });
+
+    test("setCompanyParent (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = {};
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .put("/companies/company_id/parent")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.companies.setCompanyParent("company_id");
+        }).rejects.toThrow(Schematic.InternalServerError);
+    });
+
+    test("clearCompanyParent (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {
+            data: {
+                add_ons: [
+                    {
+                        id: "id",
+                        included_credit_grants: [
+                            {
+                                billing_credit_auto_topup_enabled: true,
+                                billing_credit_auto_topup_self_service: true,
+                                billing_credit_can_buy_bundles: true,
+                                billing_credit_overdraft_user_controlled: true,
+                                billing_credit_postpaid_enabled: true,
+                                billing_mode: "granted",
+                                company_credit_amount: 1000000,
+                                created_at: "2024-01-15T09:30:00Z",
+                                credit_amount: 1000000,
+                                credit_description: "credit_description",
+                                credit_id: "credit_id",
+                                credit_name: "credit_name",
+                                id: "id",
+                                plan_id: "plan_id",
+                                reset_type: "no_reset",
+                                rollover_percentage: 1000000,
+                                scaling: "fixed",
+                                updated_at: "2024-01-15T09:30:00Z",
+                            },
+                        ],
+                        name: "name",
+                    },
+                ],
+                billing_credit_balances: { key: 1.1 },
+                billing_email: "billing_email",
+                billing_profile: {
+                    account_id: "account_id",
+                    billing_customer_id: "billing_customer_id",
+                    collection_method: "charge_automatically",
+                    collector: "external",
+                    company_id: "company_id",
+                    created_at: "2024-01-15T09:30:00Z",
+                    currency: "aed",
+                    days_until_due: 1000000,
+                    environment_id: "environment_id",
+                    gating_days: 1000000,
+                    id: "id",
+                    is_default: true,
+                    name: "name",
+                    overdraft_limit: 1000000,
+                    payment_gating: "default",
+                    payment_method_id: "payment_method_id",
+                    proration_behavior: "create_prorations",
+                    provider_type: "metronome",
+                    purchase_order: "purchase_order",
+                    updated_at: "2024-01-15T09:30:00Z",
+                },
+                billing_profiles: [
+                    {
+                        account_id: "account_id",
+                        collection_method: "charge_automatically",
+                        company_id: "company_id",
+                        created_at: "2024-01-15T09:30:00Z",
+                        environment_id: "environment_id",
+                        gating_days: 1000000,
+                        id: "id",
+                        is_default: true,
+                        payment_gating: "default",
+                        provider_type: "metronome",
+                        updated_at: "2024-01-15T09:30:00Z",
+                    },
+                ],
+                billing_subscription: {
+                    access_revoked_at: "2024-01-15T09:30:00Z",
+                    application_id: "application_id",
+                    cancel_at: 1000000,
+                    cancel_at_period_end: true,
+                    company_id: "company_id",
+                    created_at: "2024-01-15T09:30:00Z",
+                    currency: "aed",
+                    customer_external_id: "customer_external_id",
+                    default_payment_method_id: "default_payment_method_id",
+                    discounts: [
+                        {
+                            coupon_id: "coupon_id",
+                            coupon_name: "coupon_name",
+                            discount_external_id: "discount_external_id",
+                            duration: "duration",
+                            is_active: true,
+                            started_at: "2024-01-15T09:30:00Z",
+                            subscription_external_id: "subscription_external_id",
+                        },
+                    ],
+                    expired_at: "2024-01-15T09:30:00Z",
+                    id: "id",
+                    interval: "interval",
+                    latest_invoice: {
+                        amount_due: 1000000,
+                        amount_paid: 1000000,
+                        amount_remaining: 1000000,
+                        collection_method: "collection_method",
+                        created_at: "2024-01-15T09:30:00Z",
+                        currency: "aed",
+                        customer_external_id: "customer_external_id",
+                        ending_balance: 1000000,
+                        environment_id: "environment_id",
+                        id: "id",
+                        provider_type: "metronome",
+                        starting_balance: 1000000,
+                        subtotal: 1000000,
+                        updated_at: "2024-01-15T09:30:00Z",
+                    },
+                    metadata: { key: "value" },
+                    pause_behavior: "keep_as_draft",
+                    pause_resumes_at: 1000000,
+                    paused_at: "2024-01-15T09:30:00Z",
+                    payment_method: {
+                        created_at: "2024-01-15T09:30:00Z",
+                        customer_external_id: "customer_external_id",
+                        environment_id: "environment_id",
+                        external_id: "external_id",
+                        id: "id",
+                        payment_method_type: "payment_method_type",
+                        provider_type: "metronome",
+                        updated_at: "2024-01-15T09:30:00Z",
+                    },
+                    period_end: 1000000,
+                    period_start: 1000000,
+                    products: [
+                        {
+                            billing_scheme: "per_unit",
+                            created_at: "2024-01-15T09:30:00Z",
+                            currency: "aed",
+                            environment_id: "environment_id",
+                            external_id: "external_id",
+                            id: "id",
+                            interval: "interval",
+                            name: "name",
+                            package_size: 1000000,
+                            price: 1000000,
+                            price_external_id: "price_external_id",
+                            price_id: "price_id",
+                            price_tier: [{}],
+                            provider_type: "metronome",
+                            quantity: 1.1,
+                            subscription_id: "subscription_id",
+                            updated_at: "2024-01-15T09:30:00Z",
+                            usage_type: "licensed",
+                        },
+                    ],
+                    provider_type: "metronome",
+                    status: "status",
+                    subscription_external_id: "subscription_external_id",
+                    total_price: 1000000,
+                    trial_end: 1000000,
+                    trial_end_setting: "cancel",
+                },
+                billing_subscriptions: [
+                    {
+                        cancel_at_period_end: true,
+                        created_at: "2024-01-15T09:30:00Z",
+                        currency: "aed",
+                        customer_external_id: "customer_external_id",
+                        discounts: [
+                            {
+                                coupon_id: "coupon_id",
+                                coupon_name: "coupon_name",
+                                discount_external_id: "discount_external_id",
+                                duration: "duration",
+                                is_active: true,
+                                started_at: "2024-01-15T09:30:00Z",
+                                subscription_external_id: "subscription_external_id",
+                            },
+                        ],
+                        id: "id",
+                        interval: "interval",
+                        period_end: 1000000,
+                        period_start: 1000000,
+                        products: [
+                            {
+                                billing_scheme: "per_unit",
+                                created_at: "2024-01-15T09:30:00Z",
+                                currency: "aed",
+                                environment_id: "environment_id",
+                                external_id: "external_id",
+                                id: "id",
+                                interval: "interval",
+                                name: "name",
+                                package_size: 1000000,
+                                price: 1000000,
+                                price_external_id: "price_external_id",
+                                price_id: "price_id",
+                                price_tier: [{}],
+                                provider_type: "metronome",
+                                quantity: 1.1,
+                                subscription_id: "subscription_id",
+                                updated_at: "2024-01-15T09:30:00Z",
+                                usage_type: "licensed",
+                            },
+                        ],
+                        provider_type: "metronome",
+                        status: "status",
+                        subscription_external_id: "subscription_external_id",
+                        total_price: 1000000,
+                    },
+                ],
+                children_count: 1000000,
+                company_type: "company_type",
+                created_at: "2024-01-15T09:30:00Z",
+                custom_plan_billings: [
+                    {
+                        activation_strategy: "on_payment",
+                        company_id: "company_id",
+                        created_at: "2024-01-15T09:30:00Z",
+                        days_until_due: 1000000,
+                        id: "id",
+                        plan_billing_source: "amendment",
+                        plan_id: "plan_id",
+                        problems: [
+                            {
+                                blocking: true,
+                                code: "add_on_conflicts_with_plan",
+                                message: "message",
+                                source: "provider",
+                            },
+                        ],
+                        send_invoice: true,
+                        status: "active",
+                        updated_at: "2024-01-15T09:30:00Z",
+                    },
+                ],
+                default_payment_method: {
+                    account_last4: "account_last4",
+                    account_name: "account_name",
+                    bank_name: "bank_name",
+                    billing_email: "billing_email",
+                    billing_name: "billing_name",
+                    card_brand: "card_brand",
+                    card_exp_month: 1000000,
+                    card_exp_year: 1000000,
+                    card_last4: "card_last4",
+                    company_id: "company_id",
+                    created_at: "2024-01-15T09:30:00Z",
+                    customer_external_id: "customer_external_id",
+                    environment_id: "environment_id",
+                    external_id: "external_id",
+                    id: "id",
+                    payment_method_type: "payment_method_type",
+                    provider_type: "metronome",
+                    updated_at: "2024-01-15T09:30:00Z",
+                },
+                entitlements: [{ feature_id: "feature_id", feature_key: "feature_key", value_type: "boolean" }],
+                entity_traits: [
+                    {
+                        created_at: "2024-01-15T09:30:00Z",
+                        definition_id: "definition_id",
+                        environment_id: "environment_id",
+                        id: "id",
+                        updated_at: "2024-01-15T09:30:00Z",
+                        value: "value",
+                    },
+                ],
+                environment_id: "environment_id",
+                id: "id",
+                keys: [
+                    {
+                        created_at: "2024-01-15T09:30:00Z",
+                        definition_id: "definition_id",
+                        entity_id: "entity_id",
+                        entity_type: "company",
+                        environment_id: "environment_id",
+                        id: "id",
+                        key: "key",
+                        updated_at: "2024-01-15T09:30:00Z",
+                        value: "value",
+                    },
+                ],
+                last_seen_at: "2024-01-15T09:30:00Z",
+                logo_url: "logo_url",
+                metrics: [
+                    {
+                        account_id: "account_id",
+                        captured_at_max: "2024-01-15T09:30:00Z",
+                        captured_at_min: "2024-01-15T09:30:00Z",
+                        company_id: "company_id",
+                        created_at: "2024-01-15T09:30:00Z",
+                        environment_id: "environment_id",
+                        event_subtype: "event_subtype",
+                        month_reset: "billing_cycle",
+                        period: "all_time",
+                        value: 1000000,
+                    },
+                ],
+                name: "name",
+                parent: { id: "id", keys: { key: "value" }, name: "name" },
+                payment_methods: [
+                    {
+                        created_at: "2024-01-15T09:30:00Z",
+                        customer_external_id: "customer_external_id",
+                        environment_id: "environment_id",
+                        external_id: "external_id",
+                        id: "id",
+                        payment_method_type: "payment_method_type",
+                        provider_type: "metronome",
+                        updated_at: "2024-01-15T09:30:00Z",
+                    },
+                ],
+                pending_migration: {
+                    effective_at: "2024-01-15T09:30:00Z",
+                    migration_id: "migration_id",
+                    proration_behavior: "always_invoice",
+                    strategy: "end_of_billing_period",
+                    to_plan_id: "to_plan_id",
+                    to_plan_name: "to_plan_name",
+                    to_plan_version_id: "to_plan_version_id",
+                    to_plan_version_number: 1000000,
+                },
+                plan: {
+                    added_on: "2024-01-15T09:30:00Z",
+                    billing_product_external_id: "billing_product_external_id",
+                    billing_product_id: "billing_product_id",
+                    description: "description",
+                    id: "id",
+                    image_url: "image_url",
+                    included_credit_grants: [
+                        {
+                            billing_credit_auto_topup_enabled: true,
+                            billing_credit_auto_topup_self_service: true,
+                            billing_credit_can_buy_bundles: true,
+                            billing_credit_overdraft_user_controlled: true,
+                            billing_credit_postpaid_enabled: true,
+                            billing_mode: "granted",
+                            company_credit_amount: 1000000,
+                            created_at: "2024-01-15T09:30:00Z",
+                            credit_amount: 1000000,
+                            credit_description: "credit_description",
+                            credit_id: "credit_id",
+                            credit_name: "credit_name",
+                            id: "id",
+                            plan_id: "plan_id",
+                            reset_type: "no_reset",
+                            rollover_percentage: 1000000,
+                            scaling: "fixed",
+                            updated_at: "2024-01-15T09:30:00Z",
+                        },
+                    ],
+                    name: "name",
+                    plan_period: "plan_period",
+                    plan_price: 1000000,
+                    plan_version_id: "plan_version_id",
+                },
+                plans: [{ id: "id", name: "name" }],
+                rules: [
+                    {
+                        account_id: "account_id",
+                        condition_groups: [
+                            {
+                                conditions: [
+                                    {
+                                        account_id: "account_id",
+                                        condition_type: "base_plan",
+                                        environment_id: "environment_id",
+                                        id: "id",
+                                        operator: "eq",
+                                        resource_ids: ["resource_ids"],
+                                        trait_value: "trait_value",
+                                    },
+                                ],
+                            },
+                        ],
+                        conditions: [
+                            {
+                                account_id: "account_id",
+                                condition_type: "base_plan",
+                                environment_id: "environment_id",
+                                id: "id",
+                                operator: "eq",
+                                resource_ids: ["resource_ids"],
+                                trait_value: "trait_value",
+                            },
+                        ],
+                        environment_id: "environment_id",
+                        id: "id",
+                        name: "name",
+                        priority: 1000000,
+                        rule_type: "company_override",
+                        value: true,
+                    },
+                ],
+                scheduled_downgrade: {
+                    currency: "aed",
+                    effective_after: "2024-01-15T09:30:00Z",
+                    from_plan_id: "from_plan_id",
+                    from_plan_name: "from_plan_name",
+                    from_subscription_price: 1000000,
+                    id: "id",
+                    interval: "interval",
+                    interval_count: 1000000,
+                    scheduled_interval: "scheduled_interval",
+                    scheduled_interval_count: 1000000,
+                    scheduled_price: 1000000,
+                    to_plan_id: "to_plan_id",
+                    to_plan_name: "to_plan_name",
+                },
+                subscription_conflicts: [
+                    {
+                        kind: "kind",
+                        message: "message",
+                        plan_ids: ["plan_ids"],
+                        subscription_ids: ["subscription_ids"],
+                    },
+                ],
+                traits: { key: "value" },
+                updated_at: "2024-01-15T09:30:00Z",
+                user_count: 1000000,
+            },
+            params: { key: "value" },
+        };
+
+        server
+            .mockEndpoint()
+            .delete("/companies/company_id/parent")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.companies.clearCompanyParent("company_id");
+        expect(response).toEqual({
+            data: {
+                addOns: [
+                    {
+                        id: "id",
+                        includedCreditGrants: [
+                            {
+                                billingCreditAutoTopupEnabled: true,
+                                billingCreditAutoTopupSelfService: true,
+                                billingCreditCanBuyBundles: true,
+                                billingCreditOverdraftUserControlled: true,
+                                billingCreditPostpaidEnabled: true,
+                                billingMode: "granted",
+                                companyCreditAmount: 1000000,
+                                createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                                creditAmount: 1000000,
+                                creditDescription: "credit_description",
+                                creditId: "credit_id",
+                                creditName: "credit_name",
+                                id: "id",
+                                planId: "plan_id",
+                                resetType: "no_reset",
+                                rolloverPercentage: 1000000,
+                                scaling: "fixed",
+                                updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                            },
+                        ],
+                        name: "name",
+                    },
+                ],
+                billingCreditBalances: {
+                    key: 1.1,
+                },
+                billingEmail: "billing_email",
+                billingProfile: {
+                    accountId: "account_id",
+                    billingCustomerId: "billing_customer_id",
+                    collectionMethod: "charge_automatically",
+                    collector: "external",
+                    companyId: "company_id",
+                    createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                    currency: "aed",
+                    daysUntilDue: 1000000,
+                    environmentId: "environment_id",
+                    gatingDays: 1000000,
+                    id: "id",
+                    isDefault: true,
+                    name: "name",
+                    overdraftLimit: 1000000,
+                    paymentGating: "default",
+                    paymentMethodId: "payment_method_id",
+                    prorationBehavior: "create_prorations",
+                    providerType: "metronome",
+                    purchaseOrder: "purchase_order",
+                    updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                },
+                billingProfiles: [
+                    {
+                        accountId: "account_id",
+                        collectionMethod: "charge_automatically",
+                        companyId: "company_id",
+                        createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                        environmentId: "environment_id",
+                        gatingDays: 1000000,
+                        id: "id",
+                        isDefault: true,
+                        paymentGating: "default",
+                        providerType: "metronome",
+                        updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                    },
+                ],
+                billingSubscription: {
+                    accessRevokedAt: new Date("2024-01-15T09:30:00.000Z"),
+                    applicationId: "application_id",
+                    cancelAt: 1000000,
+                    cancelAtPeriodEnd: true,
+                    companyId: "company_id",
+                    createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                    currency: "aed",
+                    customerExternalId: "customer_external_id",
+                    defaultPaymentMethodId: "default_payment_method_id",
+                    discounts: [
+                        {
+                            couponId: "coupon_id",
+                            couponName: "coupon_name",
+                            discountExternalId: "discount_external_id",
+                            duration: "duration",
+                            isActive: true,
+                            startedAt: new Date("2024-01-15T09:30:00.000Z"),
+                            subscriptionExternalId: "subscription_external_id",
+                        },
+                    ],
+                    expiredAt: new Date("2024-01-15T09:30:00.000Z"),
+                    id: "id",
+                    interval: "interval",
+                    latestInvoice: {
+                        amountDue: 1000000,
+                        amountPaid: 1000000,
+                        amountRemaining: 1000000,
+                        collectionMethod: "collection_method",
+                        createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                        currency: "aed",
+                        customerExternalId: "customer_external_id",
+                        endingBalance: 1000000,
+                        environmentId: "environment_id",
+                        id: "id",
+                        providerType: "metronome",
+                        startingBalance: 1000000,
+                        subtotal: 1000000,
+                        updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                    },
+                    metadata: {
+                        key: "value",
+                    },
+                    pauseBehavior: "keep_as_draft",
+                    pauseResumesAt: 1000000,
+                    pausedAt: new Date("2024-01-15T09:30:00.000Z"),
+                    paymentMethod: {
+                        createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                        customerExternalId: "customer_external_id",
+                        environmentId: "environment_id",
+                        externalId: "external_id",
+                        id: "id",
+                        paymentMethodType: "payment_method_type",
+                        providerType: "metronome",
+                        updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                    },
+                    periodEnd: 1000000,
+                    periodStart: 1000000,
+                    products: [
+                        {
+                            billingScheme: "per_unit",
+                            createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                            currency: "aed",
+                            environmentId: "environment_id",
+                            externalId: "external_id",
+                            id: "id",
+                            interval: "interval",
+                            name: "name",
+                            packageSize: 1000000,
+                            price: 1000000,
+                            priceExternalId: "price_external_id",
+                            priceId: "price_id",
+                            priceTier: [{}],
+                            providerType: "metronome",
+                            quantity: 1.1,
+                            subscriptionId: "subscription_id",
+                            updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                            usageType: "licensed",
+                        },
+                    ],
+                    providerType: "metronome",
+                    status: "status",
+                    subscriptionExternalId: "subscription_external_id",
+                    totalPrice: 1000000,
+                    trialEnd: 1000000,
+                    trialEndSetting: "cancel",
+                },
+                billingSubscriptions: [
+                    {
+                        cancelAtPeriodEnd: true,
+                        createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                        currency: "aed",
+                        customerExternalId: "customer_external_id",
+                        discounts: [
+                            {
+                                couponId: "coupon_id",
+                                couponName: "coupon_name",
+                                discountExternalId: "discount_external_id",
+                                duration: "duration",
+                                isActive: true,
+                                startedAt: new Date("2024-01-15T09:30:00.000Z"),
+                                subscriptionExternalId: "subscription_external_id",
+                            },
+                        ],
+                        id: "id",
+                        interval: "interval",
+                        periodEnd: 1000000,
+                        periodStart: 1000000,
+                        products: [
+                            {
+                                billingScheme: "per_unit",
+                                createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                                currency: "aed",
+                                environmentId: "environment_id",
+                                externalId: "external_id",
+                                id: "id",
+                                interval: "interval",
+                                name: "name",
+                                packageSize: 1000000,
+                                price: 1000000,
+                                priceExternalId: "price_external_id",
+                                priceId: "price_id",
+                                priceTier: [{}],
+                                providerType: "metronome",
+                                quantity: 1.1,
+                                subscriptionId: "subscription_id",
+                                updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                                usageType: "licensed",
+                            },
+                        ],
+                        providerType: "metronome",
+                        status: "status",
+                        subscriptionExternalId: "subscription_external_id",
+                        totalPrice: 1000000,
+                    },
+                ],
+                childrenCount: 1000000,
+                companyType: "company_type",
+                createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                customPlanBillings: [
+                    {
+                        activationStrategy: "on_payment",
+                        companyId: "company_id",
+                        createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                        daysUntilDue: 1000000,
+                        id: "id",
+                        planBillingSource: "amendment",
+                        planId: "plan_id",
+                        problems: [
+                            {
+                                blocking: true,
+                                code: "add_on_conflicts_with_plan",
+                                message: "message",
+                                source: "provider",
+                            },
+                        ],
+                        sendInvoice: true,
+                        status: "active",
+                        updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                    },
+                ],
+                defaultPaymentMethod: {
+                    accountLast4: "account_last4",
+                    accountName: "account_name",
+                    bankName: "bank_name",
+                    billingEmail: "billing_email",
+                    billingName: "billing_name",
+                    cardBrand: "card_brand",
+                    cardExpMonth: 1000000,
+                    cardExpYear: 1000000,
+                    cardLast4: "card_last4",
+                    companyId: "company_id",
+                    createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                    customerExternalId: "customer_external_id",
+                    environmentId: "environment_id",
+                    externalId: "external_id",
+                    id: "id",
+                    paymentMethodType: "payment_method_type",
+                    providerType: "metronome",
+                    updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                },
+                entitlements: [
+                    {
+                        featureId: "feature_id",
+                        featureKey: "feature_key",
+                        valueType: "boolean",
+                    },
+                ],
+                entityTraits: [
+                    {
+                        createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                        definitionId: "definition_id",
+                        environmentId: "environment_id",
+                        id: "id",
+                        updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                        value: "value",
+                    },
+                ],
+                environmentId: "environment_id",
+                id: "id",
+                keys: [
+                    {
+                        createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                        definitionId: "definition_id",
+                        entityId: "entity_id",
+                        entityType: "company",
+                        environmentId: "environment_id",
+                        id: "id",
+                        key: "key",
+                        updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                        value: "value",
+                    },
+                ],
+                lastSeenAt: new Date("2024-01-15T09:30:00.000Z"),
+                logoUrl: "logo_url",
+                metrics: [
+                    {
+                        accountId: "account_id",
+                        capturedAtMax: new Date("2024-01-15T09:30:00.000Z"),
+                        capturedAtMin: new Date("2024-01-15T09:30:00.000Z"),
+                        companyId: "company_id",
+                        createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                        environmentId: "environment_id",
+                        eventSubtype: "event_subtype",
+                        monthReset: "billing_cycle",
+                        period: "all_time",
+                        value: 1000000,
+                    },
+                ],
+                name: "name",
+                parent: {
+                    id: "id",
+                    keys: {
+                        key: "value",
+                    },
+                    name: "name",
+                },
+                paymentMethods: [
+                    {
+                        createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                        customerExternalId: "customer_external_id",
+                        environmentId: "environment_id",
+                        externalId: "external_id",
+                        id: "id",
+                        paymentMethodType: "payment_method_type",
+                        providerType: "metronome",
+                        updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                    },
+                ],
+                pendingMigration: {
+                    effectiveAt: new Date("2024-01-15T09:30:00.000Z"),
+                    migrationId: "migration_id",
+                    prorationBehavior: "always_invoice",
+                    strategy: "end_of_billing_period",
+                    toPlanId: "to_plan_id",
+                    toPlanName: "to_plan_name",
+                    toPlanVersionId: "to_plan_version_id",
+                    toPlanVersionNumber: 1000000,
+                },
+                plan: {
+                    addedOn: new Date("2024-01-15T09:30:00.000Z"),
+                    billingProductExternalId: "billing_product_external_id",
+                    billingProductId: "billing_product_id",
+                    description: "description",
+                    id: "id",
+                    imageUrl: "image_url",
+                    includedCreditGrants: [
+                        {
+                            billingCreditAutoTopupEnabled: true,
+                            billingCreditAutoTopupSelfService: true,
+                            billingCreditCanBuyBundles: true,
+                            billingCreditOverdraftUserControlled: true,
+                            billingCreditPostpaidEnabled: true,
+                            billingMode: "granted",
+                            companyCreditAmount: 1000000,
+                            createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                            creditAmount: 1000000,
+                            creditDescription: "credit_description",
+                            creditId: "credit_id",
+                            creditName: "credit_name",
+                            id: "id",
+                            planId: "plan_id",
+                            resetType: "no_reset",
+                            rolloverPercentage: 1000000,
+                            scaling: "fixed",
+                            updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                        },
+                    ],
+                    name: "name",
+                    planPeriod: "plan_period",
+                    planPrice: 1000000,
+                    planVersionId: "plan_version_id",
+                },
+                plans: [
+                    {
+                        id: "id",
+                        name: "name",
+                    },
+                ],
+                rules: [
+                    {
+                        accountId: "account_id",
+                        conditionGroups: [
+                            {
+                                conditions: [
+                                    {
+                                        accountId: "account_id",
+                                        conditionType: "base_plan",
+                                        environmentId: "environment_id",
+                                        id: "id",
+                                        operator: "eq",
+                                        resourceIds: ["resource_ids"],
+                                        traitValue: "trait_value",
+                                    },
+                                ],
+                            },
+                        ],
+                        conditions: [
+                            {
+                                accountId: "account_id",
+                                conditionType: "base_plan",
+                                environmentId: "environment_id",
+                                id: "id",
+                                operator: "eq",
+                                resourceIds: ["resource_ids"],
+                                traitValue: "trait_value",
+                            },
+                        ],
+                        environmentId: "environment_id",
+                        id: "id",
+                        name: "name",
+                        priority: 1000000,
+                        ruleType: "company_override",
+                        value: true,
+                    },
+                ],
+                scheduledDowngrade: {
+                    currency: "aed",
+                    effectiveAfter: new Date("2024-01-15T09:30:00.000Z"),
+                    fromPlanId: "from_plan_id",
+                    fromPlanName: "from_plan_name",
+                    fromSubscriptionPrice: 1000000,
+                    id: "id",
+                    interval: "interval",
+                    intervalCount: 1000000,
+                    scheduledInterval: "scheduled_interval",
+                    scheduledIntervalCount: 1000000,
+                    scheduledPrice: 1000000,
+                    toPlanId: "to_plan_id",
+                    toPlanName: "to_plan_name",
+                },
+                subscriptionConflicts: [
+                    {
+                        kind: "kind",
+                        message: "message",
+                        planIds: ["plan_ids"],
+                        subscriptionIds: ["subscription_ids"],
+                    },
+                ],
+                traits: {
+                    key: "value",
+                },
+                updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                userCount: 1000000,
+            },
+            params: {
+                key: "value",
+            },
+        });
+    });
+
+    test("clearCompanyParent (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .delete("/companies/company_id/parent")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.companies.clearCompanyParent("company_id");
+        }).rejects.toThrow(Schematic.BadRequestError);
+    });
+
+    test("clearCompanyParent (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .delete("/companies/company_id/parent")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.companies.clearCompanyParent("company_id");
+        }).rejects.toThrow(Schematic.UnauthorizedError);
+    });
+
+    test("clearCompanyParent (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .delete("/companies/company_id/parent")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.companies.clearCompanyParent("company_id");
+        }).rejects.toThrow(Schematic.ForbiddenError);
+    });
+
+    test("clearCompanyParent (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .delete("/companies/company_id/parent")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.companies.clearCompanyParent("company_id");
+        }).rejects.toThrow(Schematic.NotFoundError);
+    });
+
+    test("clearCompanyParent (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .delete("/companies/company_id/parent")
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.companies.clearCompanyParent("company_id");
+        }).rejects.toThrow(Schematic.InternalServerError);
+    });
+
+    test("countCompanies (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {
+            data: { count: 1000000 },
+            params: {
+                cancel_at_period_end: true,
+                company_type: "company_type",
+                credit_type_ids: ["credit_type_ids"],
+                exclude_children: true,
+                has_scheduled_downgrade: true,
+                ids: ["ids"],
+                limit: 1000000,
+                monetized_subscriptions: true,
+                offset: 1000000,
+                parent_id: "parent_id",
+                plan_id: "plan_id",
+                plan_ids: ["plan_ids"],
+                plan_version_id: "plan_version_id",
+                plan_version_ids: ["plan_version_ids"],
+                plan_version_unpublished: true,
+                q: "q",
+                sort_order_column: "sort_order_column",
+                sort_order_direction: "asc",
+                subscription_statuses: ["active"],
+                subscription_types: ["free"],
+                with_entitlement_for: "with_entitlement_for",
+                with_subscription: true,
+                without_feature_override_for: "without_feature_override_for",
+                without_plan: true,
+                without_subscription: true,
+            },
+        };
+
+        server.mockEndpoint().get("/companies/count").respondWith().statusCode(200).jsonBody(rawResponseBody).build();
+
+        const response = await client.companies.countCompanies({
+            cancelAtPeriodEnd: true,
+            companyType: "company_type",
+            creditTypeIds: ["credit_type_ids"],
+            excludeChildren: true,
+            hasScheduledDowngrade: true,
+            ids: ["ids"],
+            monetizedSubscriptions: true,
+            parentId: "parent_id",
+            planId: "plan_id",
+            planIds: ["plan_ids"],
+            planVersionId: "plan_version_id",
+            planVersionIds: ["plan_version_ids"],
+            planVersionUnpublished: true,
+            q: "q",
+            sortOrderColumn: "sort_order_column",
+            sortOrderDirection: "asc",
+            subscriptionStatuses: ["active"],
+            subscriptionTypes: ["free"],
+            withEntitlementFor: "with_entitlement_for",
+            withoutFeatureOverrideFor: "without_feature_override_for",
+            withoutPlan: true,
+            withoutSubscription: true,
+            withSubscription: true,
+            limit: 1000000,
+            offset: 1000000,
+        });
+        expect(response).toEqual({
+            data: {
+                count: 1000000,
+            },
+            params: {
+                cancelAtPeriodEnd: true,
+                companyType: "company_type",
+                creditTypeIds: ["credit_type_ids"],
+                excludeChildren: true,
+                hasScheduledDowngrade: true,
+                ids: ["ids"],
+                limit: 1000000,
+                monetizedSubscriptions: true,
+                offset: 1000000,
+                parentId: "parent_id",
+                planId: "plan_id",
+                planIds: ["plan_ids"],
+                planVersionId: "plan_version_id",
+                planVersionIds: ["plan_version_ids"],
+                planVersionUnpublished: true,
+                q: "q",
+                sortOrderColumn: "sort_order_column",
+                sortOrderDirection: "asc",
+                subscriptionStatuses: ["active"],
+                subscriptionTypes: ["free"],
+                withEntitlementFor: "with_entitlement_for",
+                withSubscription: true,
+                withoutFeatureOverrideFor: "without_feature_override_for",
+                withoutPlan: true,
+                withoutSubscription: true,
+            },
+        });
+    });
+
+    test("countCompanies (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server.mockEndpoint().get("/companies/count").respondWith().statusCode(400).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.companies.countCompanies();
+        }).rejects.toThrow(Schematic.BadRequestError);
+    });
+
+    test("countCompanies (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server.mockEndpoint().get("/companies/count").respondWith().statusCode(401).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.companies.countCompanies();
+        }).rejects.toThrow(Schematic.UnauthorizedError);
+    });
+
+    test("countCompanies (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server.mockEndpoint().get("/companies/count").respondWith().statusCode(403).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.companies.countCompanies();
+        }).rejects.toThrow(Schematic.ForbiddenError);
+    });
+
+    test("countCompanies (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server.mockEndpoint().get("/companies/count").respondWith().statusCode(404).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.companies.countCompanies();
+        }).rejects.toThrow(Schematic.NotFoundError);
+    });
+
+    test("countCompanies (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server.mockEndpoint().get("/companies/count").respondWith().statusCode(500).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.companies.countCompanies();
+        }).rejects.toThrow(Schematic.InternalServerError);
+    });
+
+    test("createCompany (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { keys: { key: "value" } };
+        const rawResponseBody = {
+            data: {
+                add_ons: [
+                    {
+                        id: "id",
+                        included_credit_grants: [
+                            {
+                                billing_credit_auto_topup_enabled: true,
+                                billing_credit_auto_topup_self_service: true,
+                                billing_credit_can_buy_bundles: true,
+                                billing_credit_overdraft_user_controlled: true,
+                                billing_credit_postpaid_enabled: true,
+                                billing_mode: "granted",
+                                company_credit_amount: 1000000,
+                                created_at: "2024-01-15T09:30:00Z",
+                                credit_amount: 1000000,
+                                credit_description: "credit_description",
+                                credit_id: "credit_id",
+                                credit_name: "credit_name",
+                                id: "id",
+                                plan_id: "plan_id",
+                                reset_type: "no_reset",
+                                rollover_percentage: 1000000,
+                                scaling: "fixed",
+                                updated_at: "2024-01-15T09:30:00Z",
+                            },
+                        ],
+                        name: "name",
+                    },
+                ],
+                billing_credit_balances: { key: 1.1 },
+                billing_email: "billing_email",
+                billing_profile: {
+                    account_id: "account_id",
+                    billing_customer_id: "billing_customer_id",
+                    collection_method: "charge_automatically",
+                    collector: "external",
+                    company_id: "company_id",
+                    created_at: "2024-01-15T09:30:00Z",
+                    currency: "aed",
+                    days_until_due: 1000000,
+                    environment_id: "environment_id",
+                    gating_days: 1000000,
+                    id: "id",
+                    is_default: true,
+                    name: "name",
+                    overdraft_limit: 1000000,
+                    payment_gating: "default",
+                    payment_method_id: "payment_method_id",
+                    proration_behavior: "create_prorations",
+                    provider_type: "metronome",
+                    purchase_order: "purchase_order",
+                    updated_at: "2024-01-15T09:30:00Z",
+                },
+                billing_profiles: [
+                    {
+                        account_id: "account_id",
+                        collection_method: "charge_automatically",
+                        company_id: "company_id",
+                        created_at: "2024-01-15T09:30:00Z",
+                        environment_id: "environment_id",
+                        gating_days: 1000000,
+                        id: "id",
+                        is_default: true,
+                        payment_gating: "default",
+                        provider_type: "metronome",
+                        updated_at: "2024-01-15T09:30:00Z",
+                    },
+                ],
+                billing_subscription: {
+                    access_revoked_at: "2024-01-15T09:30:00Z",
+                    application_id: "application_id",
+                    cancel_at: 1000000,
+                    cancel_at_period_end: true,
+                    company_id: "company_id",
+                    created_at: "2024-01-15T09:30:00Z",
+                    currency: "aed",
+                    customer_external_id: "customer_external_id",
+                    default_payment_method_id: "default_payment_method_id",
+                    discounts: [
+                        {
+                            coupon_id: "coupon_id",
+                            coupon_name: "coupon_name",
+                            discount_external_id: "discount_external_id",
+                            duration: "duration",
+                            is_active: true,
+                            started_at: "2024-01-15T09:30:00Z",
+                            subscription_external_id: "subscription_external_id",
+                        },
+                    ],
+                    expired_at: "2024-01-15T09:30:00Z",
+                    id: "id",
+                    interval: "interval",
+                    latest_invoice: {
+                        amount_due: 1000000,
+                        amount_paid: 1000000,
+                        amount_remaining: 1000000,
+                        collection_method: "collection_method",
+                        created_at: "2024-01-15T09:30:00Z",
+                        currency: "aed",
+                        customer_external_id: "customer_external_id",
+                        ending_balance: 1000000,
+                        environment_id: "environment_id",
+                        id: "id",
+                        provider_type: "metronome",
+                        starting_balance: 1000000,
+                        subtotal: 1000000,
+                        updated_at: "2024-01-15T09:30:00Z",
+                    },
+                    metadata: { key: "value" },
+                    pause_behavior: "keep_as_draft",
+                    pause_resumes_at: 1000000,
+                    paused_at: "2024-01-15T09:30:00Z",
+                    payment_method: {
+                        created_at: "2024-01-15T09:30:00Z",
+                        customer_external_id: "customer_external_id",
+                        environment_id: "environment_id",
+                        external_id: "external_id",
+                        id: "id",
+                        payment_method_type: "payment_method_type",
+                        provider_type: "metronome",
+                        updated_at: "2024-01-15T09:30:00Z",
+                    },
+                    period_end: 1000000,
+                    period_start: 1000000,
+                    products: [
+                        {
+                            billing_scheme: "per_unit",
+                            created_at: "2024-01-15T09:30:00Z",
+                            currency: "aed",
+                            environment_id: "environment_id",
+                            external_id: "external_id",
+                            id: "id",
+                            interval: "interval",
+                            name: "name",
+                            package_size: 1000000,
+                            price: 1000000,
+                            price_external_id: "price_external_id",
+                            price_id: "price_id",
+                            price_tier: [{}],
+                            provider_type: "metronome",
+                            quantity: 1.1,
+                            subscription_id: "subscription_id",
+                            updated_at: "2024-01-15T09:30:00Z",
+                            usage_type: "licensed",
+                        },
+                    ],
+                    provider_type: "metronome",
+                    status: "status",
+                    subscription_external_id: "subscription_external_id",
+                    total_price: 1000000,
+                    trial_end: 1000000,
+                    trial_end_setting: "cancel",
+                },
+                billing_subscriptions: [
+                    {
+                        cancel_at_period_end: true,
+                        created_at: "2024-01-15T09:30:00Z",
+                        currency: "aed",
+                        customer_external_id: "customer_external_id",
+                        discounts: [
+                            {
+                                coupon_id: "coupon_id",
+                                coupon_name: "coupon_name",
+                                discount_external_id: "discount_external_id",
+                                duration: "duration",
+                                is_active: true,
+                                started_at: "2024-01-15T09:30:00Z",
+                                subscription_external_id: "subscription_external_id",
+                            },
+                        ],
+                        id: "id",
+                        interval: "interval",
+                        period_end: 1000000,
+                        period_start: 1000000,
+                        products: [
+                            {
+                                billing_scheme: "per_unit",
+                                created_at: "2024-01-15T09:30:00Z",
+                                currency: "aed",
+                                environment_id: "environment_id",
+                                external_id: "external_id",
+                                id: "id",
+                                interval: "interval",
+                                name: "name",
+                                package_size: 1000000,
+                                price: 1000000,
+                                price_external_id: "price_external_id",
+                                price_id: "price_id",
+                                price_tier: [{}],
+                                provider_type: "metronome",
+                                quantity: 1.1,
+                                subscription_id: "subscription_id",
+                                updated_at: "2024-01-15T09:30:00Z",
+                                usage_type: "licensed",
+                            },
+                        ],
+                        provider_type: "metronome",
+                        status: "status",
+                        subscription_external_id: "subscription_external_id",
+                        total_price: 1000000,
+                    },
+                ],
+                children_count: 1000000,
+                company_type: "company_type",
+                created_at: "2024-01-15T09:30:00Z",
+                custom_plan_billings: [
+                    {
+                        activation_strategy: "on_payment",
+                        company_id: "company_id",
+                        created_at: "2024-01-15T09:30:00Z",
+                        days_until_due: 1000000,
+                        id: "id",
+                        plan_billing_source: "amendment",
+                        plan_id: "plan_id",
+                        problems: [
+                            {
+                                blocking: true,
+                                code: "add_on_conflicts_with_plan",
+                                message: "message",
+                                source: "provider",
+                            },
+                        ],
+                        send_invoice: true,
+                        status: "active",
+                        updated_at: "2024-01-15T09:30:00Z",
+                    },
+                ],
+                default_payment_method: {
+                    account_last4: "account_last4",
+                    account_name: "account_name",
+                    bank_name: "bank_name",
+                    billing_email: "billing_email",
+                    billing_name: "billing_name",
+                    card_brand: "card_brand",
+                    card_exp_month: 1000000,
+                    card_exp_year: 1000000,
+                    card_last4: "card_last4",
+                    company_id: "company_id",
+                    created_at: "2024-01-15T09:30:00Z",
+                    customer_external_id: "customer_external_id",
+                    environment_id: "environment_id",
+                    external_id: "external_id",
+                    id: "id",
+                    payment_method_type: "payment_method_type",
+                    provider_type: "metronome",
+                    updated_at: "2024-01-15T09:30:00Z",
+                },
+                entitlements: [{ feature_id: "feature_id", feature_key: "feature_key", value_type: "boolean" }],
+                entity_traits: [
+                    {
+                        created_at: "2024-01-15T09:30:00Z",
+                        definition_id: "definition_id",
+                        environment_id: "environment_id",
+                        id: "id",
+                        updated_at: "2024-01-15T09:30:00Z",
+                        value: "value",
+                    },
+                ],
+                environment_id: "environment_id",
+                id: "id",
+                keys: [
+                    {
+                        created_at: "2024-01-15T09:30:00Z",
+                        definition_id: "definition_id",
+                        entity_id: "entity_id",
+                        entity_type: "company",
+                        environment_id: "environment_id",
+                        id: "id",
+                        key: "key",
+                        updated_at: "2024-01-15T09:30:00Z",
+                        value: "value",
+                    },
+                ],
+                last_seen_at: "2024-01-15T09:30:00Z",
+                logo_url: "logo_url",
+                metrics: [
+                    {
+                        account_id: "account_id",
+                        captured_at_max: "2024-01-15T09:30:00Z",
+                        captured_at_min: "2024-01-15T09:30:00Z",
+                        company_id: "company_id",
+                        created_at: "2024-01-15T09:30:00Z",
+                        environment_id: "environment_id",
+                        event_subtype: "event_subtype",
+                        month_reset: "billing_cycle",
+                        period: "all_time",
+                        value: 1000000,
+                    },
+                ],
+                name: "name",
+                parent: { id: "id", keys: { key: "value" }, name: "name" },
+                payment_methods: [
+                    {
+                        created_at: "2024-01-15T09:30:00Z",
+                        customer_external_id: "customer_external_id",
+                        environment_id: "environment_id",
+                        external_id: "external_id",
+                        id: "id",
+                        payment_method_type: "payment_method_type",
+                        provider_type: "metronome",
+                        updated_at: "2024-01-15T09:30:00Z",
+                    },
+                ],
+                pending_migration: {
+                    effective_at: "2024-01-15T09:30:00Z",
+                    migration_id: "migration_id",
+                    proration_behavior: "always_invoice",
+                    strategy: "end_of_billing_period",
+                    to_plan_id: "to_plan_id",
+                    to_plan_name: "to_plan_name",
+                    to_plan_version_id: "to_plan_version_id",
+                    to_plan_version_number: 1000000,
+                },
+                plan: {
+                    added_on: "2024-01-15T09:30:00Z",
+                    billing_product_external_id: "billing_product_external_id",
+                    billing_product_id: "billing_product_id",
+                    description: "description",
+                    id: "id",
+                    image_url: "image_url",
+                    included_credit_grants: [
+                        {
+                            billing_credit_auto_topup_enabled: true,
+                            billing_credit_auto_topup_self_service: true,
+                            billing_credit_can_buy_bundles: true,
+                            billing_credit_overdraft_user_controlled: true,
+                            billing_credit_postpaid_enabled: true,
+                            billing_mode: "granted",
+                            company_credit_amount: 1000000,
+                            created_at: "2024-01-15T09:30:00Z",
+                            credit_amount: 1000000,
+                            credit_description: "credit_description",
+                            credit_id: "credit_id",
+                            credit_name: "credit_name",
+                            id: "id",
+                            plan_id: "plan_id",
+                            reset_type: "no_reset",
+                            rollover_percentage: 1000000,
+                            scaling: "fixed",
+                            updated_at: "2024-01-15T09:30:00Z",
+                        },
+                    ],
+                    name: "name",
+                    plan_period: "plan_period",
+                    plan_price: 1000000,
+                    plan_version_id: "plan_version_id",
+                },
+                plans: [{ id: "id", name: "name" }],
+                rules: [
+                    {
+                        account_id: "account_id",
+                        condition_groups: [
+                            {
+                                conditions: [
+                                    {
+                                        account_id: "account_id",
+                                        condition_type: "base_plan",
+                                        environment_id: "environment_id",
+                                        id: "id",
+                                        operator: "eq",
+                                        resource_ids: ["resource_ids"],
+                                        trait_value: "trait_value",
+                                    },
+                                ],
+                            },
+                        ],
+                        conditions: [
+                            {
+                                account_id: "account_id",
+                                condition_type: "base_plan",
+                                environment_id: "environment_id",
+                                id: "id",
+                                operator: "eq",
+                                resource_ids: ["resource_ids"],
+                                trait_value: "trait_value",
+                            },
+                        ],
+                        environment_id: "environment_id",
+                        id: "id",
+                        name: "name",
+                        priority: 1000000,
+                        rule_type: "company_override",
+                        value: true,
+                    },
+                ],
+                scheduled_downgrade: {
+                    currency: "aed",
+                    effective_after: "2024-01-15T09:30:00Z",
+                    from_plan_id: "from_plan_id",
+                    from_plan_name: "from_plan_name",
+                    from_subscription_price: 1000000,
+                    id: "id",
+                    interval: "interval",
+                    interval_count: 1000000,
+                    scheduled_interval: "scheduled_interval",
+                    scheduled_interval_count: 1000000,
+                    scheduled_price: 1000000,
+                    to_plan_id: "to_plan_id",
+                    to_plan_name: "to_plan_name",
+                },
+                subscription_conflicts: [
+                    {
+                        kind: "kind",
+                        message: "message",
+                        plan_ids: ["plan_ids"],
+                        subscription_ids: ["subscription_ids"],
+                    },
+                ],
+                traits: { key: "value" },
+                updated_at: "2024-01-15T09:30:00Z",
+                user_count: 1000000,
+            },
+            params: { key: "value" },
+        };
+
+        server
+            .mockEndpoint()
+            .post("/companies/create")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.companies.createCompany({
+            keys: {
+                key: "value",
+            },
+        });
+        expect(response).toEqual({
+            data: {
+                addOns: [
+                    {
+                        id: "id",
+                        includedCreditGrants: [
+                            {
+                                billingCreditAutoTopupEnabled: true,
+                                billingCreditAutoTopupSelfService: true,
+                                billingCreditCanBuyBundles: true,
+                                billingCreditOverdraftUserControlled: true,
+                                billingCreditPostpaidEnabled: true,
+                                billingMode: "granted",
+                                companyCreditAmount: 1000000,
+                                createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                                creditAmount: 1000000,
+                                creditDescription: "credit_description",
+                                creditId: "credit_id",
+                                creditName: "credit_name",
+                                id: "id",
+                                planId: "plan_id",
+                                resetType: "no_reset",
+                                rolloverPercentage: 1000000,
+                                scaling: "fixed",
+                                updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                            },
+                        ],
+                        name: "name",
+                    },
+                ],
+                billingCreditBalances: {
+                    key: 1.1,
+                },
+                billingEmail: "billing_email",
+                billingProfile: {
+                    accountId: "account_id",
+                    billingCustomerId: "billing_customer_id",
+                    collectionMethod: "charge_automatically",
+                    collector: "external",
+                    companyId: "company_id",
+                    createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                    currency: "aed",
+                    daysUntilDue: 1000000,
+                    environmentId: "environment_id",
+                    gatingDays: 1000000,
+                    id: "id",
+                    isDefault: true,
+                    name: "name",
+                    overdraftLimit: 1000000,
+                    paymentGating: "default",
+                    paymentMethodId: "payment_method_id",
+                    prorationBehavior: "create_prorations",
+                    providerType: "metronome",
+                    purchaseOrder: "purchase_order",
+                    updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                },
+                billingProfiles: [
+                    {
+                        accountId: "account_id",
+                        collectionMethod: "charge_automatically",
+                        companyId: "company_id",
+                        createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                        environmentId: "environment_id",
+                        gatingDays: 1000000,
+                        id: "id",
+                        isDefault: true,
+                        paymentGating: "default",
+                        providerType: "metronome",
+                        updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                    },
+                ],
+                billingSubscription: {
+                    accessRevokedAt: new Date("2024-01-15T09:30:00.000Z"),
+                    applicationId: "application_id",
+                    cancelAt: 1000000,
+                    cancelAtPeriodEnd: true,
+                    companyId: "company_id",
+                    createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                    currency: "aed",
+                    customerExternalId: "customer_external_id",
+                    defaultPaymentMethodId: "default_payment_method_id",
+                    discounts: [
+                        {
+                            couponId: "coupon_id",
+                            couponName: "coupon_name",
+                            discountExternalId: "discount_external_id",
+                            duration: "duration",
+                            isActive: true,
+                            startedAt: new Date("2024-01-15T09:30:00.000Z"),
+                            subscriptionExternalId: "subscription_external_id",
+                        },
+                    ],
+                    expiredAt: new Date("2024-01-15T09:30:00.000Z"),
+                    id: "id",
+                    interval: "interval",
+                    latestInvoice: {
+                        amountDue: 1000000,
+                        amountPaid: 1000000,
+                        amountRemaining: 1000000,
+                        collectionMethod: "collection_method",
+                        createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                        currency: "aed",
+                        customerExternalId: "customer_external_id",
+                        endingBalance: 1000000,
+                        environmentId: "environment_id",
+                        id: "id",
+                        providerType: "metronome",
+                        startingBalance: 1000000,
+                        subtotal: 1000000,
+                        updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                    },
+                    metadata: {
+                        key: "value",
+                    },
+                    pauseBehavior: "keep_as_draft",
+                    pauseResumesAt: 1000000,
+                    pausedAt: new Date("2024-01-15T09:30:00.000Z"),
+                    paymentMethod: {
+                        createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                        customerExternalId: "customer_external_id",
+                        environmentId: "environment_id",
+                        externalId: "external_id",
+                        id: "id",
+                        paymentMethodType: "payment_method_type",
+                        providerType: "metronome",
+                        updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                    },
+                    periodEnd: 1000000,
+                    periodStart: 1000000,
+                    products: [
+                        {
+                            billingScheme: "per_unit",
+                            createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                            currency: "aed",
+                            environmentId: "environment_id",
+                            externalId: "external_id",
+                            id: "id",
+                            interval: "interval",
+                            name: "name",
+                            packageSize: 1000000,
+                            price: 1000000,
+                            priceExternalId: "price_external_id",
+                            priceId: "price_id",
+                            priceTier: [{}],
+                            providerType: "metronome",
+                            quantity: 1.1,
+                            subscriptionId: "subscription_id",
+                            updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                            usageType: "licensed",
+                        },
+                    ],
+                    providerType: "metronome",
+                    status: "status",
+                    subscriptionExternalId: "subscription_external_id",
+                    totalPrice: 1000000,
+                    trialEnd: 1000000,
+                    trialEndSetting: "cancel",
+                },
+                billingSubscriptions: [
+                    {
+                        cancelAtPeriodEnd: true,
+                        createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                        currency: "aed",
+                        customerExternalId: "customer_external_id",
+                        discounts: [
+                            {
+                                couponId: "coupon_id",
+                                couponName: "coupon_name",
+                                discountExternalId: "discount_external_id",
+                                duration: "duration",
+                                isActive: true,
+                                startedAt: new Date("2024-01-15T09:30:00.000Z"),
+                                subscriptionExternalId: "subscription_external_id",
+                            },
+                        ],
+                        id: "id",
+                        interval: "interval",
+                        periodEnd: 1000000,
+                        periodStart: 1000000,
+                        products: [
+                            {
+                                billingScheme: "per_unit",
+                                createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                                currency: "aed",
+                                environmentId: "environment_id",
+                                externalId: "external_id",
+                                id: "id",
+                                interval: "interval",
+                                name: "name",
+                                packageSize: 1000000,
+                                price: 1000000,
+                                priceExternalId: "price_external_id",
+                                priceId: "price_id",
+                                priceTier: [{}],
+                                providerType: "metronome",
+                                quantity: 1.1,
+                                subscriptionId: "subscription_id",
+                                updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                                usageType: "licensed",
+                            },
+                        ],
+                        providerType: "metronome",
+                        status: "status",
+                        subscriptionExternalId: "subscription_external_id",
+                        totalPrice: 1000000,
+                    },
+                ],
+                childrenCount: 1000000,
+                companyType: "company_type",
+                createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                customPlanBillings: [
+                    {
+                        activationStrategy: "on_payment",
+                        companyId: "company_id",
+                        createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                        daysUntilDue: 1000000,
+                        id: "id",
+                        planBillingSource: "amendment",
+                        planId: "plan_id",
+                        problems: [
+                            {
+                                blocking: true,
+                                code: "add_on_conflicts_with_plan",
+                                message: "message",
+                                source: "provider",
+                            },
+                        ],
+                        sendInvoice: true,
+                        status: "active",
+                        updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                    },
+                ],
+                defaultPaymentMethod: {
+                    accountLast4: "account_last4",
+                    accountName: "account_name",
+                    bankName: "bank_name",
+                    billingEmail: "billing_email",
+                    billingName: "billing_name",
+                    cardBrand: "card_brand",
+                    cardExpMonth: 1000000,
+                    cardExpYear: 1000000,
+                    cardLast4: "card_last4",
+                    companyId: "company_id",
+                    createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                    customerExternalId: "customer_external_id",
+                    environmentId: "environment_id",
+                    externalId: "external_id",
+                    id: "id",
+                    paymentMethodType: "payment_method_type",
+                    providerType: "metronome",
+                    updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                },
+                entitlements: [
+                    {
+                        featureId: "feature_id",
+                        featureKey: "feature_key",
+                        valueType: "boolean",
+                    },
+                ],
+                entityTraits: [
+                    {
+                        createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                        definitionId: "definition_id",
+                        environmentId: "environment_id",
+                        id: "id",
+                        updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                        value: "value",
+                    },
+                ],
+                environmentId: "environment_id",
+                id: "id",
+                keys: [
+                    {
+                        createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                        definitionId: "definition_id",
+                        entityId: "entity_id",
+                        entityType: "company",
+                        environmentId: "environment_id",
+                        id: "id",
+                        key: "key",
+                        updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                        value: "value",
+                    },
+                ],
+                lastSeenAt: new Date("2024-01-15T09:30:00.000Z"),
+                logoUrl: "logo_url",
+                metrics: [
+                    {
+                        accountId: "account_id",
+                        capturedAtMax: new Date("2024-01-15T09:30:00.000Z"),
+                        capturedAtMin: new Date("2024-01-15T09:30:00.000Z"),
+                        companyId: "company_id",
+                        createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                        environmentId: "environment_id",
+                        eventSubtype: "event_subtype",
+                        monthReset: "billing_cycle",
+                        period: "all_time",
+                        value: 1000000,
+                    },
+                ],
+                name: "name",
+                parent: {
+                    id: "id",
+                    keys: {
+                        key: "value",
+                    },
+                    name: "name",
+                },
+                paymentMethods: [
+                    {
+                        createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                        customerExternalId: "customer_external_id",
+                        environmentId: "environment_id",
+                        externalId: "external_id",
+                        id: "id",
+                        paymentMethodType: "payment_method_type",
+                        providerType: "metronome",
+                        updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                    },
+                ],
+                pendingMigration: {
+                    effectiveAt: new Date("2024-01-15T09:30:00.000Z"),
+                    migrationId: "migration_id",
+                    prorationBehavior: "always_invoice",
+                    strategy: "end_of_billing_period",
+                    toPlanId: "to_plan_id",
+                    toPlanName: "to_plan_name",
+                    toPlanVersionId: "to_plan_version_id",
+                    toPlanVersionNumber: 1000000,
+                },
+                plan: {
+                    addedOn: new Date("2024-01-15T09:30:00.000Z"),
+                    billingProductExternalId: "billing_product_external_id",
+                    billingProductId: "billing_product_id",
+                    description: "description",
+                    id: "id",
+                    imageUrl: "image_url",
+                    includedCreditGrants: [
+                        {
+                            billingCreditAutoTopupEnabled: true,
+                            billingCreditAutoTopupSelfService: true,
+                            billingCreditCanBuyBundles: true,
+                            billingCreditOverdraftUserControlled: true,
+                            billingCreditPostpaidEnabled: true,
+                            billingMode: "granted",
+                            companyCreditAmount: 1000000,
+                            createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                            creditAmount: 1000000,
+                            creditDescription: "credit_description",
+                            creditId: "credit_id",
+                            creditName: "credit_name",
+                            id: "id",
+                            planId: "plan_id",
+                            resetType: "no_reset",
+                            rolloverPercentage: 1000000,
+                            scaling: "fixed",
+                            updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                        },
+                    ],
+                    name: "name",
+                    planPeriod: "plan_period",
+                    planPrice: 1000000,
+                    planVersionId: "plan_version_id",
+                },
+                plans: [
+                    {
+                        id: "id",
+                        name: "name",
+                    },
+                ],
+                rules: [
+                    {
+                        accountId: "account_id",
+                        conditionGroups: [
+                            {
+                                conditions: [
+                                    {
+                                        accountId: "account_id",
+                                        conditionType: "base_plan",
+                                        environmentId: "environment_id",
+                                        id: "id",
+                                        operator: "eq",
+                                        resourceIds: ["resource_ids"],
+                                        traitValue: "trait_value",
+                                    },
+                                ],
+                            },
+                        ],
+                        conditions: [
+                            {
+                                accountId: "account_id",
+                                conditionType: "base_plan",
+                                environmentId: "environment_id",
+                                id: "id",
+                                operator: "eq",
+                                resourceIds: ["resource_ids"],
+                                traitValue: "trait_value",
+                            },
+                        ],
+                        environmentId: "environment_id",
+                        id: "id",
+                        name: "name",
+                        priority: 1000000,
+                        ruleType: "company_override",
+                        value: true,
+                    },
+                ],
+                scheduledDowngrade: {
+                    currency: "aed",
+                    effectiveAfter: new Date("2024-01-15T09:30:00.000Z"),
+                    fromPlanId: "from_plan_id",
+                    fromPlanName: "from_plan_name",
+                    fromSubscriptionPrice: 1000000,
+                    id: "id",
+                    interval: "interval",
+                    intervalCount: 1000000,
+                    scheduledInterval: "scheduled_interval",
+                    scheduledIntervalCount: 1000000,
+                    scheduledPrice: 1000000,
+                    toPlanId: "to_plan_id",
+                    toPlanName: "to_plan_name",
+                },
+                subscriptionConflicts: [
+                    {
+                        kind: "kind",
+                        message: "message",
+                        planIds: ["plan_ids"],
+                        subscriptionIds: ["subscription_ids"],
+                    },
+                ],
                 traits: {
                     key: "value",
                 },
@@ -4262,6 +6346,7 @@ describe("CompaniesClient", () => {
         const rawRequestBody = { keys: { key: "value" } };
         const rawResponseBody = {
             data: {
+                company_type: "company_type",
                 created_at: "2024-01-15T09:30:00Z",
                 environment_id: "environment_id",
                 id: "id",
@@ -4289,6 +6374,7 @@ describe("CompaniesClient", () => {
         });
         expect(response).toEqual({
             data: {
+                companyType: "company_type",
                 createdAt: new Date("2024-01-15T09:30:00.000Z"),
                 environmentId: "environment_id",
                 id: "id",
@@ -4453,6 +6539,8 @@ describe("CompaniesClient", () => {
                                 billing_credit_auto_topup_threshold_percent: 1000000,
                                 billing_credit_can_buy_bundles: true,
                                 billing_credit_overdraft_limit: 1.1,
+                                billing_credit_overdraft_max_limit: 1.1,
+                                billing_credit_overdraft_user_controlled: true,
                                 billing_credit_postpaid_enabled: true,
                                 billing_credit_postpaid_rate_per_unit: 1000000,
                                 billing_credit_postpaid_rate_per_unit_decimal:
@@ -4579,6 +6667,8 @@ describe("CompaniesClient", () => {
                                 billing_credit_auto_topup_threshold_percent: 1000000,
                                 billing_credit_can_buy_bundles: true,
                                 billing_credit_overdraft_limit: 1.1,
+                                billing_credit_overdraft_max_limit: 1.1,
+                                billing_credit_overdraft_user_controlled: true,
                                 billing_credit_postpaid_enabled: true,
                                 billing_credit_postpaid_rate_per_unit: 1000000,
                                 billing_credit_postpaid_rate_per_unit_decimal:
@@ -4719,6 +6809,8 @@ describe("CompaniesClient", () => {
                                 billing_credit_auto_topup_threshold_percent: 1000000,
                                 billing_credit_can_buy_bundles: true,
                                 billing_credit_overdraft_limit: 1.1,
+                                billing_credit_overdraft_max_limit: 1.1,
+                                billing_credit_overdraft_user_controlled: true,
                                 billing_credit_postpaid_enabled: true,
                                 billing_credit_postpaid_rate_per_unit: 1000000,
                                 billing_credit_postpaid_rate_per_unit_decimal:
@@ -4845,6 +6937,8 @@ describe("CompaniesClient", () => {
                                 billing_credit_auto_topup_threshold_percent: 1000000,
                                 billing_credit_can_buy_bundles: true,
                                 billing_credit_overdraft_limit: 1.1,
+                                billing_credit_overdraft_max_limit: 1.1,
+                                billing_credit_overdraft_user_controlled: true,
                                 billing_credit_postpaid_enabled: true,
                                 billing_credit_postpaid_rate_per_unit: 1000000,
                                 billing_credit_postpaid_rate_per_unit_decimal:
@@ -4980,7 +7074,7 @@ describe("CompaniesClient", () => {
                     is_default: true,
                     name: "name",
                     overdraft_limit: 1000000,
-                    payment_gating: "keep_serving",
+                    payment_gating: "default",
                     payment_method_id: "payment_method_id",
                     proration_behavior: "create_prorations",
                     provider_type: "metronome",
@@ -5003,7 +7097,7 @@ describe("CompaniesClient", () => {
                         is_default: true,
                         name: "name",
                         overdraft_limit: 1000000,
-                        payment_gating: "keep_serving",
+                        payment_gating: "default",
                         payment_method_id: "payment_method_id",
                         proration_behavior: "create_prorations",
                         provider_type: "metronome",
@@ -5025,7 +7119,7 @@ describe("CompaniesClient", () => {
                         is_default: true,
                         name: "name",
                         overdraft_limit: 1000000,
-                        payment_gating: "keep_serving",
+                        payment_gating: "default",
                         payment_method_id: "payment_method_id",
                         proration_behavior: "create_prorations",
                         provider_type: "metronome",
@@ -5587,6 +7681,8 @@ describe("CompaniesClient", () => {
                         trial_end_setting: "cancel",
                     },
                 ],
+                children_count: 1000000,
+                company_type: "company_type",
                 created_at: "2024-01-15T09:30:00Z",
                 custom_plan_billings: [
                     {
@@ -5879,6 +7975,7 @@ describe("CompaniesClient", () => {
                     },
                 ],
                 name: "name",
+                parent: { id: "id", keys: { keys: "keys" }, name: "name" },
                 payment_methods: [
                     {
                         account_last4: "account_last4",
@@ -5955,6 +8052,8 @@ describe("CompaniesClient", () => {
                             billing_credit_auto_topup_threshold_percent: 1000000,
                             billing_credit_can_buy_bundles: true,
                             billing_credit_overdraft_limit: 1.1,
+                            billing_credit_overdraft_max_limit: 1.1,
+                            billing_credit_overdraft_user_controlled: true,
                             billing_credit_postpaid_enabled: true,
                             billing_credit_postpaid_rate_per_unit: 1000000,
                             billing_credit_postpaid_rate_per_unit_decimal:
@@ -6081,6 +8180,8 @@ describe("CompaniesClient", () => {
                             billing_credit_auto_topup_threshold_percent: 1000000,
                             billing_credit_can_buy_bundles: true,
                             billing_credit_overdraft_limit: 1.1,
+                            billing_credit_overdraft_max_limit: 1.1,
+                            billing_credit_overdraft_user_controlled: true,
                             billing_credit_postpaid_enabled: true,
                             billing_credit_postpaid_rate_per_unit: 1000000,
                             billing_credit_postpaid_rate_per_unit_decimal:
@@ -6527,6 +8628,20 @@ describe("CompaniesClient", () => {
                     to_plan_id: "to_plan_id",
                     to_plan_name: "to_plan_name",
                 },
+                subscription_conflicts: [
+                    {
+                        kind: "kind",
+                        message: "message",
+                        plan_ids: ["plan_ids", "plan_ids"],
+                        subscription_ids: ["subscription_ids", "subscription_ids"],
+                    },
+                    {
+                        kind: "kind",
+                        message: "message",
+                        plan_ids: ["plan_ids", "plan_ids"],
+                        subscription_ids: ["subscription_ids", "subscription_ids"],
+                    },
+                ],
                 traits: { traits: { key: "value" } },
                 updated_at: "2024-01-15T09:30:00Z",
                 user_count: 1000000,
@@ -6567,6 +8682,8 @@ describe("CompaniesClient", () => {
                                 billingCreditAutoTopupThresholdPercent: 1000000,
                                 billingCreditCanBuyBundles: true,
                                 billingCreditOverdraftLimit: 1.1,
+                                billingCreditOverdraftMaxLimit: 1.1,
+                                billingCreditOverdraftUserControlled: true,
                                 billingCreditPostpaidEnabled: true,
                                 billingCreditPostpaidRatePerUnit: 1000000,
                                 billingCreditPostpaidRatePerUnitDecimal:
@@ -6705,6 +8822,8 @@ describe("CompaniesClient", () => {
                                 billingCreditAutoTopupThresholdPercent: 1000000,
                                 billingCreditCanBuyBundles: true,
                                 billingCreditOverdraftLimit: 1.1,
+                                billingCreditOverdraftMaxLimit: 1.1,
+                                billingCreditOverdraftUserControlled: true,
                                 billingCreditPostpaidEnabled: true,
                                 billingCreditPostpaidRatePerUnit: 1000000,
                                 billingCreditPostpaidRatePerUnitDecimal:
@@ -6857,6 +8976,8 @@ describe("CompaniesClient", () => {
                                 billingCreditAutoTopupThresholdPercent: 1000000,
                                 billingCreditCanBuyBundles: true,
                                 billingCreditOverdraftLimit: 1.1,
+                                billingCreditOverdraftMaxLimit: 1.1,
+                                billingCreditOverdraftUserControlled: true,
                                 billingCreditPostpaidEnabled: true,
                                 billingCreditPostpaidRatePerUnit: 1000000,
                                 billingCreditPostpaidRatePerUnitDecimal:
@@ -6995,6 +9116,8 @@ describe("CompaniesClient", () => {
                                 billingCreditAutoTopupThresholdPercent: 1000000,
                                 billingCreditCanBuyBundles: true,
                                 billingCreditOverdraftLimit: 1.1,
+                                billingCreditOverdraftMaxLimit: 1.1,
+                                billingCreditOverdraftUserControlled: true,
                                 billingCreditPostpaidEnabled: true,
                                 billingCreditPostpaidRatePerUnit: 1000000,
                                 billingCreditPostpaidRatePerUnitDecimal:
@@ -7144,7 +9267,7 @@ describe("CompaniesClient", () => {
                     isDefault: true,
                     name: "name",
                     overdraftLimit: 1000000,
-                    paymentGating: "keep_serving",
+                    paymentGating: "default",
                     paymentMethodId: "payment_method_id",
                     prorationBehavior: "create_prorations",
                     providerType: "metronome",
@@ -7167,7 +9290,7 @@ describe("CompaniesClient", () => {
                         isDefault: true,
                         name: "name",
                         overdraftLimit: 1000000,
-                        paymentGating: "keep_serving",
+                        paymentGating: "default",
                         paymentMethodId: "payment_method_id",
                         prorationBehavior: "create_prorations",
                         providerType: "metronome",
@@ -7189,7 +9312,7 @@ describe("CompaniesClient", () => {
                         isDefault: true,
                         name: "name",
                         overdraftLimit: 1000000,
-                        paymentGating: "keep_serving",
+                        paymentGating: "default",
                         paymentMethodId: "payment_method_id",
                         prorationBehavior: "create_prorations",
                         providerType: "metronome",
@@ -7763,6 +9886,8 @@ describe("CompaniesClient", () => {
                         trialEndSetting: "cancel",
                     },
                 ],
+                childrenCount: 1000000,
+                companyType: "company_type",
                 createdAt: new Date("2024-01-15T09:30:00.000Z"),
                 customPlanBillings: [
                     {
@@ -8071,6 +10196,13 @@ describe("CompaniesClient", () => {
                     },
                 ],
                 name: "name",
+                parent: {
+                    id: "id",
+                    keys: {
+                        keys: "keys",
+                    },
+                    name: "name",
+                },
                 paymentMethods: [
                     {
                         accountLast4: "account_last4",
@@ -8147,6 +10279,8 @@ describe("CompaniesClient", () => {
                             billingCreditAutoTopupThresholdPercent: 1000000,
                             billingCreditCanBuyBundles: true,
                             billingCreditOverdraftLimit: 1.1,
+                            billingCreditOverdraftMaxLimit: 1.1,
+                            billingCreditOverdraftUserControlled: true,
                             billingCreditPostpaidEnabled: true,
                             billingCreditPostpaidRatePerUnit: 1000000,
                             billingCreditPostpaidRatePerUnitDecimal: "billing_credit_postpaid_rate_per_unit_decimal",
@@ -8284,6 +10418,8 @@ describe("CompaniesClient", () => {
                             billingCreditAutoTopupThresholdPercent: 1000000,
                             billingCreditCanBuyBundles: true,
                             billingCreditOverdraftLimit: 1.1,
+                            billingCreditOverdraftMaxLimit: 1.1,
+                            billingCreditOverdraftUserControlled: true,
                             billingCreditPostpaidEnabled: true,
                             billingCreditPostpaidRatePerUnit: 1000000,
                             billingCreditPostpaidRatePerUnitDecimal: "billing_credit_postpaid_rate_per_unit_decimal",
@@ -8823,6 +10959,20 @@ describe("CompaniesClient", () => {
                     toPlanId: "to_plan_id",
                     toPlanName: "to_plan_name",
                 },
+                subscriptionConflicts: [
+                    {
+                        kind: "kind",
+                        message: "message",
+                        planIds: ["plan_ids", "plan_ids"],
+                        subscriptionIds: ["subscription_ids", "subscription_ids"],
+                    },
+                    {
+                        kind: "kind",
+                        message: "message",
+                        planIds: ["plan_ids", "plan_ids"],
+                        subscriptionIds: ["subscription_ids", "subscription_ids"],
+                    },
+                ],
                 traits: {
                     traits: {
                         key: "value",
@@ -9774,6 +11924,7 @@ describe("CompaniesClient", () => {
         const rawResponseBody = {
             data: {
                 company: {
+                    company_type: "company_type",
                     created_at: "2024-01-15T09:30:00Z",
                     environment_id: "environment_id",
                     id: "id",
@@ -9807,6 +11958,7 @@ describe("CompaniesClient", () => {
         expect(response).toEqual({
             data: {
                 company: {
+                    companyType: "company_type",
                     createdAt: new Date("2024-01-15T09:30:00.000Z"),
                     environmentId: "environment_id",
                     id: "id",
@@ -10365,6 +12517,7 @@ describe("CompaniesClient", () => {
                                 billing_credit_auto_topup_enabled: true,
                                 billing_credit_auto_topup_self_service: true,
                                 billing_credit_can_buy_bundles: true,
+                                billing_credit_overdraft_user_controlled: true,
                                 billing_credit_postpaid_enabled: true,
                                 billing_mode: "granted",
                                 company_credit_amount: 1000000,
@@ -10401,7 +12554,7 @@ describe("CompaniesClient", () => {
                     is_default: true,
                     name: "name",
                     overdraft_limit: 1000000,
-                    payment_gating: "keep_serving",
+                    payment_gating: "default",
                     payment_method_id: "payment_method_id",
                     proration_behavior: "create_prorations",
                     provider_type: "metronome",
@@ -10418,7 +12571,7 @@ describe("CompaniesClient", () => {
                         gating_days: 1000000,
                         id: "id",
                         is_default: true,
-                        payment_gating: "keep_serving",
+                        payment_gating: "default",
                         provider_type: "metronome",
                         updated_at: "2024-01-15T09:30:00Z",
                     },
@@ -10557,6 +12710,8 @@ describe("CompaniesClient", () => {
                         total_price: 1000000,
                     },
                 ],
+                children_count: 1000000,
+                company_type: "company_type",
                 created_at: "2024-01-15T09:30:00Z",
                 custom_plan_billings: [
                     {
@@ -10643,6 +12798,7 @@ describe("CompaniesClient", () => {
                     },
                 ],
                 name: "name",
+                parent: { id: "id", keys: { key: "value" }, name: "name" },
                 payment_methods: [
                     {
                         created_at: "2024-01-15T09:30:00Z",
@@ -10677,6 +12833,7 @@ describe("CompaniesClient", () => {
                             billing_credit_auto_topup_enabled: true,
                             billing_credit_auto_topup_self_service: true,
                             billing_credit_can_buy_bundles: true,
+                            billing_credit_overdraft_user_controlled: true,
                             billing_credit_postpaid_enabled: true,
                             billing_mode: "granted",
                             company_credit_amount: 1000000,
@@ -10751,6 +12908,14 @@ describe("CompaniesClient", () => {
                     to_plan_id: "to_plan_id",
                     to_plan_name: "to_plan_name",
                 },
+                subscription_conflicts: [
+                    {
+                        kind: "kind",
+                        message: "message",
+                        plan_ids: ["plan_ids"],
+                        subscription_ids: ["subscription_ids"],
+                    },
+                ],
                 traits: { key: "value" },
                 updated_at: "2024-01-15T09:30:00Z",
                 user_count: 1000000,
@@ -10783,6 +12948,7 @@ describe("CompaniesClient", () => {
                                 billingCreditAutoTopupEnabled: true,
                                 billingCreditAutoTopupSelfService: true,
                                 billingCreditCanBuyBundles: true,
+                                billingCreditOverdraftUserControlled: true,
                                 billingCreditPostpaidEnabled: true,
                                 billingMode: "granted",
                                 companyCreditAmount: 1000000,
@@ -10821,7 +12987,7 @@ describe("CompaniesClient", () => {
                     isDefault: true,
                     name: "name",
                     overdraftLimit: 1000000,
-                    paymentGating: "keep_serving",
+                    paymentGating: "default",
                     paymentMethodId: "payment_method_id",
                     prorationBehavior: "create_prorations",
                     providerType: "metronome",
@@ -10838,7 +13004,7 @@ describe("CompaniesClient", () => {
                         gatingDays: 1000000,
                         id: "id",
                         isDefault: true,
-                        paymentGating: "keep_serving",
+                        paymentGating: "default",
                         providerType: "metronome",
                         updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                     },
@@ -10979,6 +13145,8 @@ describe("CompaniesClient", () => {
                         totalPrice: 1000000,
                     },
                 ],
+                childrenCount: 1000000,
+                companyType: "company_type",
                 createdAt: new Date("2024-01-15T09:30:00.000Z"),
                 customPlanBillings: [
                     {
@@ -11071,6 +13239,13 @@ describe("CompaniesClient", () => {
                     },
                 ],
                 name: "name",
+                parent: {
+                    id: "id",
+                    keys: {
+                        key: "value",
+                    },
+                    name: "name",
+                },
                 paymentMethods: [
                     {
                         createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -11105,6 +13280,7 @@ describe("CompaniesClient", () => {
                             billingCreditAutoTopupEnabled: true,
                             billingCreditAutoTopupSelfService: true,
                             billingCreditCanBuyBundles: true,
+                            billingCreditOverdraftUserControlled: true,
                             billingCreditPostpaidEnabled: true,
                             billingMode: "granted",
                             companyCreditAmount: 1000000,
@@ -11184,6 +13360,14 @@ describe("CompaniesClient", () => {
                     toPlanId: "to_plan_id",
                     toPlanName: "to_plan_name",
                 },
+                subscriptionConflicts: [
+                    {
+                        kind: "kind",
+                        message: "message",
+                        planIds: ["plan_ids"],
+                        subscriptionIds: ["subscription_ids"],
+                    },
+                ],
                 traits: {
                     key: "value",
                 },
@@ -13436,6 +15620,7 @@ describe("CompaniesClient", () => {
                 base_plan_version: { id: "id", name: "name", version: 1000000 },
                 billing_interval: "billing_interval",
                 company: {
+                    company_type: "company_type",
                     created_at: "2024-01-15T09:30:00Z",
                     environment_id: "environment_id",
                     id: "id",
@@ -13597,6 +15782,7 @@ describe("CompaniesClient", () => {
                 },
                 billingInterval: "billing_interval",
                 company: {
+                    companyType: "company_type",
                     createdAt: new Date("2024-01-15T09:30:00.000Z"),
                     environmentId: "environment_id",
                     id: "id",
@@ -15772,6 +17958,7 @@ describe("CompaniesClient", () => {
                 company_memberships: [
                     {
                         company: {
+                            company_type: "company_type",
                             created_at: "2024-01-15T09:30:00Z",
                             environment_id: "environment_id",
                             id: "id",
@@ -15788,6 +17975,7 @@ describe("CompaniesClient", () => {
                     },
                     {
                         company: {
+                            company_type: "company_type",
                             created_at: "2024-01-15T09:30:00Z",
                             environment_id: "environment_id",
                             id: "id",
@@ -15900,6 +18088,7 @@ describe("CompaniesClient", () => {
                 companyMemberships: [
                     {
                         company: {
+                            companyType: "company_type",
                             createdAt: new Date("2024-01-15T09:30:00.000Z"),
                             environmentId: "environment_id",
                             id: "id",
@@ -15916,6 +18105,7 @@ describe("CompaniesClient", () => {
                     },
                     {
                         company: {
+                            companyType: "company_type",
                             createdAt: new Date("2024-01-15T09:30:00.000Z"),
                             environmentId: "environment_id",
                             id: "id",

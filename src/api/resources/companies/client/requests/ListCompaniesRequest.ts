@@ -6,10 +6,13 @@ import type * as Schematic from "../../../../index";
  * @example
  *     {
  *         cancelAtPeriodEnd: true,
+ *         companyType: "company_type",
  *         creditTypeIds: ["credit_type_ids"],
+ *         excludeChildren: true,
  *         hasScheduledDowngrade: true,
  *         ids: ["ids"],
  *         monetizedSubscriptions: true,
+ *         parentId: "parent_id",
  *         planId: "plan_id",
  *         planIds: ["plan_ids"],
  *         planVersionId: "plan_version_id",
@@ -32,14 +35,20 @@ import type * as Schematic from "../../../../index";
 export interface ListCompaniesRequest {
     /** If true, filter companies with an active subscription that is set to cancel at the end of the current period; if false, filter companies without one */
     cancelAtPeriodEnd?: boolean;
+    /** Filter companies by their type label */
+    companyType?: string;
     /** Filter companies by one or more credit type IDs (each ID starts with bcrd_) */
     creditTypeIds?: string | string[];
+    /** If true, leave out companies that have a parent. Ignored when parent_id or ids is set. */
+    excludeChildren?: boolean;
     /** If true, filter companies that have a pending scheduled downgrade; if false, filter companies that do not */
     hasScheduledDowngrade?: boolean;
     /** Filter companies by multiple company IDs (starts with comp_) */
     ids?: string | string[];
     /** Filter companies that have monetized subscriptions */
     monetizedSubscriptions?: boolean;
+    /** Filter to the children of this company (starts with comp_) */
+    parentId?: string;
     /** Filter companies by plan ID (starts with plan_) */
     planId?: string;
     /** Filter companies by one or more plan IDs (each ID starts with plan_) */

@@ -43,6 +43,10 @@ export interface BillingPlanCreditGrantResponseData {
     licenseId?: string;
     /** Optional limit on how far the balance may go below zero, in credits. A floor on the balance, not an allowance per invoice window: consumption is denied once the balance would fall below minus this figure, and stays denied until a new grant lands or the negative balance is settled. Absent means no limit. */
     overdraftLimit?: number;
+    /** The highest overdraft limit a company may set for itself, in credits. Absent means a company may pick any limit. */
+    overdraftMaxLimit?: number;
+    /** Whether companies on this plan may set their own overdraft limit for this credit. When true, overdraft_limit is the default for a company that has not set one. */
+    overdraftUserControlled: boolean;
     plan?: Schematic.PreviewObjectResponseData;
     planId: string;
     /** Use plan.name from the nested plan object instead */

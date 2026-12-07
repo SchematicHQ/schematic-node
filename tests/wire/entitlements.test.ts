@@ -21,6 +21,7 @@ describe("EntitlementsClient", () => {
                                         billing_credit_auto_topup_enabled: true,
                                         billing_credit_auto_topup_self_service: true,
                                         billing_credit_can_buy_bundles: true,
+                                        billing_credit_overdraft_user_controlled: true,
                                         billing_credit_postpaid_enabled: true,
                                         billing_mode: "granted",
                                         company_credit_amount: 1000000,
@@ -89,6 +90,7 @@ describe("EntitlementsClient", () => {
                                 total_price: 1000000,
                             },
                         ],
+                        children_count: 1000000,
                         created_at: "2024-01-15T09:30:00Z",
                         custom_plan_billings: [
                             {
@@ -307,6 +309,7 @@ describe("EntitlementsClient", () => {
                                         billingCreditAutoTopupEnabled: true,
                                         billingCreditAutoTopupSelfService: true,
                                         billingCreditCanBuyBundles: true,
+                                        billingCreditOverdraftUserControlled: true,
                                         billingCreditPostpaidEnabled: true,
                                         billingMode: "granted",
                                         companyCreditAmount: 1000000,
@@ -375,6 +378,7 @@ describe("EntitlementsClient", () => {
                                 totalPrice: 1000000,
                             },
                         ],
+                        childrenCount: 1000000,
                         createdAt: new Date("2024-01-15T09:30:00.000Z"),
                         customPlanBillings: [
                             {
@@ -672,6 +676,7 @@ describe("EntitlementsClient", () => {
                                     billing_credit_auto_topup_enabled: true,
                                     billing_credit_auto_topup_self_service: true,
                                     billing_credit_can_buy_bundles: true,
+                                    billing_credit_overdraft_user_controlled: true,
                                     billing_credit_postpaid_enabled: true,
                                     billing_mode: "granted",
                                     company_credit_amount: 1000000,
@@ -702,7 +707,7 @@ describe("EntitlementsClient", () => {
                         gating_days: 1000000,
                         id: "id",
                         is_default: true,
-                        payment_gating: "keep_serving",
+                        payment_gating: "default",
                         provider_type: "metronome",
                         updated_at: "2024-01-15T09:30:00Z",
                     },
@@ -716,7 +721,7 @@ describe("EntitlementsClient", () => {
                             gating_days: 1000000,
                             id: "id",
                             is_default: true,
-                            payment_gating: "keep_serving",
+                            payment_gating: "default",
                             provider_type: "metronome",
                             updated_at: "2024-01-15T09:30:00Z",
                         },
@@ -817,6 +822,8 @@ describe("EntitlementsClient", () => {
                             total_price: 1000000,
                         },
                     ],
+                    children_count: 1000000,
+                    company_type: "company_type",
                     created_at: "2024-01-15T09:30:00Z",
                     custom_plan_billings: [
                         {
@@ -893,6 +900,7 @@ describe("EntitlementsClient", () => {
                         },
                     ],
                     name: "name",
+                    parent: { id: "id", keys: { key: "value" }, name: "name" },
                     payment_methods: [
                         {
                             created_at: "2024-01-15T09:30:00Z",
@@ -919,6 +927,7 @@ describe("EntitlementsClient", () => {
                                 billing_credit_auto_topup_enabled: true,
                                 billing_credit_auto_topup_self_service: true,
                                 billing_credit_can_buy_bundles: true,
+                                billing_credit_overdraft_user_controlled: true,
                                 billing_credit_postpaid_enabled: true,
                                 billing_mode: "granted",
                                 company_credit_amount: 1000000,
@@ -987,6 +996,14 @@ describe("EntitlementsClient", () => {
                         to_plan_id: "to_plan_id",
                         to_plan_name: "to_plan_name",
                     },
+                    subscription_conflicts: [
+                        {
+                            kind: "kind",
+                            message: "message",
+                            plan_ids: ["plan_ids"],
+                            subscription_ids: ["subscription_ids"],
+                        },
+                    ],
                     traits: { key: "value" },
                     updated_at: "2024-01-15T09:30:00Z",
                     user_count: 1000000,
@@ -1116,6 +1133,7 @@ describe("EntitlementsClient", () => {
                                     billingCreditAutoTopupEnabled: true,
                                     billingCreditAutoTopupSelfService: true,
                                     billingCreditCanBuyBundles: true,
+                                    billingCreditOverdraftUserControlled: true,
                                     billingCreditPostpaidEnabled: true,
                                     billingMode: "granted",
                                     companyCreditAmount: 1000000,
@@ -1148,7 +1166,7 @@ describe("EntitlementsClient", () => {
                         gatingDays: 1000000,
                         id: "id",
                         isDefault: true,
-                        paymentGating: "keep_serving",
+                        paymentGating: "default",
                         providerType: "metronome",
                         updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                     },
@@ -1162,7 +1180,7 @@ describe("EntitlementsClient", () => {
                             gatingDays: 1000000,
                             id: "id",
                             isDefault: true,
-                            paymentGating: "keep_serving",
+                            paymentGating: "default",
                             providerType: "metronome",
                             updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                         },
@@ -1263,6 +1281,8 @@ describe("EntitlementsClient", () => {
                             totalPrice: 1000000,
                         },
                     ],
+                    childrenCount: 1000000,
+                    companyType: "company_type",
                     createdAt: new Date("2024-01-15T09:30:00.000Z"),
                     customPlanBillings: [
                         {
@@ -1345,6 +1365,13 @@ describe("EntitlementsClient", () => {
                         },
                     ],
                     name: "name",
+                    parent: {
+                        id: "id",
+                        keys: {
+                            key: "value",
+                        },
+                        name: "name",
+                    },
                     paymentMethods: [
                         {
                             createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -1371,6 +1398,7 @@ describe("EntitlementsClient", () => {
                                 billingCreditAutoTopupEnabled: true,
                                 billingCreditAutoTopupSelfService: true,
                                 billingCreditCanBuyBundles: true,
+                                billingCreditOverdraftUserControlled: true,
                                 billingCreditPostpaidEnabled: true,
                                 billingMode: "granted",
                                 companyCreditAmount: 1000000,
@@ -1444,6 +1472,14 @@ describe("EntitlementsClient", () => {
                         toPlanId: "to_plan_id",
                         toPlanName: "to_plan_name",
                     },
+                    subscriptionConflicts: [
+                        {
+                            kind: "kind",
+                            message: "message",
+                            planIds: ["plan_ids"],
+                            subscriptionIds: ["subscription_ids"],
+                        },
+                    ],
                     traits: {
                         key: "value",
                     },
@@ -1700,6 +1736,7 @@ describe("EntitlementsClient", () => {
                                     billing_credit_auto_topup_enabled: true,
                                     billing_credit_auto_topup_self_service: true,
                                     billing_credit_can_buy_bundles: true,
+                                    billing_credit_overdraft_user_controlled: true,
                                     billing_credit_postpaid_enabled: true,
                                     billing_mode: "granted",
                                     company_credit_amount: 1000000,
@@ -1730,7 +1767,7 @@ describe("EntitlementsClient", () => {
                         gating_days: 1000000,
                         id: "id",
                         is_default: true,
-                        payment_gating: "keep_serving",
+                        payment_gating: "default",
                         provider_type: "metronome",
                         updated_at: "2024-01-15T09:30:00Z",
                     },
@@ -1744,7 +1781,7 @@ describe("EntitlementsClient", () => {
                             gating_days: 1000000,
                             id: "id",
                             is_default: true,
-                            payment_gating: "keep_serving",
+                            payment_gating: "default",
                             provider_type: "metronome",
                             updated_at: "2024-01-15T09:30:00Z",
                         },
@@ -1845,6 +1882,8 @@ describe("EntitlementsClient", () => {
                             total_price: 1000000,
                         },
                     ],
+                    children_count: 1000000,
+                    company_type: "company_type",
                     created_at: "2024-01-15T09:30:00Z",
                     custom_plan_billings: [
                         {
@@ -1921,6 +1960,7 @@ describe("EntitlementsClient", () => {
                         },
                     ],
                     name: "name",
+                    parent: { id: "id", keys: { key: "value" }, name: "name" },
                     payment_methods: [
                         {
                             created_at: "2024-01-15T09:30:00Z",
@@ -1947,6 +1987,7 @@ describe("EntitlementsClient", () => {
                                 billing_credit_auto_topup_enabled: true,
                                 billing_credit_auto_topup_self_service: true,
                                 billing_credit_can_buy_bundles: true,
+                                billing_credit_overdraft_user_controlled: true,
                                 billing_credit_postpaid_enabled: true,
                                 billing_mode: "granted",
                                 company_credit_amount: 1000000,
@@ -2015,6 +2056,14 @@ describe("EntitlementsClient", () => {
                         to_plan_id: "to_plan_id",
                         to_plan_name: "to_plan_name",
                     },
+                    subscription_conflicts: [
+                        {
+                            kind: "kind",
+                            message: "message",
+                            plan_ids: ["plan_ids"],
+                            subscription_ids: ["subscription_ids"],
+                        },
+                    ],
                     traits: { key: "value" },
                     updated_at: "2024-01-15T09:30:00Z",
                     user_count: 1000000,
@@ -2139,6 +2188,7 @@ describe("EntitlementsClient", () => {
                                     billingCreditAutoTopupEnabled: true,
                                     billingCreditAutoTopupSelfService: true,
                                     billingCreditCanBuyBundles: true,
+                                    billingCreditOverdraftUserControlled: true,
                                     billingCreditPostpaidEnabled: true,
                                     billingMode: "granted",
                                     companyCreditAmount: 1000000,
@@ -2171,7 +2221,7 @@ describe("EntitlementsClient", () => {
                         gatingDays: 1000000,
                         id: "id",
                         isDefault: true,
-                        paymentGating: "keep_serving",
+                        paymentGating: "default",
                         providerType: "metronome",
                         updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                     },
@@ -2185,7 +2235,7 @@ describe("EntitlementsClient", () => {
                             gatingDays: 1000000,
                             id: "id",
                             isDefault: true,
-                            paymentGating: "keep_serving",
+                            paymentGating: "default",
                             providerType: "metronome",
                             updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                         },
@@ -2286,6 +2336,8 @@ describe("EntitlementsClient", () => {
                             totalPrice: 1000000,
                         },
                     ],
+                    childrenCount: 1000000,
+                    companyType: "company_type",
                     createdAt: new Date("2024-01-15T09:30:00.000Z"),
                     customPlanBillings: [
                         {
@@ -2368,6 +2420,13 @@ describe("EntitlementsClient", () => {
                         },
                     ],
                     name: "name",
+                    parent: {
+                        id: "id",
+                        keys: {
+                            key: "value",
+                        },
+                        name: "name",
+                    },
                     paymentMethods: [
                         {
                             createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -2394,6 +2453,7 @@ describe("EntitlementsClient", () => {
                                 billingCreditAutoTopupEnabled: true,
                                 billingCreditAutoTopupSelfService: true,
                                 billingCreditCanBuyBundles: true,
+                                billingCreditOverdraftUserControlled: true,
                                 billingCreditPostpaidEnabled: true,
                                 billingMode: "granted",
                                 companyCreditAmount: 1000000,
@@ -2467,6 +2527,14 @@ describe("EntitlementsClient", () => {
                         toPlanId: "to_plan_id",
                         toPlanName: "to_plan_name",
                     },
+                    subscriptionConflicts: [
+                        {
+                            kind: "kind",
+                            message: "message",
+                            planIds: ["plan_ids"],
+                            subscriptionIds: ["subscription_ids"],
+                        },
+                    ],
                     traits: {
                         key: "value",
                     },
@@ -2679,6 +2747,7 @@ describe("EntitlementsClient", () => {
                                     billing_credit_auto_topup_enabled: true,
                                     billing_credit_auto_topup_self_service: true,
                                     billing_credit_can_buy_bundles: true,
+                                    billing_credit_overdraft_user_controlled: true,
                                     billing_credit_postpaid_enabled: true,
                                     billing_mode: "granted",
                                     company_credit_amount: 1000000,
@@ -2709,7 +2778,7 @@ describe("EntitlementsClient", () => {
                         gating_days: 1000000,
                         id: "id",
                         is_default: true,
-                        payment_gating: "keep_serving",
+                        payment_gating: "default",
                         provider_type: "metronome",
                         updated_at: "2024-01-15T09:30:00Z",
                     },
@@ -2723,7 +2792,7 @@ describe("EntitlementsClient", () => {
                             gating_days: 1000000,
                             id: "id",
                             is_default: true,
-                            payment_gating: "keep_serving",
+                            payment_gating: "default",
                             provider_type: "metronome",
                             updated_at: "2024-01-15T09:30:00Z",
                         },
@@ -2824,6 +2893,8 @@ describe("EntitlementsClient", () => {
                             total_price: 1000000,
                         },
                     ],
+                    children_count: 1000000,
+                    company_type: "company_type",
                     created_at: "2024-01-15T09:30:00Z",
                     custom_plan_billings: [
                         {
@@ -2900,6 +2971,7 @@ describe("EntitlementsClient", () => {
                         },
                     ],
                     name: "name",
+                    parent: { id: "id", keys: { key: "value" }, name: "name" },
                     payment_methods: [
                         {
                             created_at: "2024-01-15T09:30:00Z",
@@ -2926,6 +2998,7 @@ describe("EntitlementsClient", () => {
                                 billing_credit_auto_topup_enabled: true,
                                 billing_credit_auto_topup_self_service: true,
                                 billing_credit_can_buy_bundles: true,
+                                billing_credit_overdraft_user_controlled: true,
                                 billing_credit_postpaid_enabled: true,
                                 billing_mode: "granted",
                                 company_credit_amount: 1000000,
@@ -2994,6 +3067,14 @@ describe("EntitlementsClient", () => {
                         to_plan_id: "to_plan_id",
                         to_plan_name: "to_plan_name",
                     },
+                    subscription_conflicts: [
+                        {
+                            kind: "kind",
+                            message: "message",
+                            plan_ids: ["plan_ids"],
+                            subscription_ids: ["subscription_ids"],
+                        },
+                    ],
                     traits: { key: "value" },
                     updated_at: "2024-01-15T09:30:00Z",
                     user_count: 1000000,
@@ -3121,6 +3202,7 @@ describe("EntitlementsClient", () => {
                                     billingCreditAutoTopupEnabled: true,
                                     billingCreditAutoTopupSelfService: true,
                                     billingCreditCanBuyBundles: true,
+                                    billingCreditOverdraftUserControlled: true,
                                     billingCreditPostpaidEnabled: true,
                                     billingMode: "granted",
                                     companyCreditAmount: 1000000,
@@ -3153,7 +3235,7 @@ describe("EntitlementsClient", () => {
                         gatingDays: 1000000,
                         id: "id",
                         isDefault: true,
-                        paymentGating: "keep_serving",
+                        paymentGating: "default",
                         providerType: "metronome",
                         updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                     },
@@ -3167,7 +3249,7 @@ describe("EntitlementsClient", () => {
                             gatingDays: 1000000,
                             id: "id",
                             isDefault: true,
-                            paymentGating: "keep_serving",
+                            paymentGating: "default",
                             providerType: "metronome",
                             updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                         },
@@ -3268,6 +3350,8 @@ describe("EntitlementsClient", () => {
                             totalPrice: 1000000,
                         },
                     ],
+                    childrenCount: 1000000,
+                    companyType: "company_type",
                     createdAt: new Date("2024-01-15T09:30:00.000Z"),
                     customPlanBillings: [
                         {
@@ -3350,6 +3434,13 @@ describe("EntitlementsClient", () => {
                         },
                     ],
                     name: "name",
+                    parent: {
+                        id: "id",
+                        keys: {
+                            key: "value",
+                        },
+                        name: "name",
+                    },
                     paymentMethods: [
                         {
                             createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -3376,6 +3467,7 @@ describe("EntitlementsClient", () => {
                                 billingCreditAutoTopupEnabled: true,
                                 billingCreditAutoTopupSelfService: true,
                                 billingCreditCanBuyBundles: true,
+                                billingCreditOverdraftUserControlled: true,
                                 billingCreditPostpaidEnabled: true,
                                 billingMode: "granted",
                                 companyCreditAmount: 1000000,
@@ -3449,6 +3541,14 @@ describe("EntitlementsClient", () => {
                         toPlanId: "to_plan_id",
                         toPlanName: "to_plan_name",
                     },
+                    subscriptionConflicts: [
+                        {
+                            kind: "kind",
+                            message: "message",
+                            planIds: ["plan_ids"],
+                            subscriptionIds: ["subscription_ids"],
+                        },
+                    ],
                     traits: {
                         key: "value",
                     },
@@ -3970,6 +4070,7 @@ describe("EntitlementsClient", () => {
                                         billing_credit_auto_topup_enabled: true,
                                         billing_credit_auto_topup_self_service: true,
                                         billing_credit_can_buy_bundles: true,
+                                        billing_credit_overdraft_user_controlled: true,
                                         billing_credit_postpaid_enabled: true,
                                         billing_mode: "granted",
                                         company_credit_amount: 1000000,
@@ -4038,6 +4139,7 @@ describe("EntitlementsClient", () => {
                                 total_price: 1000000,
                             },
                         ],
+                        children_count: 1000000,
                         created_at: "2024-01-15T09:30:00Z",
                         custom_plan_billings: [
                             {
@@ -4377,6 +4479,7 @@ describe("EntitlementsClient", () => {
                                         billingCreditAutoTopupEnabled: true,
                                         billingCreditAutoTopupSelfService: true,
                                         billingCreditCanBuyBundles: true,
+                                        billingCreditOverdraftUserControlled: true,
                                         billingCreditPostpaidEnabled: true,
                                         billingMode: "granted",
                                         companyCreditAmount: 1000000,
@@ -4445,6 +4548,7 @@ describe("EntitlementsClient", () => {
                                 totalPrice: 1000000,
                             },
                         ],
+                        childrenCount: 1000000,
                         createdAt: new Date("2024-01-15T09:30:00.000Z"),
                         customPlanBillings: [
                             {
@@ -6082,6 +6186,7 @@ describe("EntitlementsClient", () => {
                                         billing_credit_auto_topup_enabled: true,
                                         billing_credit_auto_topup_self_service: true,
                                         billing_credit_can_buy_bundles: true,
+                                        billing_credit_overdraft_user_controlled: true,
                                         billing_credit_postpaid_enabled: true,
                                         billing_mode: "granted",
                                         company_credit_amount: 1000000,
@@ -6150,6 +6255,7 @@ describe("EntitlementsClient", () => {
                                 total_price: 1000000,
                             },
                         ],
+                        children_count: 1000000,
                         created_at: "2024-01-15T09:30:00Z",
                         custom_plan_billings: [
                             {
@@ -6388,6 +6494,7 @@ describe("EntitlementsClient", () => {
                                         billingCreditAutoTopupEnabled: true,
                                         billingCreditAutoTopupSelfService: true,
                                         billingCreditCanBuyBundles: true,
+                                        billingCreditOverdraftUserControlled: true,
                                         billingCreditPostpaidEnabled: true,
                                         billingMode: "granted",
                                         companyCreditAmount: 1000000,
@@ -6456,6 +6563,7 @@ describe("EntitlementsClient", () => {
                                 totalPrice: 1000000,
                             },
                         ],
+                        childrenCount: 1000000,
                         createdAt: new Date("2024-01-15T09:30:00.000Z"),
                         customPlanBillings: [
                             {
@@ -10158,7 +10266,7 @@ describe("EntitlementsClient", () => {
                                     gating_days: 1000000,
                                     id: "id",
                                     is_default: true,
-                                    payment_gating: "keep_serving",
+                                    payment_gating: "default",
                                     provider_type: "metronome",
                                     updated_at: "2024-01-15T09:30:00Z",
                                 },
@@ -10213,6 +10321,8 @@ describe("EntitlementsClient", () => {
                                         total_price: 1000000,
                                     },
                                 ],
+                                children_count: 1000000,
+                                company_type: "company_type",
                                 created_at: "2024-01-15T09:30:00Z",
                                 custom_plan_billings: [
                                     {
@@ -10329,6 +10439,7 @@ describe("EntitlementsClient", () => {
                                     },
                                 ],
                                 name: "name",
+                                parent: { id: "id", keys: {}, name: "name" },
                                 payment_methods: [
                                     {
                                         created_at: "2024-01-15T09:30:00Z",
@@ -10399,6 +10510,7 @@ describe("EntitlementsClient", () => {
                                     to_plan_id: "to_plan_id",
                                     to_plan_name: "to_plan_name",
                                 },
+                                subscription_conflicts: [],
                                 traits: { traits: { key: "value" } },
                                 updated_at: "2024-01-15T09:30:00Z",
                                 user_count: 1000000,
@@ -11186,7 +11298,7 @@ describe("EntitlementsClient", () => {
                                     gating_days: 1000000,
                                     id: "id",
                                     is_default: true,
-                                    payment_gating: "keep_serving",
+                                    payment_gating: "default",
                                     provider_type: "metronome",
                                     updated_at: "2024-01-15T09:30:00Z",
                                 },
@@ -11241,6 +11353,8 @@ describe("EntitlementsClient", () => {
                                         total_price: 1000000,
                                     },
                                 ],
+                                children_count: 1000000,
+                                company_type: "company_type",
                                 created_at: "2024-01-15T09:30:00Z",
                                 custom_plan_billings: [
                                     {
@@ -11357,6 +11471,7 @@ describe("EntitlementsClient", () => {
                                     },
                                 ],
                                 name: "name",
+                                parent: { id: "id", keys: {}, name: "name" },
                                 payment_methods: [
                                     {
                                         created_at: "2024-01-15T09:30:00Z",
@@ -11427,6 +11542,7 @@ describe("EntitlementsClient", () => {
                                     to_plan_id: "to_plan_id",
                                     to_plan_name: "to_plan_name",
                                 },
+                                subscription_conflicts: [],
                                 traits: { traits: { key: "value" } },
                                 updated_at: "2024-01-15T09:30:00Z",
                                 user_count: 1000000,
@@ -12239,7 +12355,7 @@ describe("EntitlementsClient", () => {
                                     gatingDays: 1000000,
                                     id: "id",
                                     isDefault: true,
-                                    paymentGating: "keep_serving",
+                                    paymentGating: "default",
                                     providerType: "metronome",
                                     updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                                 },
@@ -12294,6 +12410,8 @@ describe("EntitlementsClient", () => {
                                         totalPrice: 1000000,
                                     },
                                 ],
+                                childrenCount: 1000000,
+                                companyType: "company_type",
                                 createdAt: new Date("2024-01-15T09:30:00.000Z"),
                                 customPlanBillings: [
                                     {
@@ -12418,6 +12536,11 @@ describe("EntitlementsClient", () => {
                                     },
                                 ],
                                 name: "name",
+                                parent: {
+                                    id: "id",
+                                    keys: {},
+                                    name: "name",
+                                },
                                 paymentMethods: [
                                     {
                                         createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -12498,6 +12621,7 @@ describe("EntitlementsClient", () => {
                                     toPlanId: "to_plan_id",
                                     toPlanName: "to_plan_name",
                                 },
+                                subscriptionConflicts: [],
                                 traits: {
                                     traits: {
                                         key: "value",
@@ -13357,7 +13481,7 @@ describe("EntitlementsClient", () => {
                                     gatingDays: 1000000,
                                     id: "id",
                                     isDefault: true,
-                                    paymentGating: "keep_serving",
+                                    paymentGating: "default",
                                     providerType: "metronome",
                                     updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                                 },
@@ -13412,6 +13536,8 @@ describe("EntitlementsClient", () => {
                                         totalPrice: 1000000,
                                     },
                                 ],
+                                childrenCount: 1000000,
+                                companyType: "company_type",
                                 createdAt: new Date("2024-01-15T09:30:00.000Z"),
                                 customPlanBillings: [
                                     {
@@ -13536,6 +13662,11 @@ describe("EntitlementsClient", () => {
                                     },
                                 ],
                                 name: "name",
+                                parent: {
+                                    id: "id",
+                                    keys: {},
+                                    name: "name",
+                                },
                                 paymentMethods: [
                                     {
                                         createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -13616,6 +13747,7 @@ describe("EntitlementsClient", () => {
                                     toPlanId: "to_plan_id",
                                     toPlanName: "to_plan_name",
                                 },
+                                subscriptionConflicts: [],
                                 traits: {
                                     traits: {
                                         key: "value",
@@ -14681,6 +14813,7 @@ describe("EntitlementsClient", () => {
 
         const rawResponseBody = {
             data: {
+                cost_currencies: ["aed"],
                 end_time: "2024-01-15T09:30:00Z",
                 features: [
                     {
@@ -14715,6 +14848,7 @@ describe("EntitlementsClient", () => {
         });
         expect(response).toEqual({
             data: {
+                costCurrencies: ["aed"],
                 endTime: new Date("2024-01-15T09:30:00.000Z"),
                 features: [
                     {
@@ -14829,6 +14963,7 @@ describe("EntitlementsClient", () => {
 
         const rawResponseBody = {
             data: {
+                currency: "aed",
                 end_time: "2024-01-15T09:30:00Z",
                 rows: [{ share: 1.1, value: 1.1 }],
                 start_time: "2024-01-15T09:30:00Z",
@@ -14850,10 +14985,11 @@ describe("EntitlementsClient", () => {
             },
             params: {
                 company_id: "company_id",
+                currency: "aed",
                 end_time: "2024-01-15T09:30:00Z",
                 feature_id: "feature_id",
                 limit: 1000000,
-                metric: "credits",
+                metric: "cost",
                 offset: 1000000,
                 start_time: "2024-01-15T09:30:00Z",
             },
@@ -14869,15 +15005,17 @@ describe("EntitlementsClient", () => {
 
         const response = await client.entitlements.listCompanyUserUsage({
             companyId: "company_id",
+            currency: "aed",
             endTime: new Date("2024-01-15T09:30:00.000Z"),
             featureId: "feature_id",
-            metric: "credits",
+            metric: "cost",
             limit: 1000000,
             offset: 1000000,
             startTime: new Date("2024-01-15T09:30:00.000Z"),
         });
         expect(response).toEqual({
             data: {
+                currency: "aed",
                 endTime: new Date("2024-01-15T09:30:00.000Z"),
                 rows: [
                     {
@@ -14904,10 +15042,11 @@ describe("EntitlementsClient", () => {
             },
             params: {
                 companyId: "company_id",
+                currency: "aed",
                 endTime: new Date("2024-01-15T09:30:00.000Z"),
                 featureId: "feature_id",
                 limit: 1000000,
-                metric: "credits",
+                metric: "cost",
                 offset: 1000000,
                 startTime: new Date("2024-01-15T09:30:00.000Z"),
             },
@@ -14931,7 +15070,7 @@ describe("EntitlementsClient", () => {
         await expect(async () => {
             return await client.entitlements.listCompanyUserUsage({
                 companyId: "company_id",
-                metric: "credits",
+                metric: "cost",
             });
         }).rejects.toThrow(Schematic.UnauthorizedError);
     });
@@ -14953,7 +15092,7 @@ describe("EntitlementsClient", () => {
         await expect(async () => {
             return await client.entitlements.listCompanyUserUsage({
                 companyId: "company_id",
-                metric: "credits",
+                metric: "cost",
             });
         }).rejects.toThrow(Schematic.ForbiddenError);
     });
@@ -14975,7 +15114,7 @@ describe("EntitlementsClient", () => {
         await expect(async () => {
             return await client.entitlements.listCompanyUserUsage({
                 companyId: "company_id",
-                metric: "credits",
+                metric: "cost",
             });
         }).rejects.toThrow(Schematic.NotFoundError);
     });
@@ -14997,7 +15136,7 @@ describe("EntitlementsClient", () => {
         await expect(async () => {
             return await client.entitlements.listCompanyUserUsage({
                 companyId: "company_id",
-                metric: "credits",
+                metric: "cost",
             });
         }).rejects.toThrow(Schematic.InternalServerError);
     });
@@ -15010,10 +15149,11 @@ describe("EntitlementsClient", () => {
             data: { count: 1000000 },
             params: {
                 company_id: "company_id",
+                currency: "aed",
                 end_time: "2024-01-15T09:30:00Z",
                 feature_id: "feature_id",
                 limit: 1000000,
-                metric: "credits",
+                metric: "cost",
                 offset: 1000000,
                 start_time: "2024-01-15T09:30:00Z",
             },
@@ -15029,9 +15169,10 @@ describe("EntitlementsClient", () => {
 
         const response = await client.entitlements.countCompanyUserUsage({
             companyId: "company_id",
+            currency: "aed",
             endTime: new Date("2024-01-15T09:30:00.000Z"),
             featureId: "feature_id",
-            metric: "credits",
+            metric: "cost",
             limit: 1000000,
             offset: 1000000,
             startTime: new Date("2024-01-15T09:30:00.000Z"),
@@ -15042,10 +15183,11 @@ describe("EntitlementsClient", () => {
             },
             params: {
                 companyId: "company_id",
+                currency: "aed",
                 endTime: new Date("2024-01-15T09:30:00.000Z"),
                 featureId: "feature_id",
                 limit: 1000000,
-                metric: "credits",
+                metric: "cost",
                 offset: 1000000,
                 startTime: new Date("2024-01-15T09:30:00.000Z"),
             },
@@ -15069,7 +15211,7 @@ describe("EntitlementsClient", () => {
         await expect(async () => {
             return await client.entitlements.countCompanyUserUsage({
                 companyId: "company_id",
-                metric: "credits",
+                metric: "cost",
             });
         }).rejects.toThrow(Schematic.BadRequestError);
     });
@@ -15091,7 +15233,7 @@ describe("EntitlementsClient", () => {
         await expect(async () => {
             return await client.entitlements.countCompanyUserUsage({
                 companyId: "company_id",
-                metric: "credits",
+                metric: "cost",
             });
         }).rejects.toThrow(Schematic.UnauthorizedError);
     });
@@ -15113,7 +15255,7 @@ describe("EntitlementsClient", () => {
         await expect(async () => {
             return await client.entitlements.countCompanyUserUsage({
                 companyId: "company_id",
-                metric: "credits",
+                metric: "cost",
             });
         }).rejects.toThrow(Schematic.ForbiddenError);
     });
@@ -15135,7 +15277,7 @@ describe("EntitlementsClient", () => {
         await expect(async () => {
             return await client.entitlements.countCompanyUserUsage({
                 companyId: "company_id",
-                metric: "credits",
+                metric: "cost",
             });
         }).rejects.toThrow(Schematic.NotFoundError);
     });
@@ -15157,7 +15299,7 @@ describe("EntitlementsClient", () => {
         await expect(async () => {
             return await client.entitlements.countCompanyUserUsage({
                 companyId: "company_id",
-                metric: "credits",
+                metric: "cost",
             });
         }).rejects.toThrow(Schematic.InternalServerError);
     });

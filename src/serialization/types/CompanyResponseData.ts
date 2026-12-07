@@ -8,6 +8,7 @@ export const CompanyResponseData: core.serialization.ObjectSchema<
     serializers.CompanyResponseData.Raw,
     Schematic.CompanyResponseData
 > = core.serialization.object({
+    companyType: core.serialization.property("company_type", core.serialization.string().optional()),
     createdAt: core.serialization.property("created_at", core.serialization.date()),
     environmentId: core.serialization.property("environment_id", core.serialization.string()),
     id: core.serialization.string(),
@@ -19,6 +20,7 @@ export const CompanyResponseData: core.serialization.ObjectSchema<
 
 export declare namespace CompanyResponseData {
     export interface Raw {
+        company_type?: string | null;
         created_at: string;
         environment_id: string;
         id: string;

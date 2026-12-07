@@ -1939,6 +1939,12 @@ describe("AccountsClient", () => {
                 account_name: "account_name",
                 actor_type: "api_key",
                 api_key_id: "api_key_id",
+                client: {
+                    current_version: "current_version",
+                    minimum_version: "minimum_version",
+                    name: "stripe_app",
+                    upgrade_required: true,
+                },
                 environment_id: "environment_id",
                 environments: [
                     {
@@ -1967,6 +1973,12 @@ describe("AccountsClient", () => {
                 accountName: "account_name",
                 actorType: "api_key",
                 apiKeyId: "api_key_id",
+                client: {
+                    currentVersion: "current_version",
+                    minimumVersion: "minimum_version",
+                    name: "stripe_app",
+                    upgradeRequired: true,
+                },
                 environmentId: "environment_id",
                 environments: [
                     {

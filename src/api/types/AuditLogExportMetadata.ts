@@ -5,8 +5,6 @@ export interface AuditLogExportMetadata {
     actorType?: string;
     /** Restrict the export to audit log entries that started before this time */
     endTime?: Date;
-    /** Account member emails to notify when the export completes; empty means the artifact is only retrievable via the API */
-    notificationEmailRecipientEmailAddresses?: string[];
     /** Free-text search over audit log entries */
     q?: string;
     /** Restrict the export to audit log entries that started at or after this time */

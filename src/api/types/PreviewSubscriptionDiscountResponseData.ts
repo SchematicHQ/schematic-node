@@ -4,6 +4,10 @@ import type * as Schematic from "../index";
 
 export interface PreviewSubscriptionDiscountResponseData {
     amountOff?: number;
+    /** For a discount Schematic bills, what it takes off a full period of the lines it reduces, in minor units. Usage billed in arrears is left out. */
+    amountOffPerPeriod?: number;
+    /** For a discount Schematic bills, what it reduces: the plan base price, one line, or the whole subscription. */
+    appliesTo?: Schematic.DiscountTarget;
     couponName: string;
     currency?: Schematic.Currency;
     customerFacingCode?: string;
@@ -11,6 +15,8 @@ export interface PreviewSubscriptionDiscountResponseData {
     durationInMonths?: number;
     endedAt?: Date;
     isActive: boolean;
+    /** For a discount Schematic bills on one line, the line: feature:<feature_id>, addon:<add_on_id>, credit:<credit_id>:grant_billed or credit:<credit_id>:arrears. */
+    lineKey?: string;
     percentOff?: number;
     promoCodeExternalId?: string;
     startedAt: Date;

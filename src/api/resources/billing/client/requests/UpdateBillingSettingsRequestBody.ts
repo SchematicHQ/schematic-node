@@ -8,7 +8,10 @@ import type * as Schematic from "../../../../index";
  */
 export interface UpdateBillingSettingsRequestBody {
     defaultCollector?: Schematic.Collector;
+    /** The provider that bills new plans and contracts when nothing else names one. Stripe needs a Stripe connection that bills, and Schematic needs Schematic Billing on. Send null to use the connected provider. */
     defaultProviderType?: Schematic.BillingProviderType;
     /** Where a payer's reply to an invoice email goes. Schematic sends no invoice email until it is set. Send null to clear it. */
     invoiceReplyToEmail?: string;
+    /** Whether Schematic can bill new plans in this environment. Turning it off stops new Schematic-billed plans. Companies Schematic already bills stay on Schematic. */
+    schematicBillingEnabled?: boolean;
 }

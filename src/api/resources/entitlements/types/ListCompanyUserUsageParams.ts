@@ -8,6 +8,8 @@ import type * as Schematic from "../../../index";
 export interface ListCompanyUserUsageParams {
     /** Company to break usage down for */
     companyId?: string;
+    /** Currency to report cost in when metric is cost; defaults to the currency most of the company's priced model calls are in */
+    currency?: Schematic.Currency;
     /** End of the usage window (exclusive); defaults to now */
     endTime?: Date;
     /** The event-based feature to break down; required when metric is feature */
