@@ -7,4 +7,6 @@ export interface BillingSettingsResponseData {
     defaultProviderType?: Schematic.BillingProviderType;
     /** Where a payer's reply to an invoice email goes. Null until set, and Schematic sends no invoice email while it is null. */
     invoiceReplyToEmail?: string;
+    /** Whether Schematic can bill new plans in this environment. */
+    schematicBillingEnabled: boolean;
 }

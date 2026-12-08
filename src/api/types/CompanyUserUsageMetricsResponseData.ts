@@ -3,6 +3,8 @@
 import type * as Schematic from "../index";
 
 export interface CompanyUserUsageMetricsResponseData {
+    /** Currencies the company's model calls were priced in within the window, the one with the most calls first; empty when none were priced */
+    costCurrencies: Schematic.Currency[];
     /** End of the usage window (exclusive) */
     endTime: Date;
     /** Event-based features the company has user-attributed usage for in the window; a feature with usage but no entitlement is still listed */

@@ -3694,9 +3694,10 @@ export class EntitlementsClient {
      * @example
      *     await client.entitlements.listCompanyUserUsage({
      *         companyId: "company_id",
+     *         currency: "aed",
      *         endTime: new Date("2024-01-15T09:30:00.000Z"),
      *         featureId: "feature_id",
-     *         metric: "credits",
+     *         metric: "cost",
      *         limit: 1000000,
      *         offset: 1000000,
      *         startTime: new Date("2024-01-15T09:30:00.000Z")
@@ -3713,9 +3714,13 @@ export class EntitlementsClient {
         request: Schematic.ListCompanyUserUsageRequest,
         requestOptions?: EntitlementsClient.RequestOptions,
     ): Promise<core.WithRawResponse<Schematic.ListCompanyUserUsageResponse>> {
-        const { companyId, endTime, featureId, metric, limit, offset, startTime } = request;
+        const { companyId, currency, endTime, featureId, metric, limit, offset, startTime } = request;
         const _queryParams: Record<string, unknown> = {
             company_id: companyId,
+            currency:
+                currency != null
+                    ? serializers.Currency.jsonOrThrow(currency, { unrecognizedObjectKeys: "strip" })
+                    : undefined,
             end_time: endTime != null ? endTime?.toISOString() : undefined,
             feature_id: featureId,
             metric: serializers.UserUsageMetric.jsonOrThrow(metric, { unrecognizedObjectKeys: "strip" }),
@@ -3835,9 +3840,10 @@ export class EntitlementsClient {
      * @example
      *     await client.entitlements.countCompanyUserUsage({
      *         companyId: "company_id",
+     *         currency: "aed",
      *         endTime: new Date("2024-01-15T09:30:00.000Z"),
      *         featureId: "feature_id",
-     *         metric: "credits",
+     *         metric: "cost",
      *         limit: 1000000,
      *         offset: 1000000,
      *         startTime: new Date("2024-01-15T09:30:00.000Z")
@@ -3854,9 +3860,13 @@ export class EntitlementsClient {
         request: Schematic.CountCompanyUserUsageRequest,
         requestOptions?: EntitlementsClient.RequestOptions,
     ): Promise<core.WithRawResponse<Schematic.CountCompanyUserUsageResponse>> {
-        const { companyId, endTime, featureId, metric, limit, offset, startTime } = request;
+        const { companyId, currency, endTime, featureId, metric, limit, offset, startTime } = request;
         const _queryParams: Record<string, unknown> = {
             company_id: companyId,
+            currency:
+                currency != null
+                    ? serializers.Currency.jsonOrThrow(currency, { unrecognizedObjectKeys: "strip" })
+                    : undefined,
             end_time: endTime != null ? endTime?.toISOString() : undefined,
             feature_id: featureId,
             metric: serializers.UserUsageMetric.jsonOrThrow(metric, { unrecognizedObjectKeys: "strip" }),

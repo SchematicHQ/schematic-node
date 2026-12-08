@@ -11,6 +11,7 @@ import { CustomPlanActivationStrategy } from "./CustomPlanActivationStrategy";
 import { MigrationProrationBehavior } from "./MigrationProrationBehavior";
 import { PaymentGating } from "./PaymentGating";
 import { PlanVersionMigrationStrategy } from "./PlanVersionMigrationStrategy";
+import { SetDiscount } from "./SetDiscount";
 import { TaxIdInput } from "./TaxIdInput";
 
 export const PublishPlanVersionRequestBody: core.serialization.ObjectSchema<
@@ -34,6 +35,7 @@ export const PublishPlanVersionRequestBody: core.serialization.ObjectSchema<
     ),
     customerEmail: core.serialization.property("customer_email", core.serialization.string().optional()),
     daysUntilDue: core.serialization.property("days_until_due", core.serialization.number().optional()),
+    discounts: core.serialization.list(SetDiscount).optional(),
     endDate: core.serialization.property("end_date", core.serialization.date().optional()),
     excludedCompanyIds: core.serialization.property(
         "excluded_company_ids",
@@ -66,6 +68,7 @@ export declare namespace PublishPlanVersionRequestBody {
         custom_field_values?: CheckoutFieldValue.Raw[] | null;
         customer_email?: string | null;
         days_until_due?: number | null;
+        discounts?: SetDiscount.Raw[] | null;
         end_date?: string | null;
         excluded_company_ids: string[];
         gating_days?: number | null;

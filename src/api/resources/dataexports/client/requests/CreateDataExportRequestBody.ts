@@ -12,5 +12,7 @@ import type * as Schematic from "../../../../index";
 export interface CreateDataExportRequestBody {
     exportType: Schematic.DataExportType;
     metadata?: Schematic.DataExportMetadata;
+    /** Account member emails to notify when the export completes; empty means the artifact is only retrievable via the API */
+    notificationEmailRecipientEmailAddresses?: string[];
     outputFileType: Schematic.DataExportOutputFileType;
 }

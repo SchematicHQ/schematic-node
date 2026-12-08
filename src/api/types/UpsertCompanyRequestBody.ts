@@ -5,12 +5,18 @@ export interface UpsertCompanyRequestBody {
     basePlanId?: string;
     /** The Schematic price to provision for base_plan_id (starts with bilpp_). Required and must be $0 for a billing-linked plan; omit for a plan that is not billing-linked. */
     basePlanPriceId?: string;
+    /** A label for the kind of company this is, such as account or store. Omit it or send it blank to leave the label unchanged. */
+    companyType?: string;
     /** If you know the Schematic ID, you can use that here instead of keys */
     id?: string;
     /** See [Key Management](https://docs.schematichq.com/developer_resources/key_management) for more information */
     keys: Record<string, string>;
     lastSeenAt?: Date;
     name?: string;
+    /** Make this company a child of the company with this ID (starts with comp_). Send this or parent_keys, not both. Omit both to leave the parent unchanged. */
+    parentCompanyId?: string;
+    /** Make this company a child of the company with these keys. Send this or parent_company_id, not both. Omit both to leave the parent unchanged. */
+    parentKeys?: Record<string, string>;
     preventKeyRemap?: boolean;
     /** Names of keys to remove from the company. Removing a key the company does not have does nothing, and a company must keep at least one key. */
     removeKeys?: string[];

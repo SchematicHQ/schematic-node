@@ -12,8 +12,6 @@ export interface UserExportMetadata {
     entityTraitDefinitionIds?: string[];
     /** Restrict the export to these user IDs (starting with 'user_') */
     ids?: string[];
-    /** Account member emails to notify when the export completes; empty means the artifact is only retrievable via the API */
-    notificationEmailRecipientEmailAddresses?: string[];
     /** Restrict the export to users in a company on this plan or add-on ID (starting with 'plan_') */
     planId?: string;
     /** Search users by name, keys or string traits */

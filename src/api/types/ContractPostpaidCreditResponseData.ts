@@ -9,7 +9,7 @@ export interface ContractPostpaidCreditResponseData {
     currency?: Schematic.Currency;
     /** Credits drawn past zero and not yet settled. */
     debt: number;
-    /** The plan grant's cap on credits drawn past zero. Null for no cap. */
+    /** The most this credit may run past zero for the company: the plan grant's limit, the company's own limit within the plan's maximum, or a lower cap set for the company. Null for no limit. */
     grantCap?: number;
     /** debt at rate_per_unit, in minor units of currency. Null when the credit has no rate. */
     owed?: number;

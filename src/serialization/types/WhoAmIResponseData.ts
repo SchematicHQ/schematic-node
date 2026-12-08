@@ -5,6 +5,7 @@ import * as core from "../../core";
 import type * as serializers from "../index";
 import { ActorType } from "./ActorType";
 import { EnvironmentResponseData } from "./EnvironmentResponseData";
+import { WhoAmIClientResponseData } from "./WhoAmIClientResponseData";
 
 export const WhoAmIResponseData: core.serialization.ObjectSchema<
     serializers.WhoAmIResponseData.Raw,
@@ -14,6 +15,7 @@ export const WhoAmIResponseData: core.serialization.ObjectSchema<
     accountName: core.serialization.property("account_name", core.serialization.string()),
     actorType: core.serialization.property("actor_type", ActorType),
     apiKeyId: core.serialization.property("api_key_id", core.serialization.string().optional()),
+    client: WhoAmIClientResponseData.optional(),
     environmentId: core.serialization.property("environment_id", core.serialization.string().optional()),
     environments: core.serialization.list(EnvironmentResponseData),
     onboardingComplete: core.serialization.property("onboarding_complete", core.serialization.boolean()),
@@ -28,6 +30,7 @@ export declare namespace WhoAmIResponseData {
         account_name: string;
         actor_type: ActorType.Raw;
         api_key_id?: string | null;
+        client?: WhoAmIClientResponseData.Raw | null;
         environment_id?: string | null;
         environments: EnvironmentResponseData.Raw[];
         onboarding_complete: boolean;

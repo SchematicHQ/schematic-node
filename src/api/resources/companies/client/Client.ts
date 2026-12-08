@@ -40,10 +40,13 @@ export class CompaniesClient {
      * @example
      *     await client.companies.listCompanies({
      *         cancelAtPeriodEnd: true,
+     *         companyType: "company_type",
      *         creditTypeIds: ["credit_type_ids"],
+     *         excludeChildren: true,
      *         hasScheduledDowngrade: true,
      *         ids: ["ids"],
      *         monetizedSubscriptions: true,
+     *         parentId: "parent_id",
      *         planId: "plan_id",
      *         planIds: ["plan_ids"],
      *         planVersionId: "plan_version_id",
@@ -76,10 +79,13 @@ export class CompaniesClient {
     ): Promise<core.WithRawResponse<Schematic.ListCompaniesResponse>> {
         const {
             cancelAtPeriodEnd,
+            companyType,
             creditTypeIds,
+            excludeChildren,
             hasScheduledDowngrade,
             ids,
             monetizedSubscriptions,
+            parentId,
             planId,
             planIds,
             planVersionId,
@@ -100,10 +106,13 @@ export class CompaniesClient {
         } = request;
         const _queryParams: Record<string, unknown> = {
             cancel_at_period_end: cancelAtPeriodEnd,
+            company_type: companyType,
             credit_type_ids: creditTypeIds,
+            exclude_children: excludeChildren,
             has_scheduled_downgrade: hasScheduledDowngrade,
             ids,
             monetized_subscriptions: monetizedSubscriptions,
+            parent_id: parentId,
             plan_id: planId,
             plan_ids: planIds,
             plan_version_id: planVersionId,
@@ -933,6 +942,285 @@ export class CompaniesClient {
     }
 
     /**
+     * @param {string} company_id - company_id
+     * @param {Schematic.SetCompanyParentRequestBody} request
+     * @param {CompaniesClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Schematic.BadRequestError}
+     * @throws {@link Schematic.UnauthorizedError}
+     * @throws {@link Schematic.ForbiddenError}
+     * @throws {@link Schematic.NotFoundError}
+     * @throws {@link Schematic.InternalServerError}
+     * @throws {@link errors.SchematicError}
+     * @throws {@link errors.SchematicTimeoutError}
+     *
+     * @example
+     *     await client.companies.setCompanyParent("company_id")
+     */
+    public setCompanyParent(
+        company_id: string,
+        request: Schematic.SetCompanyParentRequestBody = {},
+        requestOptions?: CompaniesClient.RequestOptions,
+    ): core.HttpResponsePromise<Schematic.SetCompanyParentResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__setCompanyParent(company_id, request, requestOptions));
+    }
+
+    private async __setCompanyParent(
+        company_id: string,
+        request: Schematic.SetCompanyParentRequestBody = {},
+        requestOptions?: CompaniesClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Schematic.SetCompanyParentResponse>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.SchematicEnvironment.Default,
+                `companies/${core.url.encodePathParam(company_id, errors.SchematicError)}/parent`,
+            ),
+            method: "PUT",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(
+                serializers.SetCompanyParentRequestBody.jsonOrThrow(request, { unrecognizedObjectKeys: "strip" }),
+                requestOptions?.additionalBodyParameters,
+            ),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: serializers.SetCompanyParentResponse.parseOrThrow(_response.body, {
+                    unrecognizedObjectKeys: "passthrough",
+                    allowUnrecognizedUnionMembers: true,
+                    allowUnrecognizedEnumValues: true,
+                    skipValidation: true,
+                    breadcrumbsPrefix: ["response"],
+                }),
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Schematic.BadRequestError(
+                        serializers.ApiError.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                case 401:
+                    throw new Schematic.UnauthorizedError(
+                        serializers.ApiError.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                case 403:
+                    throw new Schematic.ForbiddenError(
+                        serializers.ApiError.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                case 404:
+                    throw new Schematic.NotFoundError(
+                        serializers.ApiError.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                case 500:
+                    throw new Schematic.InternalServerError(
+                        serializers.ApiError.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.SchematicError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "PUT",
+            "/companies/{company_id}/parent",
+        );
+    }
+
+    /**
+     * @param {string} company_id - company_id
+     * @param {CompaniesClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Schematic.BadRequestError}
+     * @throws {@link Schematic.UnauthorizedError}
+     * @throws {@link Schematic.ForbiddenError}
+     * @throws {@link Schematic.NotFoundError}
+     * @throws {@link Schematic.InternalServerError}
+     * @throws {@link errors.SchematicError}
+     * @throws {@link errors.SchematicTimeoutError}
+     *
+     * @example
+     *     await client.companies.clearCompanyParent("company_id")
+     */
+    public clearCompanyParent(
+        company_id: string,
+        requestOptions?: CompaniesClient.RequestOptions,
+    ): core.HttpResponsePromise<Schematic.ClearCompanyParentResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__clearCompanyParent(company_id, requestOptions));
+    }
+
+    private async __clearCompanyParent(
+        company_id: string,
+        requestOptions?: CompaniesClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Schematic.ClearCompanyParentResponse>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.SchematicEnvironment.Default,
+                `companies/${core.url.encodePathParam(company_id, errors.SchematicError)}/parent`,
+            ),
+            method: "DELETE",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: serializers.ClearCompanyParentResponse.parseOrThrow(_response.body, {
+                    unrecognizedObjectKeys: "passthrough",
+                    allowUnrecognizedUnionMembers: true,
+                    allowUnrecognizedEnumValues: true,
+                    skipValidation: true,
+                    breadcrumbsPrefix: ["response"],
+                }),
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Schematic.BadRequestError(
+                        serializers.ApiError.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                case 401:
+                    throw new Schematic.UnauthorizedError(
+                        serializers.ApiError.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                case 403:
+                    throw new Schematic.ForbiddenError(
+                        serializers.ApiError.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                case 404:
+                    throw new Schematic.NotFoundError(
+                        serializers.ApiError.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                case 500:
+                    throw new Schematic.InternalServerError(
+                        serializers.ApiError.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.SchematicError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "DELETE",
+            "/companies/{company_id}/parent",
+        );
+    }
+
+    /**
      * @param {Schematic.CountCompaniesRequest} request
      * @param {CompaniesClient.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -947,10 +1235,13 @@ export class CompaniesClient {
      * @example
      *     await client.companies.countCompanies({
      *         cancelAtPeriodEnd: true,
+     *         companyType: "company_type",
      *         creditTypeIds: ["credit_type_ids"],
+     *         excludeChildren: true,
      *         hasScheduledDowngrade: true,
      *         ids: ["ids"],
      *         monetizedSubscriptions: true,
+     *         parentId: "parent_id",
      *         planId: "plan_id",
      *         planIds: ["plan_ids"],
      *         planVersionId: "plan_version_id",
@@ -983,10 +1274,13 @@ export class CompaniesClient {
     ): Promise<core.WithRawResponse<Schematic.CountCompaniesResponse>> {
         const {
             cancelAtPeriodEnd,
+            companyType,
             creditTypeIds,
+            excludeChildren,
             hasScheduledDowngrade,
             ids,
             monetizedSubscriptions,
+            parentId,
             planId,
             planIds,
             planVersionId,
@@ -1007,10 +1301,13 @@ export class CompaniesClient {
         } = request;
         const _queryParams: Record<string, unknown> = {
             cancel_at_period_end: cancelAtPeriodEnd,
+            company_type: companyType,
             credit_type_ids: creditTypeIds,
+            exclude_children: excludeChildren,
             has_scheduled_downgrade: hasScheduledDowngrade,
             ids,
             monetized_subscriptions: monetizedSubscriptions,
+            parent_id: parentId,
             plan_id: planId,
             plan_ids: planIds,
             plan_version_id: planVersionId,

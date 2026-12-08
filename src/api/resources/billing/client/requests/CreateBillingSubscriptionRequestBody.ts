@@ -33,6 +33,8 @@ export interface CreateBillingSubscriptionRequestBody {
     billingCycleAnchor?: Date;
     cancelAt?: number;
     cancelAtPeriodEnd: boolean;
+    /** Why the provider canceled the subscription, such as payment_failed. */
+    cancellationReason?: string;
     companyId?: string;
     currency: Schematic.Currency;
     customerExternalId: string;

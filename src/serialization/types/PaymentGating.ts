@@ -5,8 +5,8 @@ import * as core from "../../core";
 import type * as serializers from "../index";
 
 export const PaymentGating: core.serialization.Schema<serializers.PaymentGating.Raw, Schematic.PaymentGating> =
-    core.serialization.enum_(["keep_serving", "revoke_after"]);
+    core.serialization.enum_(["default", "follow_stripe", "keep_serving", "revoke_after"]);
 
 export declare namespace PaymentGating {
-    export type Raw = "keep_serving" | "revoke_after";
+    export type Raw = "default" | "follow_stripe" | "keep_serving" | "revoke_after";
 }

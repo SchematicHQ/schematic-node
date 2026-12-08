@@ -10,16 +10,11 @@ export const CreditBalanceExportMetadata: core.serialization.ObjectSchema<
 > = core.serialization.object({
     billingCreditId: core.serialization.property("billing_credit_id", core.serialization.string().optional()),
     companyId: core.serialization.property("company_id", core.serialization.string().optional()),
-    notificationEmailRecipientEmailAddresses: core.serialization.property(
-        "notification_email_recipient_email_addresses",
-        core.serialization.list(core.serialization.string()).optional(),
-    ),
 });
 
 export declare namespace CreditBalanceExportMetadata {
     export interface Raw {
         billing_credit_id?: string | null;
         company_id?: string | null;
-        notification_email_recipient_email_addresses?: string[] | null;
     }
 }

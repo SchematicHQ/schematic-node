@@ -3,6 +3,7 @@
 import type * as Schematic from "../../api/index";
 import * as core from "../../core";
 import type * as serializers from "../index";
+import { BillingDiscountAmountResponseData } from "./BillingDiscountAmountResponseData";
 import { Currency } from "./Currency";
 import { DiscountDuration } from "./DiscountDuration";
 import { DiscountKind } from "./DiscountKind";
@@ -13,15 +14,21 @@ export const BillingDiscountResponseData: core.serialization.ObjectSchema<
     Schematic.BillingDiscountResponseData
 > = core.serialization.object({
     amountOff: core.serialization.property("amount_off", core.serialization.number().optional()),
+    appliedCount: core.serialization.property("applied_count", core.serialization.number().optional()),
     appliesTo: core.serialization.property("applies_to", DiscountTarget),
     archivedAt: core.serialization.property("archived_at", core.serialization.date().optional()),
     createdAt: core.serialization.property("created_at", core.serialization.date()),
     currency: Currency.optional(),
     description: core.serialization.string().optional(),
+    discountedToDate: core.serialization.property(
+        "discounted_to_date",
+        core.serialization.list(BillingDiscountAmountResponseData),
+    ),
     duration: DiscountDuration,
     durationPeriods: core.serialization.property("duration_periods", core.serialization.number().optional()),
     id: core.serialization.string(),
     kind: DiscountKind,
+    lineKey: core.serialization.property("line_key", core.serialization.string().optional()),
     name: core.serialization.string(),
     percentOff: core.serialization.property("percent_off", core.serialization.number().optional()),
     updatedAt: core.serialization.property("updated_at", core.serialization.date()),
@@ -30,15 +37,18 @@ export const BillingDiscountResponseData: core.serialization.ObjectSchema<
 export declare namespace BillingDiscountResponseData {
     export interface Raw {
         amount_off?: number | null;
+        applied_count?: number | null;
         applies_to: DiscountTarget.Raw;
         archived_at?: string | null;
         created_at: string;
         currency?: Currency.Raw | null;
         description?: string | null;
+        discounted_to_date: BillingDiscountAmountResponseData.Raw[];
         duration: DiscountDuration.Raw;
         duration_periods?: number | null;
         id: string;
         kind: DiscountKind.Raw;
+        line_key?: string | null;
         name: string;
         percent_off?: number | null;
         updated_at: string;

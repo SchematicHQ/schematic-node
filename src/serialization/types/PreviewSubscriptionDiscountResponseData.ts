@@ -4,12 +4,15 @@ import type * as Schematic from "../../api/index";
 import * as core from "../../core";
 import type * as serializers from "../index";
 import { Currency } from "./Currency";
+import { DiscountTarget } from "./DiscountTarget";
 
 export const PreviewSubscriptionDiscountResponseData: core.serialization.ObjectSchema<
     serializers.PreviewSubscriptionDiscountResponseData.Raw,
     Schematic.PreviewSubscriptionDiscountResponseData
 > = core.serialization.object({
     amountOff: core.serialization.property("amount_off", core.serialization.number().optional()),
+    amountOffPerPeriod: core.serialization.property("amount_off_per_period", core.serialization.number().optional()),
+    appliesTo: core.serialization.property("applies_to", DiscountTarget.optional()),
     couponName: core.serialization.property("coupon_name", core.serialization.string()),
     currency: Currency.optional(),
     customerFacingCode: core.serialization.property("customer_facing_code", core.serialization.string().optional()),
@@ -17,6 +20,7 @@ export const PreviewSubscriptionDiscountResponseData: core.serialization.ObjectS
     durationInMonths: core.serialization.property("duration_in_months", core.serialization.number().optional()),
     endedAt: core.serialization.property("ended_at", core.serialization.date().optional()),
     isActive: core.serialization.property("is_active", core.serialization.boolean()),
+    lineKey: core.serialization.property("line_key", core.serialization.string().optional()),
     percentOff: core.serialization.property("percent_off", core.serialization.number().optional()),
     promoCodeExternalId: core.serialization.property("promo_code_external_id", core.serialization.string().optional()),
     startedAt: core.serialization.property("started_at", core.serialization.date()),
@@ -25,6 +29,8 @@ export const PreviewSubscriptionDiscountResponseData: core.serialization.ObjectS
 export declare namespace PreviewSubscriptionDiscountResponseData {
     export interface Raw {
         amount_off?: number | null;
+        amount_off_per_period?: number | null;
+        applies_to?: DiscountTarget.Raw | null;
         coupon_name: string;
         currency?: Currency.Raw | null;
         customer_facing_code?: string | null;
@@ -32,6 +38,7 @@ export declare namespace PreviewSubscriptionDiscountResponseData {
         duration_in_months?: number | null;
         ended_at?: string | null;
         is_active: boolean;
+        line_key?: string | null;
         percent_off?: number | null;
         promo_code_external_id?: string | null;
         started_at: string;

@@ -18,10 +18,6 @@ export const UserExportMetadata: core.serialization.ObjectSchema<
         core.serialization.list(core.serialization.string()).optional(),
     ),
     ids: core.serialization.list(core.serialization.string()).optional(),
-    notificationEmailRecipientEmailAddresses: core.serialization.property(
-        "notification_email_recipient_email_addresses",
-        core.serialization.list(core.serialization.string()).optional(),
-    ),
     planId: core.serialization.property("plan_id", core.serialization.string().optional()),
     q: core.serialization.string().optional(),
 });
@@ -32,7 +28,6 @@ export declare namespace UserExportMetadata {
         entity_key_definition_ids?: string[] | null;
         entity_trait_definition_ids?: string[] | null;
         ids?: string[] | null;
-        notification_email_recipient_email_addresses?: string[] | null;
         plan_id?: string | null;
         q?: string | null;
     }

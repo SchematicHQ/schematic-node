@@ -14,10 +14,6 @@ export const CreditLedgerExportMetadata: core.serialization.ObjectSchema<
     endTime: core.serialization.property("end_time", core.serialization.date().optional()),
     eventType: core.serialization.property("event_type", CreditLedgerExportMetadataEventType.optional()),
     featureId: core.serialization.property("feature_id", core.serialization.string().optional()),
-    notificationEmailRecipientEmailAddresses: core.serialization.property(
-        "notification_email_recipient_email_addresses",
-        core.serialization.list(core.serialization.string()).optional(),
-    ),
     sourceEventId: core.serialization.property("source_event_id", core.serialization.string().optional()),
     startTime: core.serialization.property("start_time", core.serialization.date().optional()),
 });
@@ -29,7 +25,6 @@ export declare namespace CreditLedgerExportMetadata {
         end_time?: string | null;
         event_type?: CreditLedgerExportMetadataEventType.Raw | null;
         feature_id?: string | null;
-        notification_email_recipient_email_addresses?: string[] | null;
         source_event_id?: string | null;
         start_time?: string | null;
     }

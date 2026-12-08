@@ -13,8 +13,6 @@ export interface CreditLedgerExportMetadata {
     eventType?: Schematic.CreditLedgerExportMetadataEventType;
     /** Restrict the export to ledger entries for this feature ID (starting with 'feat_') */
     featureId?: string;
-    /** Account member emails to notify when the export completes; empty means the artifact is only retrievable via the API */
-    notificationEmailRecipientEmailAddresses?: string[];
     /** Restrict the export to ledger entries drawn by this track or inference event, using the event ID that POST /events returned for it */
     sourceEventId?: string;
     /** Restrict the export to ledger entries that occurred at or after this time */

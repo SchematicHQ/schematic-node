@@ -3,6 +3,8 @@
 import type * as Schematic from "../index";
 
 export interface CompanyUserUsageResponseData {
+    /** The currency every value is in when metric is cost; null for the other metrics, and when the company has no priced model calls in the window */
+    currency?: Schematic.Currency;
     /** End of the usage window (exclusive) */
     endTime: Date;
     /** This page of per-user consumption within the window, heaviest first */

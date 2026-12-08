@@ -7,6 +7,7 @@ export interface WhoAmIResponseData {
     accountName: string;
     actorType: Schematic.ActorType;
     apiKeyId?: string;
+    client?: Schematic.WhoAmIClientResponseData;
     environmentId?: string;
     environments: Schematic.EnvironmentResponseData[];
     onboardingComplete: boolean;

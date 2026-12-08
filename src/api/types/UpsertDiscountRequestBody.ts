@@ -5,7 +5,7 @@ import type * as Schematic from "../index";
 export interface UpsertDiscountRequestBody {
     /** For a fixed discount, the amount off in minor units of currency. */
     amountOff?: number;
-    /** What the discount reduces: the plan base price, or the whole subscription after any discount on a line. */
+    /** What the discount reduces: the plan base price, one line, or the whole subscription after any discount on a line. */
     appliesTo: Schematic.DiscountTarget;
     /** For a fixed discount, the currency of amount_off. It must match the subscriptions it is applied to. */
     currency?: Schematic.Currency;
@@ -15,6 +15,8 @@ export interface UpsertDiscountRequestBody {
     /** For a discount that repeats, how many billing periods it lasts. */
     durationPeriods?: number;
     kind: Schematic.DiscountKind;
+    /** For a discount on one line, the line: feature:<feature_id> for the plan's line for that feature, such as seats, addon:<add_on_id> for an add-on's price, one-time charges included, credit:<credit_id>:grant_billed for the plan's grant of a credit billed per credit, or credit:<credit_id>:arrears for that credit's usage billed in arrears past its grant. It follows the subscription through plan changes. */
+    lineKey?: string;
     name: string;
     /** For a percentage discount, the percentage off, above 0 and up to 100. */
     percentOff?: number;

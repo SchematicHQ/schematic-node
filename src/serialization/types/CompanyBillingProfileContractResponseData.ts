@@ -9,8 +9,10 @@ import { BillingProviderType } from "./BillingProviderType";
 import { Collector } from "./Collector";
 import { CompanyBillingProfileDocumentResponseData } from "./CompanyBillingProfileDocumentResponseData";
 import { ContractPostpaidResponseData } from "./ContractPostpaidResponseData";
+import { ContractStripeUnpaidResponseData } from "./ContractStripeUnpaidResponseData";
 import { Currency } from "./Currency";
 import { PaymentGating } from "./PaymentGating";
+import { PaymentGatingSource } from "./PaymentGatingSource";
 import { ProrationBehavior } from "./ProrationBehavior";
 
 export const CompanyBillingProfileContractResponseData: core.serialization.ObjectSchema<
@@ -37,11 +39,15 @@ export const CompanyBillingProfileContractResponseData: core.serialization.Objec
     name: core.serialization.string().optional(),
     overdraftLimit: core.serialization.property("overdraft_limit", core.serialization.number().optional()),
     paymentGating: core.serialization.property("payment_gating", PaymentGating),
+    paymentGatingDefault: core.serialization.property("payment_gating_default", PaymentGating.optional()),
+    paymentGatingInForce: core.serialization.property("payment_gating_in_force", PaymentGating.optional()),
+    paymentGatingSource: core.serialization.property("payment_gating_source", PaymentGatingSource.optional()),
     paymentMethodId: core.serialization.property("payment_method_id", core.serialization.string().optional()),
     postpaid: ContractPostpaidResponseData.optional(),
     prorationBehavior: core.serialization.property("proration_behavior", ProrationBehavior.optional()),
     providerType: core.serialization.property("provider_type", BillingProviderType),
     purchaseOrder: core.serialization.property("purchase_order", core.serialization.string().optional()),
+    stripeUnpaid: core.serialization.property("stripe_unpaid", ContractStripeUnpaidResponseData.optional()),
     updatedAt: core.serialization.property("updated_at", core.serialization.date()),
 });
 
@@ -64,11 +70,15 @@ export declare namespace CompanyBillingProfileContractResponseData {
         name?: string | null;
         overdraft_limit?: number | null;
         payment_gating: PaymentGating.Raw;
+        payment_gating_default?: PaymentGating.Raw | null;
+        payment_gating_in_force?: PaymentGating.Raw | null;
+        payment_gating_source?: PaymentGatingSource.Raw | null;
         payment_method_id?: string | null;
         postpaid?: ContractPostpaidResponseData.Raw | null;
         proration_behavior?: ProrationBehavior.Raw | null;
         provider_type: BillingProviderType.Raw;
         purchase_order?: string | null;
+        stripe_unpaid?: ContractStripeUnpaidResponseData.Raw | null;
         updated_at: string;
     }
 }

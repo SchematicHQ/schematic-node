@@ -3,12 +3,14 @@
 import type * as Schematic from "../../api/index";
 import * as core from "../../core";
 import type * as serializers from "../index";
+import { Currency } from "./Currency";
 import { FeatureResponseData } from "./FeatureResponseData";
 
 export const CompanyUserUsageMetricsResponseData: core.serialization.ObjectSchema<
     serializers.CompanyUserUsageMetricsResponseData.Raw,
     Schematic.CompanyUserUsageMetricsResponseData
 > = core.serialization.object({
+    costCurrencies: core.serialization.property("cost_currencies", core.serialization.list(Currency)),
     endTime: core.serialization.property("end_time", core.serialization.date()),
     features: core.serialization.list(FeatureResponseData),
     hasCredits: core.serialization.property("has_credits", core.serialization.boolean()),
@@ -17,6 +19,7 @@ export const CompanyUserUsageMetricsResponseData: core.serialization.ObjectSchem
 
 export declare namespace CompanyUserUsageMetricsResponseData {
     export interface Raw {
+        cost_currencies: Currency.Raw[];
         end_time: string;
         features: FeatureResponseData.Raw[];
         has_credits: boolean;

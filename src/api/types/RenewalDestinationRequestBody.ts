@@ -5,6 +5,6 @@ import type * as Schematic from "../index";
 export interface RenewalDestinationRequestBody {
     /** The billing period the company moves to. Optional when the plan has one price in the custom plan's currency; required when it has several. */
     billingPeriod?: Schematic.PlanPriceCadence;
-    /** A published standard base plan in the plan group, priced in the custom plan's currency. */
+    /** A published standard base plan, priced in the custom plan's currency. */
     planId: string;
 }

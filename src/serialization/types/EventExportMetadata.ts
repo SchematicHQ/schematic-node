@@ -17,10 +17,6 @@ export const EventExportMetadata: core.serialization.ObjectSchema<
         core.serialization.list(EventExportMetadataEventTypesItem).optional(),
     ),
     flagId: core.serialization.property("flag_id", core.serialization.string().optional()),
-    notificationEmailRecipientEmailAddresses: core.serialization.property(
-        "notification_email_recipient_email_addresses",
-        core.serialization.list(core.serialization.string()).optional(),
-    ),
     startTime: core.serialization.property("start_time", core.serialization.date().optional()),
     userId: core.serialization.property("user_id", core.serialization.string().optional()),
 });
@@ -32,7 +28,6 @@ export declare namespace EventExportMetadata {
         event_subtype?: string | null;
         event_types?: EventExportMetadataEventTypesItem.Raw[] | null;
         flag_id?: string | null;
-        notification_email_recipient_email_addresses?: string[] | null;
         start_time?: string | null;
         user_id?: string | null;
     }

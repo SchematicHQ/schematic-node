@@ -3,7 +3,7 @@
 import type * as Schematic from "../index";
 
 export interface CompanyUserUsageRowResponseData {
-    /** When the user last used the feature within the window; null for the credits metric, which aggregates balances rather than timestamped events */
+    /** When the user last used the feature within the window; null for the credits and cost metrics, which aggregate rather than read timestamped events */
     lastSeen?: Date;
     /** This row's fraction (0-1) of consumption within the window, including unattributed consumption */
     share: number;

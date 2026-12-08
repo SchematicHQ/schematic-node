@@ -17,6 +17,8 @@ export interface PlanCreditGrantView {
     billingCreditAutoTopupThresholdPercent?: number;
     billingCreditCanBuyBundles: boolean;
     billingCreditOverdraftLimit?: number;
+    billingCreditOverdraftMaxLimit?: number;
+    billingCreditOverdraftUserControlled: boolean;
     billingCreditPostpaidEnabled: boolean;
     billingCreditPostpaidRatePerUnit?: number;
     billingCreditPostpaidRatePerUnitDecimal?: string;

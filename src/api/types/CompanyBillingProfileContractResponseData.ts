@@ -22,11 +22,19 @@ export interface CompanyBillingProfileContractResponseData {
     name?: string;
     overdraftLimit?: number;
     paymentGating: Schematic.PaymentGating;
+    /** What payment_gating default resolves to for the company's plan, whether or not the contract sets its own rule. Set only when reading the contract on its own. */
+    paymentGatingDefault?: Schematic.PaymentGating;
+    /** What an unpaid invoice does to the company's access, with payment_gating default resolved through the company's plan: keep_serving on a custom plan, follow_stripe otherwise. Set only when reading the contract on its own. */
+    paymentGatingInForce?: Schematic.PaymentGating;
+    /** Whether payment_gating_in_force comes from the company's plan or is set on the contract. Set only when reading the contract on its own. */
+    paymentGatingSource?: Schematic.PaymentGatingSource;
     paymentMethodId?: string;
     /** What the company owes on postpaid usage, which the contract's overdraft_limit caps. Set only when reading the company's default contract that Schematic bills, and the company has postpaid credits. */
     postpaid?: Schematic.ContractPostpaidResponseData;
     prorationBehavior?: Schematic.ProrationBehavior;
     providerType: Schematic.BillingProviderType;
     purchaseOrder?: string;
+    /** The company's Stripe subscription while it is unpaid: past due, or unpaid or canceled while the contract kept the company's plan. Set only when reading the company's default contract that Stripe bills. */
+    stripeUnpaid?: Schematic.ContractStripeUnpaidResponseData;
     updatedAt: Date;
 }

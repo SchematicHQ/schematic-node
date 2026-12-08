@@ -2496,6 +2496,454 @@ describe("CreditsClient", () => {
         }).rejects.toThrow(Schematic.InternalServerError);
     });
 
+    test("listCompanyCreditOverdrafts (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {
+            data: [
+                {
+                    admin_limit: 1.1,
+                    can_change_limit: true,
+                    company_limit: 1.1,
+                    credit_id: "credit_id",
+                    currency: "aed",
+                    debt: 1.1,
+                    limit_source: "admin",
+                    max_limit: 1.1,
+                    overdraft_limit: 1.1,
+                    plan_default_limit: 1.1,
+                    plan_max_limit: 1.1,
+                    postpaid_rate_per_unit: 1000000,
+                    postpaid_rate_per_unit_decimal: "postpaid_rate_per_unit_decimal",
+                },
+            ],
+            params: { company_id: "company_id" },
+        };
+
+        server
+            .mockEndpoint()
+            .get("/billing/credits/company-overdraft")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.credits.listCompanyCreditOverdrafts({
+            companyId: "company_id",
+        });
+        expect(response).toEqual({
+            data: [
+                {
+                    adminLimit: 1.1,
+                    canChangeLimit: true,
+                    companyLimit: 1.1,
+                    creditId: "credit_id",
+                    currency: "aed",
+                    debt: 1.1,
+                    limitSource: "admin",
+                    maxLimit: 1.1,
+                    overdraftLimit: 1.1,
+                    planDefaultLimit: 1.1,
+                    planMaxLimit: 1.1,
+                    postpaidRatePerUnit: 1000000,
+                    postpaidRatePerUnitDecimal: "postpaid_rate_per_unit_decimal",
+                },
+            ],
+            params: {
+                companyId: "company_id",
+            },
+        });
+    });
+
+    test("listCompanyCreditOverdrafts (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .get("/billing/credits/company-overdraft")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.credits.listCompanyCreditOverdrafts({
+                companyId: "company_id",
+            });
+        }).rejects.toThrow(Schematic.BadRequestError);
+    });
+
+    test("listCompanyCreditOverdrafts (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .get("/billing/credits/company-overdraft")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.credits.listCompanyCreditOverdrafts({
+                companyId: "company_id",
+            });
+        }).rejects.toThrow(Schematic.UnauthorizedError);
+    });
+
+    test("listCompanyCreditOverdrafts (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .get("/billing/credits/company-overdraft")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.credits.listCompanyCreditOverdrafts({
+                companyId: "company_id",
+            });
+        }).rejects.toThrow(Schematic.ForbiddenError);
+    });
+
+    test("listCompanyCreditOverdrafts (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .get("/billing/credits/company-overdraft")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.credits.listCompanyCreditOverdrafts({
+                companyId: "company_id",
+            });
+        }).rejects.toThrow(Schematic.NotFoundError);
+    });
+
+    test("listCompanyCreditOverdrafts (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .get("/billing/credits/company-overdraft")
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.credits.listCompanyCreditOverdrafts({
+                companyId: "company_id",
+            });
+        }).rejects.toThrow(Schematic.InternalServerError);
+    });
+
+    test("saveCompanyCreditOverdraft (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { company_id: "company_id", credit_id: "credit_id" };
+        const rawResponseBody = {
+            data: {
+                admin_limit: 1.1,
+                can_change_limit: true,
+                company_limit: 1.1,
+                credit_id: "credit_id",
+                currency: "aed",
+                debt: 1.1,
+                limit_source: "admin",
+                max_limit: 1.1,
+                overdraft_limit: 1.1,
+                plan_default_limit: 1.1,
+                plan_max_limit: 1.1,
+                postpaid_rate_per_unit: 1000000,
+                postpaid_rate_per_unit_decimal: "postpaid_rate_per_unit_decimal",
+            },
+            params: { key: "value" },
+        };
+
+        server
+            .mockEndpoint()
+            .post("/billing/credits/company-overdraft")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.credits.saveCompanyCreditOverdraft({
+            companyId: "company_id",
+            creditId: "credit_id",
+        });
+        expect(response).toEqual({
+            data: {
+                adminLimit: 1.1,
+                canChangeLimit: true,
+                companyLimit: 1.1,
+                creditId: "credit_id",
+                currency: "aed",
+                debt: 1.1,
+                limitSource: "admin",
+                maxLimit: 1.1,
+                overdraftLimit: 1.1,
+                planDefaultLimit: 1.1,
+                planMaxLimit: 1.1,
+                postpaidRatePerUnit: 1000000,
+                postpaidRatePerUnitDecimal: "postpaid_rate_per_unit_decimal",
+            },
+            params: {
+                key: "value",
+            },
+        });
+    });
+
+    test("saveCompanyCreditOverdraft (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { company_id: "company_id", credit_id: "credit_id" };
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/billing/credits/company-overdraft")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.credits.saveCompanyCreditOverdraft({
+                companyId: "company_id",
+                creditId: "credit_id",
+            });
+        }).rejects.toThrow(Schematic.BadRequestError);
+    });
+
+    test("saveCompanyCreditOverdraft (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { company_id: "company_id", credit_id: "credit_id" };
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/billing/credits/company-overdraft")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.credits.saveCompanyCreditOverdraft({
+                companyId: "company_id",
+                creditId: "credit_id",
+            });
+        }).rejects.toThrow(Schematic.UnauthorizedError);
+    });
+
+    test("saveCompanyCreditOverdraft (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { company_id: "company_id", credit_id: "credit_id" };
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/billing/credits/company-overdraft")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.credits.saveCompanyCreditOverdraft({
+                companyId: "company_id",
+                creditId: "credit_id",
+            });
+        }).rejects.toThrow(Schematic.ForbiddenError);
+    });
+
+    test("saveCompanyCreditOverdraft (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { company_id: "company_id", credit_id: "credit_id" };
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/billing/credits/company-overdraft")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.credits.saveCompanyCreditOverdraft({
+                companyId: "company_id",
+                creditId: "credit_id",
+            });
+        }).rejects.toThrow(Schematic.NotFoundError);
+    });
+
+    test("saveCompanyCreditOverdraft (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { company_id: "company_id", credit_id: "credit_id" };
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/billing/credits/company-overdraft")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.credits.saveCompanyCreditOverdraft({
+                companyId: "company_id",
+                creditId: "credit_id",
+            });
+        }).rejects.toThrow(Schematic.InternalServerError);
+    });
+
+    test("deleteCompanyCreditOverdraft (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        server
+            .mockEndpoint()
+            .delete("/billing/credits/company-overdraft/company_id/credit_id")
+            .respondWith()
+            .statusCode(200)
+            .build();
+
+        const response = await client.credits.deleteCompanyCreditOverdraft("company_id", "credit_id");
+        expect(response).toEqual(undefined);
+    });
+
+    test("deleteCompanyCreditOverdraft (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .delete("/billing/credits/company-overdraft/company_id/credit_id")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.credits.deleteCompanyCreditOverdraft("company_id", "credit_id");
+        }).rejects.toThrow(Schematic.BadRequestError);
+    });
+
+    test("deleteCompanyCreditOverdraft (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .delete("/billing/credits/company-overdraft/company_id/credit_id")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.credits.deleteCompanyCreditOverdraft("company_id", "credit_id");
+        }).rejects.toThrow(Schematic.UnauthorizedError);
+    });
+
+    test("deleteCompanyCreditOverdraft (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .delete("/billing/credits/company-overdraft/company_id/credit_id")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.credits.deleteCompanyCreditOverdraft("company_id", "credit_id");
+        }).rejects.toThrow(Schematic.ForbiddenError);
+    });
+
+    test("deleteCompanyCreditOverdraft (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .delete("/billing/credits/company-overdraft/company_id/credit_id")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.credits.deleteCompanyCreditOverdraft("company_id", "credit_id");
+        }).rejects.toThrow(Schematic.NotFoundError);
+    });
+
+    test("deleteCompanyCreditOverdraft (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .delete("/billing/credits/company-overdraft/company_id/credit_id")
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.credits.deleteCompanyCreditOverdraft("company_id", "credit_id");
+        }).rejects.toThrow(Schematic.InternalServerError);
+    });
+
     test("countBillingCredits (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
@@ -4503,6 +4951,8 @@ describe("CreditsClient", () => {
                     id: "id",
                     license_id: "license_id",
                     overdraft_limit: 1.1,
+                    overdraft_max_limit: 1.1,
+                    overdraft_user_controlled: true,
                     plan: { id: "id", name: "name" },
                     plan_id: "plan_id",
                     plan_name: "plan_name",
@@ -4608,6 +5058,8 @@ describe("CreditsClient", () => {
                     id: "id",
                     licenseId: "license_id",
                     overdraftLimit: 1.1,
+                    overdraftMaxLimit: 1.1,
+                    overdraftUserControlled: true,
                     plan: {
                         id: "id",
                         name: "name",
@@ -4836,6 +5288,8 @@ describe("CreditsClient", () => {
                 id: "id",
                 license_id: "license_id",
                 overdraft_limit: 1.1,
+                overdraft_max_limit: 1.1,
+                overdraft_user_controlled: true,
                 plan: { description: "description", id: "id", image_url: "image_url", name: "name" },
                 plan_id: "plan_id",
                 plan_name: "plan_name",
@@ -4957,6 +5411,8 @@ describe("CreditsClient", () => {
                 id: "id",
                 licenseId: "license_id",
                 overdraftLimit: 1.1,
+                overdraftMaxLimit: 1.1,
+                overdraftUserControlled: true,
                 plan: {
                     description: "description",
                     id: "id",
@@ -5240,6 +5696,8 @@ describe("CreditsClient", () => {
                 id: "id",
                 license_id: "license_id",
                 overdraft_limit: 1.1,
+                overdraft_max_limit: 1.1,
+                overdraft_user_controlled: true,
                 plan: { description: "description", id: "id", image_url: "image_url", name: "name" },
                 plan_id: "plan_id",
                 plan_name: "plan_name",
@@ -5354,6 +5812,8 @@ describe("CreditsClient", () => {
                 id: "id",
                 licenseId: "license_id",
                 overdraftLimit: 1.1,
+                overdraftMaxLimit: 1.1,
+                overdraftUserControlled: true,
                 plan: {
                     description: "description",
                     id: "id",
@@ -5553,6 +6013,8 @@ describe("CreditsClient", () => {
                 id: "id",
                 license_id: "license_id",
                 overdraft_limit: 1.1,
+                overdraft_max_limit: 1.1,
+                overdraft_user_controlled: true,
                 plan: { description: "description", id: "id", image_url: "image_url", name: "name" },
                 plan_id: "plan_id",
                 plan_name: "plan_name",
@@ -5671,6 +6133,8 @@ describe("CreditsClient", () => {
                 id: "id",
                 licenseId: "license_id",
                 overdraftLimit: 1.1,
+                overdraftMaxLimit: 1.1,
+                overdraftUserControlled: true,
                 plan: {
                     description: "description",
                     id: "id",
@@ -7539,6 +8003,8 @@ describe("CreditsClient", () => {
                     burn_breakdown: [{ credits: 1.1, key: "key", quantity: 1.1, rate: 1.1 }],
                     company: { id: "id", name: "name" },
                     company_id: "company_id",
+                    cost: "cost",
+                    cost_currency: "cost_currency",
                     credit: { id: "id", name: "name" },
                     credit_name: "credit_name",
                     currency: "aed",
@@ -7626,6 +8092,8 @@ describe("CreditsClient", () => {
                         name: "name",
                     },
                     companyId: "company_id",
+                    cost: "cost",
+                    costCurrency: "cost_currency",
                     credit: {
                         id: "id",
                         name: "name",
@@ -7799,6 +8267,8 @@ describe("CreditsClient", () => {
                 burn_breakdown: [{ credits: 1.1, key: "key", quantity: 1.1, rate: 1.1 }],
                 company: { id: "id", logo_url: "logo_url", name: "name" },
                 company_id: "company_id",
+                cost: "cost",
+                cost_currency: "cost_currency",
                 credit: {
                     description: "description",
                     icon: "icon",
@@ -7872,6 +8342,8 @@ describe("CreditsClient", () => {
                     name: "name",
                 },
                 companyId: "company_id",
+                cost: "cost",
+                costCurrency: "cost_currency",
                 credit: {
                     description: "description",
                     icon: "icon",

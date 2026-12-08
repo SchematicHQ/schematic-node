@@ -19,8 +19,6 @@ export interface CompanyFeatureUsageExportMetadata {
     hasScheduledDowngrade?: boolean;
     /** Restrict the export to companies with (or without) a monetized subscription */
     monetizedSubscriptions?: boolean;
-    /** Account member emails to notify when the export completes; empty means the artifact is only retrievable via the API */
-    notificationEmailRecipientEmailAddresses?: string[];
     /** Restrict the export to companies on this plan ID (starting with 'plan_') */
     planId?: string;
     /** Restrict the export to companies on any of these plan IDs */

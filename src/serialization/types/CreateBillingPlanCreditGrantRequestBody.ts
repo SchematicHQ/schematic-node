@@ -60,6 +60,11 @@ export const CreateBillingPlanCreditGrantRequestBody: core.serialization.ObjectS
     expiryUnitCount: core.serialization.property("expiry_unit_count", core.serialization.number().optional()),
     licenseId: core.serialization.property("license_id", core.serialization.string().optional()),
     overdraftLimit: core.serialization.property("overdraft_limit", core.serialization.number().optional()),
+    overdraftMaxLimit: core.serialization.property("overdraft_max_limit", core.serialization.number().optional()),
+    overdraftUserControlled: core.serialization.property(
+        "overdraft_user_controlled",
+        core.serialization.boolean().optional(),
+    ),
     planId: core.serialization.property("plan_id", core.serialization.string()),
     planVersionId: core.serialization.property("plan_version_id", core.serialization.string().optional()),
     postpaidEnabled: core.serialization.property("postpaid_enabled", core.serialization.boolean().optional()),
@@ -111,6 +116,8 @@ export declare namespace CreateBillingPlanCreditGrantRequestBody {
         expiry_unit_count?: number | null;
         license_id?: string | null;
         overdraft_limit?: number | null;
+        overdraft_max_limit?: number | null;
+        overdraft_user_controlled?: boolean | null;
         plan_id: string;
         plan_version_id?: string | null;
         postpaid_enabled?: boolean | null;

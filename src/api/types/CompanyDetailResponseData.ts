@@ -10,6 +10,10 @@ export interface CompanyDetailResponseData {
     billingProfiles?: Schematic.CompanyBillingProfileResponseData[];
     billingSubscription?: Schematic.BillingSubscriptionView;
     billingSubscriptions: Schematic.BillingSubscriptionView[];
+    /** How many companies have this company as their parent. */
+    childrenCount: number;
+    /** A label for the kind of company this is, such as account or store. */
+    companyType?: string;
     createdAt: Date;
     customPlanBillings: Schematic.CustomPlanBillingResponseData[];
     defaultPaymentMethod?: Schematic.PaymentMethodResponseData;
@@ -22,12 +26,16 @@ export interface CompanyDetailResponseData {
     logoUrl?: string;
     metrics: Schematic.CompanyEventPeriodMetricsResponseData[];
     name: string;
+    /** The company this company belongs to. Null when it has no parent. */
+    parent?: Schematic.CompanyParentResponseData;
     paymentMethods: Schematic.PaymentMethodResponseData[];
     pendingMigration?: Schematic.PendingMigrationResponseData;
     plan?: Schematic.CompanyPlanWithBillingSubView;
     plans: Schematic.GenericPreviewObject[];
     rules: Schematic.Rule[];
     scheduledDowngrade?: Schematic.ScheduledDowngradeResponseData;
+    /** What the company's subscriptions disagree on, such as two base plans. Absent when they agree. */
+    subscriptionConflicts?: Schematic.SubscriptionConflictResponseData[];
     /** A map of trait names to trait values */
     traits?: Record<string, unknown>;
     updatedAt: Date;

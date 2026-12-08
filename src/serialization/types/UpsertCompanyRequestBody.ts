@@ -10,10 +10,16 @@ export const UpsertCompanyRequestBody: core.serialization.ObjectSchema<
 > = core.serialization.object({
     basePlanId: core.serialization.property("base_plan_id", core.serialization.string().optional()),
     basePlanPriceId: core.serialization.property("base_plan_price_id", core.serialization.string().optional()),
+    companyType: core.serialization.property("company_type", core.serialization.string().optional()),
     id: core.serialization.string().optional(),
     keys: core.serialization.record(core.serialization.string(), core.serialization.string()),
     lastSeenAt: core.serialization.property("last_seen_at", core.serialization.date().optional()),
     name: core.serialization.string().optional(),
+    parentCompanyId: core.serialization.property("parent_company_id", core.serialization.string().optional()),
+    parentKeys: core.serialization.property(
+        "parent_keys",
+        core.serialization.record(core.serialization.string(), core.serialization.string()).optional(),
+    ),
     preventKeyRemap: core.serialization.property("prevent_key_remap", core.serialization.boolean().optional()),
     removeKeys: core.serialization.property(
         "remove_keys",
@@ -27,10 +33,13 @@ export declare namespace UpsertCompanyRequestBody {
     export interface Raw {
         base_plan_id?: string | null;
         base_plan_price_id?: string | null;
+        company_type?: string | null;
         id?: string | null;
         keys: Record<string, string>;
         last_seen_at?: string | null;
         name?: string | null;
+        parent_company_id?: string | null;
+        parent_keys?: Record<string, string> | null;
         prevent_key_remap?: boolean | null;
         remove_keys?: string[] | null;
         traits?: Record<string, unknown> | null;

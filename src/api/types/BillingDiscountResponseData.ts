@@ -5,7 +5,9 @@ import type * as Schematic from "../index";
 export interface BillingDiscountResponseData {
     /** For a fixed discount, the amount off in minor units of currency. */
     amountOff?: number;
-    /** What the discount reduces: the plan base price, or the whole subscription after any discount on a line. */
+    /** How many subscriptions the discount was applied to, ended ones included. Set when listing or reading discounts. */
+    appliedCount?: number;
+    /** What the discount reduces: the plan base price, one line, or the whole subscription after any discount on a line. */
     appliesTo: Schematic.DiscountTarget;
     /** When the discount stopped being offered. Subscriptions that carry it keep it. */
     archivedAt?: Date;
@@ -13,11 +15,15 @@ export interface BillingDiscountResponseData {
     currency?: Schematic.Currency;
     /** A note for dashboard users. */
     description?: string;
+    /** What the discount has taken off invoices, one total per currency, in minor units. Filled when listing or reading discounts. */
+    discountedToDate: Schematic.BillingDiscountAmountResponseData[];
     duration: Schematic.DiscountDuration;
     /** For a discount that repeats, how many billing periods it lasts. */
     durationPeriods?: number;
     id: string;
     kind: Schematic.DiscountKind;
+    /** For a discount on one line, the line: feature:<feature_id>, addon:<add_on_id>, credit:<credit_id>:grant_billed or credit:<credit_id>:arrears. */
+    lineKey?: string;
     name: string;
     /** For a percentage discount, the percentage off. */
     percentOff?: number;

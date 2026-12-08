@@ -13,6 +13,10 @@ export const CreateDataExportRequestBody: core.serialization.Schema<
 > = core.serialization.object({
     exportType: core.serialization.property("export_type", DataExportType),
     metadata: DataExportMetadata.optional(),
+    notificationEmailRecipientEmailAddresses: core.serialization.property(
+        "notification_email_recipient_email_addresses",
+        core.serialization.list(core.serialization.string()).optional(),
+    ),
     outputFileType: core.serialization.property("output_file_type", DataExportOutputFileType),
 });
 
@@ -20,6 +24,7 @@ export declare namespace CreateDataExportRequestBody {
     export interface Raw {
         export_type: DataExportType.Raw;
         metadata?: DataExportMetadata.Raw | null;
+        notification_email_recipient_email_addresses?: string[] | null;
         output_file_type: DataExportOutputFileType.Raw;
     }
 }

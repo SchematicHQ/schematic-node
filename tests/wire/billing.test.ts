@@ -1136,15 +1136,18 @@ describe("BillingClient", () => {
             data: [
                 {
                     amount_off: 1000000,
+                    applied_count: 1000000,
                     applies_to: "base",
                     archived_at: "2024-01-15T09:30:00Z",
                     created_at: "2024-01-15T09:30:00Z",
                     currency: "aed",
                     description: "description",
+                    discounted_to_date: [{ amount: 1000000, currency: "aed" }],
                     duration: "forever",
                     duration_periods: 1000000,
                     id: "id",
                     kind: "fixed",
+                    line_key: "line_key",
                     name: "name",
                     percent_off: 1.1,
                     updated_at: "2024-01-15T09:30:00Z",
@@ -1165,15 +1168,23 @@ describe("BillingClient", () => {
             data: [
                 {
                     amountOff: 1000000,
+                    appliedCount: 1000000,
                     appliesTo: "base",
                     archivedAt: new Date("2024-01-15T09:30:00.000Z"),
                     createdAt: new Date("2024-01-15T09:30:00.000Z"),
                     currency: "aed",
                     description: "description",
+                    discountedToDate: [
+                        {
+                            amount: 1000000,
+                            currency: "aed",
+                        },
+                    ],
                     duration: "forever",
                     durationPeriods: 1000000,
                     id: "id",
                     kind: "fixed",
+                    lineKey: "line_key",
                     name: "name",
                     percentOff: 1.1,
                     updatedAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -1260,15 +1271,18 @@ describe("BillingClient", () => {
         const rawResponseBody = {
             data: {
                 amount_off: 1000000,
+                applied_count: 1000000,
                 applies_to: "base",
                 archived_at: "2024-01-15T09:30:00Z",
                 created_at: "2024-01-15T09:30:00Z",
                 currency: "aed",
                 description: "description",
+                discounted_to_date: [{ amount: 1000000, currency: "aed" }],
                 duration: "forever",
                 duration_periods: 1000000,
                 id: "id",
                 kind: "fixed",
+                line_key: "line_key",
                 name: "name",
                 percent_off: 1.1,
                 updated_at: "2024-01-15T09:30:00Z",
@@ -1294,15 +1308,23 @@ describe("BillingClient", () => {
         expect(response).toEqual({
             data: {
                 amountOff: 1000000,
+                appliedCount: 1000000,
                 appliesTo: "base",
                 archivedAt: new Date("2024-01-15T09:30:00.000Z"),
                 createdAt: new Date("2024-01-15T09:30:00.000Z"),
                 currency: "aed",
                 description: "description",
+                discountedToDate: [
+                    {
+                        amount: 1000000,
+                        currency: "aed",
+                    },
+                ],
                 duration: "forever",
                 durationPeriods: 1000000,
                 id: "id",
                 kind: "fixed",
+                lineKey: "line_key",
                 name: "name",
                 percentOff: 1.1,
                 updatedAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -1438,6 +1460,147 @@ describe("BillingClient", () => {
         }).rejects.toThrow(Schematic.InternalServerError);
     });
 
+    test("getDiscount (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {
+            data: {
+                amount_off: 1000000,
+                applied_count: 1000000,
+                applies_to: "base",
+                archived_at: "2024-01-15T09:30:00Z",
+                created_at: "2024-01-15T09:30:00Z",
+                currency: "aed",
+                description: "description",
+                discounted_to_date: [{ amount: 1000000, currency: "aed" }],
+                duration: "forever",
+                duration_periods: 1000000,
+                id: "id",
+                kind: "fixed",
+                line_key: "line_key",
+                name: "name",
+                percent_off: 1.1,
+                updated_at: "2024-01-15T09:30:00Z",
+            },
+            params: { key: "value" },
+        };
+
+        server
+            .mockEndpoint()
+            .get("/billing/discounts/discount_id")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.billing.getDiscount("discount_id");
+        expect(response).toEqual({
+            data: {
+                amountOff: 1000000,
+                appliedCount: 1000000,
+                appliesTo: "base",
+                archivedAt: new Date("2024-01-15T09:30:00.000Z"),
+                createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                currency: "aed",
+                description: "description",
+                discountedToDate: [
+                    {
+                        amount: 1000000,
+                        currency: "aed",
+                    },
+                ],
+                duration: "forever",
+                durationPeriods: 1000000,
+                id: "id",
+                kind: "fixed",
+                lineKey: "line_key",
+                name: "name",
+                percentOff: 1.1,
+                updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+            },
+            params: {
+                key: "value",
+            },
+        });
+    });
+
+    test("getDiscount (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .get("/billing/discounts/discount_id")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.getDiscount("discount_id");
+        }).rejects.toThrow(Schematic.UnauthorizedError);
+    });
+
+    test("getDiscount (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .get("/billing/discounts/discount_id")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.getDiscount("discount_id");
+        }).rejects.toThrow(Schematic.ForbiddenError);
+    });
+
+    test("getDiscount (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .get("/billing/discounts/discount_id")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.getDiscount("discount_id");
+        }).rejects.toThrow(Schematic.NotFoundError);
+    });
+
+    test("getDiscount (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .get("/billing/discounts/discount_id")
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.getDiscount("discount_id");
+        }).rejects.toThrow(Schematic.InternalServerError);
+    });
+
     test("updateDiscount (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
@@ -1445,15 +1608,18 @@ describe("BillingClient", () => {
         const rawResponseBody = {
             data: {
                 amount_off: 1000000,
+                applied_count: 1000000,
                 applies_to: "base",
                 archived_at: "2024-01-15T09:30:00Z",
                 created_at: "2024-01-15T09:30:00Z",
                 currency: "aed",
                 description: "description",
+                discounted_to_date: [{ amount: 1000000, currency: "aed" }],
                 duration: "forever",
                 duration_periods: 1000000,
                 id: "id",
                 kind: "fixed",
+                line_key: "line_key",
                 name: "name",
                 percent_off: 1.1,
                 updated_at: "2024-01-15T09:30:00Z",
@@ -1479,15 +1645,23 @@ describe("BillingClient", () => {
         expect(response).toEqual({
             data: {
                 amountOff: 1000000,
+                appliedCount: 1000000,
                 appliesTo: "base",
                 archivedAt: new Date("2024-01-15T09:30:00.000Z"),
                 createdAt: new Date("2024-01-15T09:30:00.000Z"),
                 currency: "aed",
                 description: "description",
+                discountedToDate: [
+                    {
+                        amount: 1000000,
+                        currency: "aed",
+                    },
+                ],
                 duration: "forever",
                 durationPeriods: 1000000,
                 id: "id",
                 kind: "fixed",
+                lineKey: "line_key",
                 name: "name",
                 percentOff: 1.1,
                 updatedAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -1630,15 +1804,18 @@ describe("BillingClient", () => {
         const rawResponseBody = {
             data: {
                 amount_off: 1000000,
+                applied_count: 1000000,
                 applies_to: "base",
                 archived_at: "2024-01-15T09:30:00Z",
                 created_at: "2024-01-15T09:30:00Z",
                 currency: "aed",
                 description: "description",
+                discounted_to_date: [{ amount: 1000000, currency: "aed" }],
                 duration: "forever",
                 duration_periods: 1000000,
                 id: "id",
                 kind: "fixed",
+                line_key: "line_key",
                 name: "name",
                 percent_off: 1.1,
                 updated_at: "2024-01-15T09:30:00Z",
@@ -1658,15 +1835,23 @@ describe("BillingClient", () => {
         expect(response).toEqual({
             data: {
                 amountOff: 1000000,
+                appliedCount: 1000000,
                 appliesTo: "base",
                 archivedAt: new Date("2024-01-15T09:30:00.000Z"),
                 createdAt: new Date("2024-01-15T09:30:00.000Z"),
                 currency: "aed",
                 description: "description",
+                discountedToDate: [
+                    {
+                        amount: 1000000,
+                        currency: "aed",
+                    },
+                ],
                 duration: "forever",
                 durationPeriods: 1000000,
                 id: "id",
                 kind: "fixed",
+                lineKey: "line_key",
                 name: "name",
                 percentOff: 1.1,
                 updatedAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -1769,6 +1954,152 @@ describe("BillingClient", () => {
 
         await expect(async () => {
             return await client.billing.archiveDiscount("discount_id");
+        }).rejects.toThrow(Schematic.InternalServerError);
+    });
+
+    test("getDiscountUsage (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {
+            data: {
+                applications: [
+                    {
+                        applies_to: "base",
+                        company_id: "company_id",
+                        company_name: "company_name",
+                        created_at: "2024-01-15T09:30:00Z",
+                        id: "id",
+                        periods_used: 1000000,
+                        starts_at: "2024-01-15T09:30:00Z",
+                        status: "active",
+                        subscription_id: "subscription_id",
+                    },
+                ],
+                invoices: [
+                    {
+                        amount_off: 1000000,
+                        created_at: "2024-01-15T09:30:00Z",
+                        currency: "aed",
+                        invoice_id: "invoice_id",
+                    },
+                ],
+            },
+            params: { key: "value" },
+        };
+
+        server
+            .mockEndpoint()
+            .get("/billing/discounts/discount_id/usage")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.billing.getDiscountUsage("discount_id");
+        expect(response).toEqual({
+            data: {
+                applications: [
+                    {
+                        appliesTo: "base",
+                        companyId: "company_id",
+                        companyName: "company_name",
+                        createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                        id: "id",
+                        periodsUsed: 1000000,
+                        startsAt: new Date("2024-01-15T09:30:00.000Z"),
+                        status: "active",
+                        subscriptionId: "subscription_id",
+                    },
+                ],
+                invoices: [
+                    {
+                        amountOff: 1000000,
+                        createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                        currency: "aed",
+                        invoiceId: "invoice_id",
+                    },
+                ],
+            },
+            params: {
+                key: "value",
+            },
+        });
+    });
+
+    test("getDiscountUsage (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .get("/billing/discounts/discount_id/usage")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.getDiscountUsage("discount_id");
+        }).rejects.toThrow(Schematic.UnauthorizedError);
+    });
+
+    test("getDiscountUsage (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .get("/billing/discounts/discount_id/usage")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.getDiscountUsage("discount_id");
+        }).rejects.toThrow(Schematic.ForbiddenError);
+    });
+
+    test("getDiscountUsage (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .get("/billing/discounts/discount_id/usage")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.getDiscountUsage("discount_id");
+        }).rejects.toThrow(Schematic.NotFoundError);
+    });
+
+    test("getDiscountUsage (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .get("/billing/discounts/discount_id/usage")
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.getDiscountUsage("discount_id");
         }).rejects.toThrow(Schematic.InternalServerError);
     });
 
@@ -4807,7 +5138,7 @@ describe("BillingClient", () => {
                     is_default: true,
                     name: "name",
                     overdraft_limit: 1000000,
-                    payment_gating: "keep_serving",
+                    payment_gating: "default",
                     payment_method_id: "payment_method_id",
                     proration_behavior: "create_prorations",
                     provider_type: "metronome",
@@ -4850,7 +5181,7 @@ describe("BillingClient", () => {
                     isDefault: true,
                     name: "name",
                     overdraftLimit: 1000000,
-                    paymentGating: "keep_serving",
+                    paymentGating: "default",
                     paymentMethodId: "payment_method_id",
                     prorationBehavior: "create_prorations",
                     providerType: "metronome",
@@ -4953,7 +5284,7 @@ describe("BillingClient", () => {
                 is_default: true,
                 name: "name",
                 overdraft_limit: 1000000,
-                payment_gating: "keep_serving",
+                payment_gating: "default",
                 payment_method_id: "payment_method_id",
                 proration_behavior: "create_prorations",
                 provider_type: "metronome",
@@ -4991,7 +5322,7 @@ describe("BillingClient", () => {
                 isDefault: true,
                 name: "name",
                 overdraftLimit: 1000000,
-                paymentGating: "keep_serving",
+                paymentGating: "default",
                 paymentMethodId: "payment_method_id",
                 prorationBehavior: "create_prorations",
                 providerType: "metronome",
@@ -5149,7 +5480,10 @@ describe("BillingClient", () => {
                 is_default: true,
                 name: "name",
                 overdraft_limit: 1000000,
-                payment_gating: "keep_serving",
+                payment_gating: "default",
+                payment_gating_default: "default",
+                payment_gating_in_force: "default",
+                payment_gating_source: "contract",
                 payment_method_id: "payment_method_id",
                 postpaid: {
                     credits: [{ counts_toward_limit: true, credit_id: "credit_id", debt: 1.1 }],
@@ -5159,6 +5493,7 @@ describe("BillingClient", () => {
                 proration_behavior: "create_prorations",
                 provider_type: "metronome",
                 purchase_order: "purchase_order",
+                stripe_unpaid: { access_kept: true, since: "2024-01-15T09:30:00Z", subscription_status: "active" },
                 updated_at: "2024-01-15T09:30:00Z",
             },
             params: { key: "value" },
@@ -5213,7 +5548,10 @@ describe("BillingClient", () => {
                 isDefault: true,
                 name: "name",
                 overdraftLimit: 1000000,
-                paymentGating: "keep_serving",
+                paymentGating: "default",
+                paymentGatingDefault: "default",
+                paymentGatingInForce: "default",
+                paymentGatingSource: "contract",
                 paymentMethodId: "payment_method_id",
                 postpaid: {
                     credits: [
@@ -5229,6 +5567,11 @@ describe("BillingClient", () => {
                 prorationBehavior: "create_prorations",
                 providerType: "metronome",
                 purchaseOrder: "purchase_order",
+                stripeUnpaid: {
+                    accessKept: true,
+                    since: new Date("2024-01-15T09:30:00.000Z"),
+                    subscriptionStatus: "active",
+                },
                 updatedAt: new Date("2024-01-15T09:30:00.000Z"),
             },
             params: {
@@ -5442,6 +5785,7 @@ describe("BillingClient", () => {
                 default_collector: "external",
                 default_provider_type: "metronome",
                 invoice_reply_to_email: "invoice_reply_to_email",
+                schematic_billing_enabled: true,
             },
             params: { key: "value" },
         };
@@ -5454,6 +5798,7 @@ describe("BillingClient", () => {
                 defaultCollector: "external",
                 defaultProviderType: "metronome",
                 invoiceReplyToEmail: "invoice_reply_to_email",
+                schematicBillingEnabled: true,
             },
             params: {
                 key: "value",
@@ -5522,6 +5867,7 @@ describe("BillingClient", () => {
                 default_collector: "external",
                 default_provider_type: "metronome",
                 invoice_reply_to_email: "invoice_reply_to_email",
+                schematic_billing_enabled: true,
             },
             params: { key: "value" },
         };
@@ -5541,6 +5887,7 @@ describe("BillingClient", () => {
                 defaultCollector: "external",
                 defaultProviderType: "metronome",
                 invoiceReplyToEmail: "invoice_reply_to_email",
+                schematicBillingEnabled: true,
             },
             params: {
                 key: "value",
@@ -6322,6 +6669,7 @@ describe("BillingClient", () => {
                         currency: "aed",
                         effective_from: "2024-01-15T09:30:00Z",
                         id: "id",
+                        included_credits: [{ amount: 1000000, credit_name: "credit_name", reset_type: "no_reset" }],
                         kind: "allowance",
                         quantity: 1000000,
                         source_id: "source_id",
@@ -6348,7 +6696,7 @@ describe("BillingClient", () => {
                     collector: "external",
                     currency: "aed",
                     days_until_due: 1000000,
-                    payment_gating: "keep_serving",
+                    payment_gating: "default",
                     purchase_order: "purchase_order",
                 },
                 trial_end: "2024-01-15T09:30:00Z",
@@ -6395,6 +6743,13 @@ describe("BillingClient", () => {
                         currency: "aed",
                         effectiveFrom: new Date("2024-01-15T09:30:00.000Z"),
                         id: "id",
+                        includedCredits: [
+                            {
+                                amount: 1000000,
+                                creditName: "credit_name",
+                                resetType: "no_reset",
+                            },
+                        ],
                         kind: "allowance",
                         quantity: 1000000,
                         sourceId: "source_id",
@@ -6438,7 +6793,7 @@ describe("BillingClient", () => {
                     collector: "external",
                     currency: "aed",
                     daysUntilDue: 1000000,
-                    paymentGating: "keep_serving",
+                    paymentGating: "default",
                     purchaseOrder: "purchase_order",
                 },
                 trialEnd: new Date("2024-01-15T09:30:00.000Z"),
@@ -6532,26 +6887,32 @@ describe("BillingClient", () => {
         const rawRequestBody = { discount_id: "discount_id" };
         const rawResponseBody = {
             data: {
+                amount_off_per_period: 1000000,
                 applies_to: "base",
                 company_id: "company_id",
                 created_at: "2024-01-15T09:30:00Z",
+                currency: "aed",
                 discount: {
                     amount_off: 1000000,
+                    applied_count: 1000000,
                     applies_to: "base",
                     archived_at: "2024-01-15T09:30:00Z",
                     created_at: "2024-01-15T09:30:00Z",
                     currency: "aed",
                     description: "description",
+                    discounted_to_date: [{ amount: 1000000, currency: "aed" }],
                     duration: "forever",
                     duration_periods: 1000000,
                     id: "id",
                     kind: "fixed",
+                    line_key: "line_key",
                     name: "name",
                     percent_off: 1.1,
                     updated_at: "2024-01-15T09:30:00Z",
                 },
                 ended_at: "2024-01-15T09:30:00Z",
                 id: "id",
+                line_key: "line_key",
                 periods_used: 1000000,
                 starts_at: "2024-01-15T09:30:00Z",
                 status: "active",
@@ -6574,26 +6935,37 @@ describe("BillingClient", () => {
         });
         expect(response).toEqual({
             data: {
+                amountOffPerPeriod: 1000000,
                 appliesTo: "base",
                 companyId: "company_id",
                 createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                currency: "aed",
                 discount: {
                     amountOff: 1000000,
+                    appliedCount: 1000000,
                     appliesTo: "base",
                     archivedAt: new Date("2024-01-15T09:30:00.000Z"),
                     createdAt: new Date("2024-01-15T09:30:00.000Z"),
                     currency: "aed",
                     description: "description",
+                    discountedToDate: [
+                        {
+                            amount: 1000000,
+                            currency: "aed",
+                        },
+                    ],
                     duration: "forever",
                     durationPeriods: 1000000,
                     id: "id",
                     kind: "fixed",
+                    lineKey: "line_key",
                     name: "name",
                     percentOff: 1.1,
                     updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                 },
                 endedAt: new Date("2024-01-15T09:30:00.000Z"),
                 id: "id",
+                lineKey: "line_key",
                 periodsUsed: 1000000,
                 startsAt: new Date("2024-01-15T09:30:00.000Z"),
                 status: "active",
@@ -6947,6 +7319,131 @@ describe("BillingClient", () => {
 
         await expect(async () => {
             return await client.billing.moveToDefaultPlan("company_id");
+        }).rejects.toThrow(Schematic.InternalServerError);
+    });
+
+    test("moveStripeToDefaultPlan (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {
+            data: { company_id: "company_id", plan_id: "plan_id", voided_invoices: ["voided_invoices"] },
+            params: { key: "value" },
+        };
+
+        server
+            .mockEndpoint()
+            .post("/companies/company_id/stripe-subscription/move-to-default-plan")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.billing.moveStripeToDefaultPlan("company_id");
+        expect(response).toEqual({
+            data: {
+                companyId: "company_id",
+                planId: "plan_id",
+                voidedInvoices: ["voided_invoices"],
+            },
+            params: {
+                key: "value",
+            },
+        });
+    });
+
+    test("moveStripeToDefaultPlan (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/companies/company_id/stripe-subscription/move-to-default-plan")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.moveStripeToDefaultPlan("company_id");
+        }).rejects.toThrow(Schematic.BadRequestError);
+    });
+
+    test("moveStripeToDefaultPlan (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/companies/company_id/stripe-subscription/move-to-default-plan")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.moveStripeToDefaultPlan("company_id");
+        }).rejects.toThrow(Schematic.UnauthorizedError);
+    });
+
+    test("moveStripeToDefaultPlan (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/companies/company_id/stripe-subscription/move-to-default-plan")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.moveStripeToDefaultPlan("company_id");
+        }).rejects.toThrow(Schematic.ForbiddenError);
+    });
+
+    test("moveStripeToDefaultPlan (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/companies/company_id/stripe-subscription/move-to-default-plan")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.moveStripeToDefaultPlan("company_id");
+        }).rejects.toThrow(Schematic.NotFoundError);
+    });
+
+    test("moveStripeToDefaultPlan (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/companies/company_id/stripe-subscription/move-to-default-plan")
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.moveStripeToDefaultPlan("company_id");
         }).rejects.toThrow(Schematic.InternalServerError);
     });
 
@@ -8062,7 +8559,7 @@ describe("BillingClient", () => {
                     collector: "external",
                     currency: "aed",
                     days_until_due: 1000000,
-                    payment_gating: "keep_serving",
+                    payment_gating: "default",
                     purchase_order: "purchase_order",
                 },
                 total: 1000000,
@@ -8138,7 +8635,7 @@ describe("BillingClient", () => {
                     collector: "external",
                     currency: "aed",
                     daysUntilDue: 1000000,
-                    paymentGating: "keep_serving",
+                    paymentGating: "default",
                     purchaseOrder: "purchase_order",
                 },
                 total: 1000000,
@@ -8268,7 +8765,7 @@ describe("BillingClient", () => {
                     collector: "external",
                     currency: "aed",
                     days_until_due: 1000000,
-                    payment_gating: "keep_serving",
+                    payment_gating: "default",
                     purchase_order: "purchase_order",
                 },
                 total: 1000000,
@@ -8344,7 +8841,7 @@ describe("BillingClient", () => {
                     collector: "external",
                     currency: "aed",
                     daysUntilDue: 1000000,
-                    paymentGating: "keep_serving",
+                    paymentGating: "default",
                     purchaseOrder: "purchase_order",
                 },
                 total: 1000000,
@@ -8493,7 +8990,7 @@ describe("BillingClient", () => {
                     collector: "external",
                     currency: "aed",
                     days_until_due: 1000000,
-                    payment_gating: "keep_serving",
+                    payment_gating: "default",
                     purchase_order: "purchase_order",
                 },
                 total: 1000000,
@@ -8569,7 +9066,7 @@ describe("BillingClient", () => {
                     collector: "external",
                     currency: "aed",
                     daysUntilDue: 1000000,
-                    paymentGating: "keep_serving",
+                    paymentGating: "default",
                     purchaseOrder: "purchase_order",
                 },
                 total: 1000000,
@@ -8718,7 +9215,7 @@ describe("BillingClient", () => {
                     collector: "external",
                     currency: "aed",
                     days_until_due: 1000000,
-                    payment_gating: "keep_serving",
+                    payment_gating: "default",
                     purchase_order: "purchase_order",
                 },
                 total: 1000000,
@@ -8794,7 +9291,7 @@ describe("BillingClient", () => {
                     collector: "external",
                     currency: "aed",
                     daysUntilDue: 1000000,
-                    paymentGating: "keep_serving",
+                    paymentGating: "default",
                     purchaseOrder: "purchase_order",
                 },
                 total: 1000000,
@@ -8943,7 +9440,7 @@ describe("BillingClient", () => {
                     collector: "external",
                     currency: "aed",
                     days_until_due: 1000000,
-                    payment_gating: "keep_serving",
+                    payment_gating: "default",
                     purchase_order: "purchase_order",
                 },
                 total: 1000000,
@@ -9019,7 +9516,7 @@ describe("BillingClient", () => {
                     collector: "external",
                     currency: "aed",
                     daysUntilDue: 1000000,
-                    paymentGating: "keep_serving",
+                    paymentGating: "default",
                     purchaseOrder: "purchase_order",
                 },
                 total: 1000000,
@@ -9168,7 +9665,7 @@ describe("BillingClient", () => {
                     collector: "external",
                     currency: "aed",
                     days_until_due: 1000000,
-                    payment_gating: "keep_serving",
+                    payment_gating: "default",
                     purchase_order: "purchase_order",
                 },
                 total: 1000000,
@@ -9247,7 +9744,7 @@ describe("BillingClient", () => {
                     collector: "external",
                     currency: "aed",
                     daysUntilDue: 1000000,
-                    paymentGating: "keep_serving",
+                    paymentGating: "default",
                     purchaseOrder: "purchase_order",
                 },
                 total: 1000000,
@@ -9411,7 +9908,7 @@ describe("BillingClient", () => {
                     collector: "external",
                     currency: "aed",
                     days_until_due: 1000000,
-                    payment_gating: "keep_serving",
+                    payment_gating: "default",
                     purchase_order: "purchase_order",
                 },
                 total: 1000000,
@@ -9487,7 +9984,7 @@ describe("BillingClient", () => {
                     collector: "external",
                     currency: "aed",
                     daysUntilDue: 1000000,
-                    paymentGating: "keep_serving",
+                    paymentGating: "default",
                     purchaseOrder: "purchase_order",
                 },
                 total: 1000000,
