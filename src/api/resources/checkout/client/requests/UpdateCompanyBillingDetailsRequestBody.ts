@@ -14,6 +14,8 @@ import type * as Schematic from "../../../../index";
 export interface UpdateCompanyBillingDetailsRequestBody {
     address?: Schematic.CustomerBillingAddress;
     email?: string;
+    /** The legal entity a Schematic invoice is addressed to, in place of the company name. A blank one clears it. Stripe does not receive it. */
+    legalName?: string;
     phone?: string;
     taxId?: Schematic.TaxIdInput;
     values: Schematic.CheckoutFieldValue[];

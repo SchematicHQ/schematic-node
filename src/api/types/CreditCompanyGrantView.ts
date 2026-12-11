@@ -10,6 +10,7 @@ export interface CreditCompanyGrantView {
     companyLicenseId?: string;
     companyName: string;
     createdAt: Date;
+    creditBundleName?: string;
     creditDescription: string;
     creditIcon?: string;
     creditName: string;

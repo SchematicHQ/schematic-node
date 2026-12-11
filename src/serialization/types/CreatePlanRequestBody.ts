@@ -3,6 +3,7 @@
 import type * as Schematic from "../../api/index";
 import * as core from "../../core";
 import type * as serializers from "../index";
+import { BillingProviderType } from "./BillingProviderType";
 import { PlanIcon } from "./PlanIcon";
 import { PlanType } from "./PlanType";
 
@@ -10,6 +11,7 @@ export const CreatePlanRequestBody: core.serialization.ObjectSchema<
     serializers.CreatePlanRequestBody.Raw,
     Schematic.CreatePlanRequestBody
 > = core.serialization.object({
+    billingProvider: core.serialization.property("billing_provider", BillingProviderType.optional()),
     description: core.serialization.string().optional(),
     icon: PlanIcon.optional(),
     name: core.serialization.string(),
@@ -18,6 +20,7 @@ export const CreatePlanRequestBody: core.serialization.ObjectSchema<
 
 export declare namespace CreatePlanRequestBody {
     export interface Raw {
+        billing_provider?: BillingProviderType.Raw | null;
         description?: string | null;
         icon?: PlanIcon.Raw | null;
         name: string;

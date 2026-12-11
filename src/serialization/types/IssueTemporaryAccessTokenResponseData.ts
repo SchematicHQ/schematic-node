@@ -17,6 +17,10 @@ export const IssueTemporaryAccessTokenResponseData: core.serialization.ObjectSch
     id: core.serialization.string(),
     issuerType: core.serialization.property("issuer_type", TemporaryAccessTokenIssuerType),
     resourceType: core.serialization.property("resource_type", TemporaryAccessTokenResourceType),
+    scopes: core.serialization.record(
+        core.serialization.string(),
+        core.serialization.record(core.serialization.string(), core.serialization.string()),
+    ),
     token: core.serialization.string(),
     updatedAt: core.serialization.property("updated_at", core.serialization.date()),
     userId: core.serialization.property("user_id", core.serialization.string().optional()),
@@ -31,6 +35,7 @@ export declare namespace IssueTemporaryAccessTokenResponseData {
         id: string;
         issuer_type: TemporaryAccessTokenIssuerType.Raw;
         resource_type: TemporaryAccessTokenResourceType.Raw;
+        scopes: Record<string, Record<string, string>>;
         token: string;
         updated_at: string;
         user_id?: string | null;

@@ -58,6 +58,8 @@ export interface BillingPlanCreditGrantResponseData {
     postpaidRatePerUnit?: number;
     /** Decimal form of postpaid_rate_per_unit, for rates finer than one minor unit. */
     postpaidRatePerUnitDecimal?: string;
+    /** Whether companies on this plan may turn billing in arrears off for this credit, which stops their usage at a zero balance. An admin can also turn it off or back on for one company, and the company can change it again. */
+    postpaidUserControlled: boolean;
     /** The Stripe price a billed grant bills through. Minted when the plan version is published. */
     price?: Schematic.BillingPriceResponseData;
     /** Tier table pricing the credits, cheapest bound first. Empty unless billing_mode is billed and the credits are priced on tiers. */

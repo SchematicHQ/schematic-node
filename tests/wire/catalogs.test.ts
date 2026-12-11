@@ -840,6 +840,7 @@ describe("CatalogsClient", () => {
                         ],
                     },
                 ],
+                billing_provider: "metronome",
                 custom_credit_amounts: [
                     {
                         credit_id: "credit_id",
@@ -1157,6 +1158,7 @@ describe("CatalogsClient", () => {
                         ],
                     },
                 ],
+                billingProvider: "metronome",
                 customCreditAmounts: [
                     {
                         creditId: "credit_id",

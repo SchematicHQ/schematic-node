@@ -8,6 +8,8 @@ export interface PlanGroupPlanDetailResponseData {
     availablePeriods: Schematic.PlanPriceCadence[];
     billingLinkedResource?: Schematic.BillingLinkedResourceResponseData;
     billingProduct?: Schematic.BillingProductDetailResponseData;
+    /** Who bills the plan in this environment: the provider chosen for it here, or else the provider of its prices. Null when the plan has neither in this environment, so its first prices go to the environment's default provider. */
+    billingProvider?: Schematic.BillingProviderType;
     billingStrategy: Schematic.BillingStrategy;
     catalogs?: Schematic.PlanCatalogMembershipResponseData[];
     chargeType: Schematic.ChargeType;

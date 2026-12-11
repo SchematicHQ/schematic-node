@@ -2245,6 +2245,7 @@ describe("IntegrationsapiClient", () => {
                     credit_name: "credit_name",
                     id: "id",
                     rate_plan_id: "rate_plan_id",
+                    rate_plan_name: "rate_plan_name",
                     updated_at: "2024-01-15T09:30:00Z",
                 },
             ],
@@ -2275,6 +2276,7 @@ describe("IntegrationsapiClient", () => {
                     creditName: "credit_name",
                     id: "id",
                     ratePlanId: "rate_plan_id",
+                    ratePlanName: "rate_plan_name",
                     updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                 },
             ],
@@ -2395,6 +2397,7 @@ describe("IntegrationsapiClient", () => {
                 credit_name: "credit_name",
                 id: "id",
                 rate_plan_id: "rate_plan_id",
+                rate_plan_name: "rate_plan_name",
                 updated_at: "2024-01-15T09:30:00Z",
             },
             params: { key: "value" },
@@ -2424,6 +2427,7 @@ describe("IntegrationsapiClient", () => {
                 creditName: "credit_name",
                 id: "id",
                 ratePlanId: "rate_plan_id",
+                ratePlanName: "rate_plan_name",
                 updatedAt: new Date("2024-01-15T09:30:00.000Z"),
             },
             params: {
@@ -2672,7 +2676,12 @@ describe("IntegrationsapiClient", () => {
         const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
 
         const rawResponseBody = {
-            data: { checked_at: "2024-01-15T09:30:00Z", healthy: true, message: "message" },
+            data: {
+                callouts: { last_received_at: "2024-01-15T09:30:00Z", stale: true },
+                checked_at: "2024-01-15T09:30:00Z",
+                healthy: true,
+                message: "message",
+            },
             params: { key: "value" },
         };
 
@@ -2687,6 +2696,10 @@ describe("IntegrationsapiClient", () => {
         const response = await client.integrationsapi.getZuoraConnectionHealth();
         expect(response).toEqual({
             data: {
+                callouts: {
+                    lastReceivedAt: new Date("2024-01-15T09:30:00.000Z"),
+                    stale: true,
+                },
                 checkedAt: new Date("2024-01-15T09:30:00.000Z"),
                 healthy: true,
                 message: "message",

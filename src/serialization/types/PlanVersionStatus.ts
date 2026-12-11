@@ -7,8 +7,8 @@ import type * as serializers from "../index";
 export const PlanVersionStatus: core.serialization.Schema<
     serializers.PlanVersionStatus.Raw,
     Schematic.PlanVersionStatus
-> = core.serialization.enum_(["published", "draft", "archived"]);
+> = core.serialization.enum_(["published", "draft", "archived", "scheduled"]);
 
 export declare namespace PlanVersionStatus {
-    export type Raw = "published" | "draft" | "archived";
+    export type Raw = "published" | "draft" | "archived" | "scheduled";
 }

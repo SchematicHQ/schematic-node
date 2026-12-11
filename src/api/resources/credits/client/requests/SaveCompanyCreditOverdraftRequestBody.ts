@@ -12,6 +12,8 @@ export interface SaveCompanyCreditOverdraftRequestBody {
     companyId: string;
     /** The credit the limit applies to. */
     creditId: string;
-    /** The most the company's balance may go below zero, in credits. Caps the plan's default and any limit the company sets itself; it never raises them. */
+    /** The most the company's balance may go below zero, in credits. Caps the plan's default and any limit the company sets itself; it never raises them. Omit to leave the admin limit as it is. */
     overdraftLimit?: number;
+    /** Whether the company is billed in arrears for this credit. False stops usage at a zero balance; charges already accrued still invoice. Turning it off needs the plan's credit grant to allow it; turning it back on is always allowed. Omit to leave it as it is. */
+    postpaidEnabled?: boolean;
 }

@@ -36,6 +36,8 @@ export interface FeatureUsageResponseData {
     feature?: Schematic.FeatureInPlanResponseData;
     /** Whether a valid allocation exists */
     hasValidAllocation?: boolean;
+    /** The parent company the entitlement comes from, when the company holds none of its own for the feature. Null otherwise. */
+    inheritedFromCompanyId?: string;
     /** Whether this is an unlimited allocation */
     isUnlimited?: boolean;
     /** The time at which the metric will reset. */

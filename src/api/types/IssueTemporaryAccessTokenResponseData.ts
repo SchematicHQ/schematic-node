@@ -10,6 +10,8 @@ export interface IssueTemporaryAccessTokenResponseData {
     id: string;
     issuerType: Schematic.TemporaryAccessTokenIssuerType;
     resourceType: Schematic.TemporaryAccessTokenResourceType;
+    /** The scopes that limit what the token can reach, as named in the request's scopes. */
+    scopes: Record<string, Record<string, string>>;
     token: string;
     updatedAt: Date;
     /** The user the token was issued for, when the request named one in user_lookup. */

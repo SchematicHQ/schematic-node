@@ -496,6 +496,7 @@ describe("PlanmigrationsClient", () => {
                     started_at: "2024-01-15T09:30:00Z",
                     status: "cancelled",
                     strategy: "end_of_billing_period",
+                    term: "current_term",
                     total_companies: 1000000,
                     updated_at: "2024-01-15T09:30:00Z",
                 },
@@ -548,6 +549,7 @@ describe("PlanmigrationsClient", () => {
                     startedAt: new Date("2024-01-15T09:30:00.000Z"),
                     status: "cancelled",
                     strategy: "end_of_billing_period",
+                    term: "current_term",
                     totalCompanies: 1000000,
                     updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                 },
@@ -688,6 +690,7 @@ describe("PlanmigrationsClient", () => {
                 started_at: "2024-01-15T09:30:00Z",
                 status: "cancelled",
                 strategy: "end_of_billing_period",
+                term: "current_term",
                 total_companies: 1000000,
                 updated_at: "2024-01-15T09:30:00Z",
             },
@@ -730,6 +733,7 @@ describe("PlanmigrationsClient", () => {
                 startedAt: new Date("2024-01-15T09:30:00.000Z"),
                 status: "cancelled",
                 strategy: "end_of_billing_period",
+                term: "current_term",
                 totalCompanies: 1000000,
                 updatedAt: new Date("2024-01-15T09:30:00.000Z"),
             },
@@ -914,6 +918,7 @@ describe("PlanmigrationsClient", () => {
                 started_at: "2024-01-15T09:30:00Z",
                 status: "cancelled",
                 strategy: "end_of_billing_period",
+                term: "current_term",
                 total_companies: 1000000,
                 updated_at: "2024-01-15T09:30:00Z",
             },
@@ -950,6 +955,7 @@ describe("PlanmigrationsClient", () => {
                 startedAt: new Date("2024-01-15T09:30:00.000Z"),
                 status: "cancelled",
                 strategy: "end_of_billing_period",
+                term: "current_term",
                 totalCompanies: 1000000,
                 updatedAt: new Date("2024-01-15T09:30:00.000Z"),
             },
@@ -1060,6 +1066,7 @@ describe("PlanmigrationsClient", () => {
                 started_at: "2024-01-15T09:30:00Z",
                 status: "cancelled",
                 strategy: "end_of_billing_period",
+                term: "current_term",
                 total_companies: 1000000,
                 updated_at: "2024-01-15T09:30:00Z",
             },
@@ -1096,6 +1103,7 @@ describe("PlanmigrationsClient", () => {
                 startedAt: new Date("2024-01-15T09:30:00.000Z"),
                 status: "cancelled",
                 strategy: "end_of_billing_period",
+                term: "current_term",
                 totalCompanies: 1000000,
                 updatedAt: new Date("2024-01-15T09:30:00.000Z"),
             },
@@ -1225,6 +1233,7 @@ describe("PlanmigrationsClient", () => {
                 started_at: "2024-01-15T09:30:00Z",
                 status: "cancelled",
                 strategy: "end_of_billing_period",
+                term: "current_term",
                 total_companies: 1000000,
                 updated_at: "2024-01-15T09:30:00Z",
             },
@@ -1262,6 +1271,7 @@ describe("PlanmigrationsClient", () => {
                 startedAt: new Date("2024-01-15T09:30:00.000Z"),
                 status: "cancelled",
                 strategy: "end_of_billing_period",
+                term: "current_term",
                 totalCompanies: 1000000,
                 updatedAt: new Date("2024-01-15T09:30:00.000Z"),
             },
@@ -1371,6 +1381,173 @@ describe("PlanmigrationsClient", () => {
         }).rejects.toThrow(Schematic.InternalServerError);
     });
 
+    test("reopenNextTerm (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {
+            data: {
+                completed_at: "2024-01-15T09:30:00Z",
+                completed_companies: 1000000,
+                created_at: "2024-01-15T09:30:00Z",
+                error: "error",
+                failed_companies: 1000000,
+                feature_id: "feature_id",
+                feature_plan_rollout_id: "feature_plan_rollout_id",
+                id: "id",
+                next_due_at: "2024-01-15T09:30:00Z",
+                plan_id: "plan_id",
+                plan_version_id_from: "plan_version_id_from",
+                plan_version_id_to: "plan_version_id_to",
+                plan_version_ids_from: ["plan_version_ids_from"],
+                proration_behavior: "always_invoice",
+                scheduled_at: "2024-01-15T09:30:00Z",
+                skipped_companies: 1000000,
+                started_at: "2024-01-15T09:30:00Z",
+                status: "cancelled",
+                strategy: "end_of_billing_period",
+                term: "current_term",
+                total_companies: 1000000,
+                updated_at: "2024-01-15T09:30:00Z",
+            },
+            params: { key: "value" },
+        };
+
+        server
+            .mockEndpoint()
+            .post("/plan-version-migrations/plan_version_migration_id/reopen-next-term")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.planmigrations.reopenNextTerm("plan_version_migration_id");
+        expect(response).toEqual({
+            data: {
+                completedAt: new Date("2024-01-15T09:30:00.000Z"),
+                completedCompanies: 1000000,
+                createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                error: "error",
+                failedCompanies: 1000000,
+                featureId: "feature_id",
+                featurePlanRolloutId: "feature_plan_rollout_id",
+                id: "id",
+                nextDueAt: new Date("2024-01-15T09:30:00.000Z"),
+                planId: "plan_id",
+                planVersionIdFrom: "plan_version_id_from",
+                planVersionIdTo: "plan_version_id_to",
+                planVersionIdsFrom: ["plan_version_ids_from"],
+                prorationBehavior: "always_invoice",
+                scheduledAt: new Date("2024-01-15T09:30:00.000Z"),
+                skippedCompanies: 1000000,
+                startedAt: new Date("2024-01-15T09:30:00.000Z"),
+                status: "cancelled",
+                strategy: "end_of_billing_period",
+                term: "current_term",
+                totalCompanies: 1000000,
+                updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+            },
+            params: {
+                key: "value",
+            },
+        });
+    });
+
+    test("reopenNextTerm (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/plan-version-migrations/plan_version_migration_id/reopen-next-term")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.planmigrations.reopenNextTerm("plan_version_migration_id");
+        }).rejects.toThrow(Schematic.BadRequestError);
+    });
+
+    test("reopenNextTerm (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/plan-version-migrations/plan_version_migration_id/reopen-next-term")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.planmigrations.reopenNextTerm("plan_version_migration_id");
+        }).rejects.toThrow(Schematic.UnauthorizedError);
+    });
+
+    test("reopenNextTerm (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/plan-version-migrations/plan_version_migration_id/reopen-next-term")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.planmigrations.reopenNextTerm("plan_version_migration_id");
+        }).rejects.toThrow(Schematic.ForbiddenError);
+    });
+
+    test("reopenNextTerm (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/plan-version-migrations/plan_version_migration_id/reopen-next-term")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.planmigrations.reopenNextTerm("plan_version_migration_id");
+        }).rejects.toThrow(Schematic.NotFoundError);
+    });
+
+    test("reopenNextTerm (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/plan-version-migrations/plan_version_migration_id/reopen-next-term")
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.planmigrations.reopenNextTerm("plan_version_migration_id");
+        }).rejects.toThrow(Schematic.InternalServerError);
+    });
+
     test("retryMigration (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
@@ -1396,6 +1573,7 @@ describe("PlanmigrationsClient", () => {
                 started_at: "2024-01-15T09:30:00Z",
                 status: "cancelled",
                 strategy: "end_of_billing_period",
+                term: "current_term",
                 total_companies: 1000000,
                 updated_at: "2024-01-15T09:30:00Z",
             },
@@ -1435,6 +1613,7 @@ describe("PlanmigrationsClient", () => {
                 startedAt: new Date("2024-01-15T09:30:00.000Z"),
                 status: "cancelled",
                 strategy: "end_of_billing_period",
+                term: "current_term",
                 totalCompanies: 1000000,
                 updatedAt: new Date("2024-01-15T09:30:00.000Z"),
             },
@@ -1551,6 +1730,173 @@ describe("PlanmigrationsClient", () => {
             return await client.planmigrations.retryMigration("plan_version_migration_id", {
                 errorCodes: ["ambiguous_subscription_item", "ambiguous_subscription_item"],
             });
+        }).rejects.toThrow(Schematic.InternalServerError);
+    });
+
+    test("retryNextTerm (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {
+            data: {
+                completed_at: "2024-01-15T09:30:00Z",
+                completed_companies: 1000000,
+                created_at: "2024-01-15T09:30:00Z",
+                error: "error",
+                failed_companies: 1000000,
+                feature_id: "feature_id",
+                feature_plan_rollout_id: "feature_plan_rollout_id",
+                id: "id",
+                next_due_at: "2024-01-15T09:30:00Z",
+                plan_id: "plan_id",
+                plan_version_id_from: "plan_version_id_from",
+                plan_version_id_to: "plan_version_id_to",
+                plan_version_ids_from: ["plan_version_ids_from"],
+                proration_behavior: "always_invoice",
+                scheduled_at: "2024-01-15T09:30:00Z",
+                skipped_companies: 1000000,
+                started_at: "2024-01-15T09:30:00Z",
+                status: "cancelled",
+                strategy: "end_of_billing_period",
+                term: "current_term",
+                total_companies: 1000000,
+                updated_at: "2024-01-15T09:30:00Z",
+            },
+            params: { key: "value" },
+        };
+
+        server
+            .mockEndpoint()
+            .post("/plan-version-migrations/plan_version_migration_id/retry-next-term")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.planmigrations.retryNextTerm("plan_version_migration_id");
+        expect(response).toEqual({
+            data: {
+                completedAt: new Date("2024-01-15T09:30:00.000Z"),
+                completedCompanies: 1000000,
+                createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                error: "error",
+                failedCompanies: 1000000,
+                featureId: "feature_id",
+                featurePlanRolloutId: "feature_plan_rollout_id",
+                id: "id",
+                nextDueAt: new Date("2024-01-15T09:30:00.000Z"),
+                planId: "plan_id",
+                planVersionIdFrom: "plan_version_id_from",
+                planVersionIdTo: "plan_version_id_to",
+                planVersionIdsFrom: ["plan_version_ids_from"],
+                prorationBehavior: "always_invoice",
+                scheduledAt: new Date("2024-01-15T09:30:00.000Z"),
+                skippedCompanies: 1000000,
+                startedAt: new Date("2024-01-15T09:30:00.000Z"),
+                status: "cancelled",
+                strategy: "end_of_billing_period",
+                term: "current_term",
+                totalCompanies: 1000000,
+                updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+            },
+            params: {
+                key: "value",
+            },
+        });
+    });
+
+    test("retryNextTerm (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/plan-version-migrations/plan_version_migration_id/retry-next-term")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.planmigrations.retryNextTerm("plan_version_migration_id");
+        }).rejects.toThrow(Schematic.BadRequestError);
+    });
+
+    test("retryNextTerm (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/plan-version-migrations/plan_version_migration_id/retry-next-term")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.planmigrations.retryNextTerm("plan_version_migration_id");
+        }).rejects.toThrow(Schematic.UnauthorizedError);
+    });
+
+    test("retryNextTerm (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/plan-version-migrations/plan_version_migration_id/retry-next-term")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.planmigrations.retryNextTerm("plan_version_migration_id");
+        }).rejects.toThrow(Schematic.ForbiddenError);
+    });
+
+    test("retryNextTerm (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/plan-version-migrations/plan_version_migration_id/retry-next-term")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.planmigrations.retryNextTerm("plan_version_migration_id");
+        }).rejects.toThrow(Schematic.NotFoundError);
+    });
+
+    test("retryNextTerm (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/plan-version-migrations/plan_version_migration_id/retry-next-term")
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.planmigrations.retryNextTerm("plan_version_migration_id");
         }).rejects.toThrow(Schematic.InternalServerError);
     });
 

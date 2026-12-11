@@ -34,6 +34,7 @@ describe("CheckoutClient", () => {
                 customer_external_id: "customer_external_id",
                 default_payment_method_id: "default_payment_method_id",
                 expired_at: "2024-01-15T09:30:00Z",
+                held_until: "2024-01-15T09:30:00Z",
                 id: "id",
                 interval: "interval",
                 invoice_id: "invoice_id",
@@ -42,6 +43,7 @@ describe("CheckoutClient", () => {
                 pause_behavior: "keep_as_draft",
                 pause_resumes_at: 1000000,
                 paused_at: "2024-01-15T09:30:00Z",
+                payment_failure: { invoice_url: "invoice_url", message: "message" },
                 period_end: 1000000,
                 period_start: 1000000,
                 provider_type: "metronome",
@@ -119,6 +121,7 @@ describe("CheckoutClient", () => {
                 customerExternalId: "customer_external_id",
                 defaultPaymentMethodId: "default_payment_method_id",
                 expiredAt: new Date("2024-01-15T09:30:00.000Z"),
+                heldUntil: new Date("2024-01-15T09:30:00.000Z"),
                 id: "id",
                 interval: "interval",
                 invoiceId: "invoice_id",
@@ -129,6 +132,10 @@ describe("CheckoutClient", () => {
                 pauseBehavior: "keep_as_draft",
                 pauseResumesAt: 1000000,
                 pausedAt: new Date("2024-01-15T09:30:00.000Z"),
+                paymentFailure: {
+                    invoiceUrl: "invoice_url",
+                    message: "message",
+                },
                 periodEnd: 1000000,
                 periodStart: 1000000,
                 providerType: "metronome",
@@ -886,6 +893,7 @@ describe("CheckoutClient", () => {
                         subscription_count: 1000000,
                         updated_at: "2024-01-15T09:30:00Z",
                     },
+                    billing_provider: "metronome",
                     billing_strategy: "schematic_managed",
                     catalogs: [{ id: "id", name: "name" }],
                     charge_type: "free",
@@ -1032,6 +1040,7 @@ describe("CheckoutClient", () => {
                             plan_id: "plan_id",
                             plan_name: "plan_name",
                             postpaid_enabled: true,
+                            postpaid_user_controlled: true,
                             price_tiers: [{ from: 1000000 }],
                             rollover_percentage: 1000000,
                             scaling: "fixed",
@@ -1130,6 +1139,7 @@ describe("CheckoutClient", () => {
                                     billing_credit_can_buy_bundles: true,
                                     billing_credit_overdraft_user_controlled: true,
                                     billing_credit_postpaid_enabled: true,
+                                    billing_credit_postpaid_user_controlled: true,
                                     billing_mode: "granted",
                                     company_credit_amount: 1000000,
                                     created_at: "2024-01-15T09:30:00Z",
@@ -1280,6 +1290,8 @@ describe("CheckoutClient", () => {
                     custom_plan_billings: [
                         {
                             activation_strategy: "on_payment",
+                            awaiting_start: true,
+                            collection_method: "charge_automatically",
                             company_id: "company_id",
                             created_at: "2024-01-15T09:30:00Z",
                             days_until_due: 1000000,
@@ -1297,6 +1309,43 @@ describe("CheckoutClient", () => {
                             send_invoice: true,
                             status: "active",
                             updated_at: "2024-01-15T09:30:00Z",
+                        },
+                    ],
+                    custom_plan_rules: [
+                        {
+                            account_id: "account_id",
+                            condition_groups: [
+                                {
+                                    conditions: [
+                                        {
+                                            account_id: "account_id",
+                                            condition_type: "base_plan",
+                                            environment_id: "environment_id",
+                                            id: "id",
+                                            operator: "eq",
+                                            resource_ids: ["resource_ids"],
+                                            trait_value: "trait_value",
+                                        },
+                                    ],
+                                },
+                            ],
+                            conditions: [
+                                {
+                                    account_id: "account_id",
+                                    condition_type: "base_plan",
+                                    environment_id: "environment_id",
+                                    id: "id",
+                                    operator: "eq",
+                                    resource_ids: ["resource_ids"],
+                                    trait_value: "trait_value",
+                                },
+                            ],
+                            environment_id: "environment_id",
+                            id: "id",
+                            name: "name",
+                            priority: 1000000,
+                            rule_type: "company_override",
+                            value: true,
                         },
                     ],
                     default_payment_method: {
@@ -1322,6 +1371,43 @@ describe("CheckoutClient", () => {
                     ],
                     environment_id: "environment_id",
                     id: "id",
+                    inherited_rules: [
+                        {
+                            account_id: "account_id",
+                            condition_groups: [
+                                {
+                                    conditions: [
+                                        {
+                                            account_id: "account_id",
+                                            condition_type: "base_plan",
+                                            environment_id: "environment_id",
+                                            id: "id",
+                                            operator: "eq",
+                                            resource_ids: ["resource_ids"],
+                                            trait_value: "trait_value",
+                                        },
+                                    ],
+                                },
+                            ],
+                            conditions: [
+                                {
+                                    account_id: "account_id",
+                                    condition_type: "base_plan",
+                                    environment_id: "environment_id",
+                                    id: "id",
+                                    operator: "eq",
+                                    resource_ids: ["resource_ids"],
+                                    trait_value: "trait_value",
+                                },
+                            ],
+                            environment_id: "environment_id",
+                            id: "id",
+                            name: "name",
+                            priority: 1000000,
+                            rule_type: "company_override",
+                            value: true,
+                        },
+                    ],
                     keys: [
                         {
                             created_at: "2024-01-15T09:30:00Z",
@@ -1352,6 +1438,12 @@ describe("CheckoutClient", () => {
                         },
                     ],
                     name: "name",
+                    next_term_failure: {
+                        migration_id: "migration_id",
+                        plan_id: "plan_id",
+                        started: true,
+                        to_plan_version_id: "to_plan_version_id",
+                    },
                     parent: { id: "id", keys: { key: "value" }, name: "name" },
                     payment_methods: [
                         {
@@ -1368,6 +1460,7 @@ describe("CheckoutClient", () => {
                     pending_migration: {
                         migration_id: "migration_id",
                         strategy: "end_of_billing_period",
+                        term: "current_term",
                         to_plan_id: "to_plan_id",
                         to_plan_name: "to_plan_name",
                         to_plan_version_id: "to_plan_version_id",
@@ -1381,6 +1474,7 @@ describe("CheckoutClient", () => {
                                 billing_credit_can_buy_bundles: true,
                                 billing_credit_overdraft_user_controlled: true,
                                 billing_credit_postpaid_enabled: true,
+                                billing_credit_postpaid_user_controlled: true,
                                 billing_mode: "granted",
                                 company_credit_amount: 1000000,
                                 created_at: "2024-01-15T09:30:00Z",
@@ -1526,6 +1620,7 @@ describe("CheckoutClient", () => {
                         subscription_count: 1000000,
                         updated_at: "2024-01-15T09:30:00Z",
                     },
+                    billing_provider: "metronome",
                     billing_strategy: "schematic_managed",
                     catalogs: [{ id: "id", name: "name" }],
                     charge_type: "free",
@@ -1672,6 +1767,7 @@ describe("CheckoutClient", () => {
                             plan_id: "plan_id",
                             plan_name: "plan_name",
                             postpaid_enabled: true,
+                            postpaid_user_controlled: true,
                             price_tiers: [{ from: 1000000 }],
                             rollover_percentage: 1000000,
                             scaling: "fixed",
@@ -2029,6 +2125,7 @@ describe("CheckoutClient", () => {
                         subscriptionCount: 1000000,
                         updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                     },
+                    billingProvider: "metronome",
                     billingStrategy: "schematic_managed",
                     catalogs: [
                         {
@@ -2213,6 +2310,7 @@ describe("CheckoutClient", () => {
                             planId: "plan_id",
                             planName: "plan_name",
                             postpaidEnabled: true,
+                            postpaidUserControlled: true,
                             priceTiers: [
                                 {
                                     from: 1000000,
@@ -2330,6 +2428,7 @@ describe("CheckoutClient", () => {
                                     billingCreditCanBuyBundles: true,
                                     billingCreditOverdraftUserControlled: true,
                                     billingCreditPostpaidEnabled: true,
+                                    billingCreditPostpaidUserControlled: true,
                                     billingMode: "granted",
                                     companyCreditAmount: 1000000,
                                     createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -2482,6 +2581,8 @@ describe("CheckoutClient", () => {
                     customPlanBillings: [
                         {
                             activationStrategy: "on_payment",
+                            awaitingStart: true,
+                            collectionMethod: "charge_automatically",
                             companyId: "company_id",
                             createdAt: new Date("2024-01-15T09:30:00.000Z"),
                             daysUntilDue: 1000000,
@@ -2499,6 +2600,43 @@ describe("CheckoutClient", () => {
                             sendInvoice: true,
                             status: "active",
                             updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                        },
+                    ],
+                    customPlanRules: [
+                        {
+                            accountId: "account_id",
+                            conditionGroups: [
+                                {
+                                    conditions: [
+                                        {
+                                            accountId: "account_id",
+                                            conditionType: "base_plan",
+                                            environmentId: "environment_id",
+                                            id: "id",
+                                            operator: "eq",
+                                            resourceIds: ["resource_ids"],
+                                            traitValue: "trait_value",
+                                        },
+                                    ],
+                                },
+                            ],
+                            conditions: [
+                                {
+                                    accountId: "account_id",
+                                    conditionType: "base_plan",
+                                    environmentId: "environment_id",
+                                    id: "id",
+                                    operator: "eq",
+                                    resourceIds: ["resource_ids"],
+                                    traitValue: "trait_value",
+                                },
+                            ],
+                            environmentId: "environment_id",
+                            id: "id",
+                            name: "name",
+                            priority: 1000000,
+                            ruleType: "company_override",
+                            value: true,
                         },
                     ],
                     defaultPaymentMethod: {
@@ -2530,6 +2668,43 @@ describe("CheckoutClient", () => {
                     ],
                     environmentId: "environment_id",
                     id: "id",
+                    inheritedRules: [
+                        {
+                            accountId: "account_id",
+                            conditionGroups: [
+                                {
+                                    conditions: [
+                                        {
+                                            accountId: "account_id",
+                                            conditionType: "base_plan",
+                                            environmentId: "environment_id",
+                                            id: "id",
+                                            operator: "eq",
+                                            resourceIds: ["resource_ids"],
+                                            traitValue: "trait_value",
+                                        },
+                                    ],
+                                },
+                            ],
+                            conditions: [
+                                {
+                                    accountId: "account_id",
+                                    conditionType: "base_plan",
+                                    environmentId: "environment_id",
+                                    id: "id",
+                                    operator: "eq",
+                                    resourceIds: ["resource_ids"],
+                                    traitValue: "trait_value",
+                                },
+                            ],
+                            environmentId: "environment_id",
+                            id: "id",
+                            name: "name",
+                            priority: 1000000,
+                            ruleType: "company_override",
+                            value: true,
+                        },
+                    ],
                     keys: [
                         {
                             createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -2560,6 +2735,12 @@ describe("CheckoutClient", () => {
                         },
                     ],
                     name: "name",
+                    nextTermFailure: {
+                        migrationId: "migration_id",
+                        planId: "plan_id",
+                        started: true,
+                        toPlanVersionId: "to_plan_version_id",
+                    },
                     parent: {
                         id: "id",
                         keys: {
@@ -2582,6 +2763,7 @@ describe("CheckoutClient", () => {
                     pendingMigration: {
                         migrationId: "migration_id",
                         strategy: "end_of_billing_period",
+                        term: "current_term",
                         toPlanId: "to_plan_id",
                         toPlanName: "to_plan_name",
                         toPlanVersionId: "to_plan_version_id",
@@ -2595,6 +2777,7 @@ describe("CheckoutClient", () => {
                                 billingCreditCanBuyBundles: true,
                                 billingCreditOverdraftUserControlled: true,
                                 billingCreditPostpaidEnabled: true,
+                                billingCreditPostpaidUserControlled: true,
                                 billingMode: "granted",
                                 companyCreditAmount: 1000000,
                                 createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -2752,6 +2935,7 @@ describe("CheckoutClient", () => {
                         subscriptionCount: 1000000,
                         updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                     },
+                    billingProvider: "metronome",
                     billingStrategy: "schematic_managed",
                     catalogs: [
                         {
@@ -2936,6 +3120,7 @@ describe("CheckoutClient", () => {
                             planId: "plan_id",
                             planName: "plan_name",
                             postpaidEnabled: true,
+                            postpaidUserControlled: true,
                             priceTiers: [
                                 {
                                     from: 1000000,
@@ -4049,6 +4234,7 @@ describe("CheckoutClient", () => {
                     },
                 ],
                 email: "email",
+                legal_name: "legal_name",
                 phone: "phone",
                 tax_ids: [{ country: "country", id: "id", type: "type", value: "value" }],
             },
@@ -4090,6 +4276,7 @@ describe("CheckoutClient", () => {
                     },
                 ],
                 email: "email",
+                legalName: "legal_name",
                 phone: "phone",
                 taxIds: [
                     {
@@ -4212,6 +4399,7 @@ describe("CheckoutClient", () => {
                     },
                 ],
                 email: "email",
+                legal_name: "legal_name",
                 phone: "phone",
                 tax_ids: [{ country: "country", id: "id", type: "type", value: "value" }],
             },
@@ -4261,6 +4449,7 @@ describe("CheckoutClient", () => {
                     },
                 ],
                 email: "email",
+                legalName: "legal_name",
                 phone: "phone",
                 taxIds: [
                     {
@@ -4481,6 +4670,7 @@ describe("CheckoutClient", () => {
                                     billing_credit_can_buy_bundles: true,
                                     billing_credit_overdraft_user_controlled: true,
                                     billing_credit_postpaid_enabled: true,
+                                    billing_credit_postpaid_user_controlled: true,
                                     billing_mode: "granted",
                                     company_credit_amount: 1000000,
                                     created_at: "2024-01-15T09:30:00Z",
@@ -4631,6 +4821,8 @@ describe("CheckoutClient", () => {
                     custom_plan_billings: [
                         {
                             activation_strategy: "on_payment",
+                            awaiting_start: true,
+                            collection_method: "charge_automatically",
                             company_id: "company_id",
                             created_at: "2024-01-15T09:30:00Z",
                             days_until_due: 1000000,
@@ -4648,6 +4840,43 @@ describe("CheckoutClient", () => {
                             send_invoice: true,
                             status: "active",
                             updated_at: "2024-01-15T09:30:00Z",
+                        },
+                    ],
+                    custom_plan_rules: [
+                        {
+                            account_id: "account_id",
+                            condition_groups: [
+                                {
+                                    conditions: [
+                                        {
+                                            account_id: "account_id",
+                                            condition_type: "base_plan",
+                                            environment_id: "environment_id",
+                                            id: "id",
+                                            operator: "eq",
+                                            resource_ids: ["resource_ids"],
+                                            trait_value: "trait_value",
+                                        },
+                                    ],
+                                },
+                            ],
+                            conditions: [
+                                {
+                                    account_id: "account_id",
+                                    condition_type: "base_plan",
+                                    environment_id: "environment_id",
+                                    id: "id",
+                                    operator: "eq",
+                                    resource_ids: ["resource_ids"],
+                                    trait_value: "trait_value",
+                                },
+                            ],
+                            environment_id: "environment_id",
+                            id: "id",
+                            name: "name",
+                            priority: 1000000,
+                            rule_type: "company_override",
+                            value: true,
                         },
                     ],
                     default_payment_method: {
@@ -4673,6 +4902,43 @@ describe("CheckoutClient", () => {
                     ],
                     environment_id: "environment_id",
                     id: "id",
+                    inherited_rules: [
+                        {
+                            account_id: "account_id",
+                            condition_groups: [
+                                {
+                                    conditions: [
+                                        {
+                                            account_id: "account_id",
+                                            condition_type: "base_plan",
+                                            environment_id: "environment_id",
+                                            id: "id",
+                                            operator: "eq",
+                                            resource_ids: ["resource_ids"],
+                                            trait_value: "trait_value",
+                                        },
+                                    ],
+                                },
+                            ],
+                            conditions: [
+                                {
+                                    account_id: "account_id",
+                                    condition_type: "base_plan",
+                                    environment_id: "environment_id",
+                                    id: "id",
+                                    operator: "eq",
+                                    resource_ids: ["resource_ids"],
+                                    trait_value: "trait_value",
+                                },
+                            ],
+                            environment_id: "environment_id",
+                            id: "id",
+                            name: "name",
+                            priority: 1000000,
+                            rule_type: "company_override",
+                            value: true,
+                        },
+                    ],
                     keys: [
                         {
                             created_at: "2024-01-15T09:30:00Z",
@@ -4703,6 +4969,12 @@ describe("CheckoutClient", () => {
                         },
                     ],
                     name: "name",
+                    next_term_failure: {
+                        migration_id: "migration_id",
+                        plan_id: "plan_id",
+                        started: true,
+                        to_plan_version_id: "to_plan_version_id",
+                    },
                     parent: { id: "id", keys: { key: "value" }, name: "name" },
                     payment_methods: [
                         {
@@ -4719,6 +4991,7 @@ describe("CheckoutClient", () => {
                     pending_migration: {
                         migration_id: "migration_id",
                         strategy: "end_of_billing_period",
+                        term: "current_term",
                         to_plan_id: "to_plan_id",
                         to_plan_name: "to_plan_name",
                         to_plan_version_id: "to_plan_version_id",
@@ -4732,6 +5005,7 @@ describe("CheckoutClient", () => {
                                 billing_credit_can_buy_bundles: true,
                                 billing_credit_overdraft_user_controlled: true,
                                 billing_credit_postpaid_enabled: true,
+                                billing_credit_postpaid_user_controlled: true,
                                 billing_mode: "granted",
                                 company_credit_amount: 1000000,
                                 created_at: "2024-01-15T09:30:00Z",
@@ -4869,6 +5143,7 @@ describe("CheckoutClient", () => {
                                     billingCreditCanBuyBundles: true,
                                     billingCreditOverdraftUserControlled: true,
                                     billingCreditPostpaidEnabled: true,
+                                    billingCreditPostpaidUserControlled: true,
                                     billingMode: "granted",
                                     companyCreditAmount: 1000000,
                                     createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -5021,6 +5296,8 @@ describe("CheckoutClient", () => {
                     customPlanBillings: [
                         {
                             activationStrategy: "on_payment",
+                            awaitingStart: true,
+                            collectionMethod: "charge_automatically",
                             companyId: "company_id",
                             createdAt: new Date("2024-01-15T09:30:00.000Z"),
                             daysUntilDue: 1000000,
@@ -5038,6 +5315,43 @@ describe("CheckoutClient", () => {
                             sendInvoice: true,
                             status: "active",
                             updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                        },
+                    ],
+                    customPlanRules: [
+                        {
+                            accountId: "account_id",
+                            conditionGroups: [
+                                {
+                                    conditions: [
+                                        {
+                                            accountId: "account_id",
+                                            conditionType: "base_plan",
+                                            environmentId: "environment_id",
+                                            id: "id",
+                                            operator: "eq",
+                                            resourceIds: ["resource_ids"],
+                                            traitValue: "trait_value",
+                                        },
+                                    ],
+                                },
+                            ],
+                            conditions: [
+                                {
+                                    accountId: "account_id",
+                                    conditionType: "base_plan",
+                                    environmentId: "environment_id",
+                                    id: "id",
+                                    operator: "eq",
+                                    resourceIds: ["resource_ids"],
+                                    traitValue: "trait_value",
+                                },
+                            ],
+                            environmentId: "environment_id",
+                            id: "id",
+                            name: "name",
+                            priority: 1000000,
+                            ruleType: "company_override",
+                            value: true,
                         },
                     ],
                     defaultPaymentMethod: {
@@ -5069,6 +5383,43 @@ describe("CheckoutClient", () => {
                     ],
                     environmentId: "environment_id",
                     id: "id",
+                    inheritedRules: [
+                        {
+                            accountId: "account_id",
+                            conditionGroups: [
+                                {
+                                    conditions: [
+                                        {
+                                            accountId: "account_id",
+                                            conditionType: "base_plan",
+                                            environmentId: "environment_id",
+                                            id: "id",
+                                            operator: "eq",
+                                            resourceIds: ["resource_ids"],
+                                            traitValue: "trait_value",
+                                        },
+                                    ],
+                                },
+                            ],
+                            conditions: [
+                                {
+                                    accountId: "account_id",
+                                    conditionType: "base_plan",
+                                    environmentId: "environment_id",
+                                    id: "id",
+                                    operator: "eq",
+                                    resourceIds: ["resource_ids"],
+                                    traitValue: "trait_value",
+                                },
+                            ],
+                            environmentId: "environment_id",
+                            id: "id",
+                            name: "name",
+                            priority: 1000000,
+                            ruleType: "company_override",
+                            value: true,
+                        },
+                    ],
                     keys: [
                         {
                             createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -5099,6 +5450,12 @@ describe("CheckoutClient", () => {
                         },
                     ],
                     name: "name",
+                    nextTermFailure: {
+                        migrationId: "migration_id",
+                        planId: "plan_id",
+                        started: true,
+                        toPlanVersionId: "to_plan_version_id",
+                    },
                     parent: {
                         id: "id",
                         keys: {
@@ -5121,6 +5478,7 @@ describe("CheckoutClient", () => {
                     pendingMigration: {
                         migrationId: "migration_id",
                         strategy: "end_of_billing_period",
+                        term: "current_term",
                         toPlanId: "to_plan_id",
                         toPlanName: "to_plan_name",
                         toPlanVersionId: "to_plan_version_id",
@@ -5134,6 +5492,7 @@ describe("CheckoutClient", () => {
                                 billingCreditCanBuyBundles: true,
                                 billingCreditOverdraftUserControlled: true,
                                 billingCreditPostpaidEnabled: true,
+                                billingCreditPostpaidUserControlled: true,
                                 billingMode: "granted",
                                 companyCreditAmount: 1000000,
                                 createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -6201,6 +6560,7 @@ describe("CheckoutClient", () => {
                                     billing_credit_can_buy_bundles: true,
                                     billing_credit_overdraft_user_controlled: true,
                                     billing_credit_postpaid_enabled: true,
+                                    billing_credit_postpaid_user_controlled: true,
                                     billing_mode: "granted",
                                     company_credit_amount: 1000000,
                                     created_at: "2024-01-15T09:30:00Z",
@@ -6351,6 +6711,8 @@ describe("CheckoutClient", () => {
                     custom_plan_billings: [
                         {
                             activation_strategy: "on_payment",
+                            awaiting_start: true,
+                            collection_method: "charge_automatically",
                             company_id: "company_id",
                             created_at: "2024-01-15T09:30:00Z",
                             days_until_due: 1000000,
@@ -6368,6 +6730,43 @@ describe("CheckoutClient", () => {
                             send_invoice: true,
                             status: "active",
                             updated_at: "2024-01-15T09:30:00Z",
+                        },
+                    ],
+                    custom_plan_rules: [
+                        {
+                            account_id: "account_id",
+                            condition_groups: [
+                                {
+                                    conditions: [
+                                        {
+                                            account_id: "account_id",
+                                            condition_type: "base_plan",
+                                            environment_id: "environment_id",
+                                            id: "id",
+                                            operator: "eq",
+                                            resource_ids: ["resource_ids"],
+                                            trait_value: "trait_value",
+                                        },
+                                    ],
+                                },
+                            ],
+                            conditions: [
+                                {
+                                    account_id: "account_id",
+                                    condition_type: "base_plan",
+                                    environment_id: "environment_id",
+                                    id: "id",
+                                    operator: "eq",
+                                    resource_ids: ["resource_ids"],
+                                    trait_value: "trait_value",
+                                },
+                            ],
+                            environment_id: "environment_id",
+                            id: "id",
+                            name: "name",
+                            priority: 1000000,
+                            rule_type: "company_override",
+                            value: true,
                         },
                     ],
                     default_payment_method: {
@@ -6393,6 +6792,43 @@ describe("CheckoutClient", () => {
                     ],
                     environment_id: "environment_id",
                     id: "id",
+                    inherited_rules: [
+                        {
+                            account_id: "account_id",
+                            condition_groups: [
+                                {
+                                    conditions: [
+                                        {
+                                            account_id: "account_id",
+                                            condition_type: "base_plan",
+                                            environment_id: "environment_id",
+                                            id: "id",
+                                            operator: "eq",
+                                            resource_ids: ["resource_ids"],
+                                            trait_value: "trait_value",
+                                        },
+                                    ],
+                                },
+                            ],
+                            conditions: [
+                                {
+                                    account_id: "account_id",
+                                    condition_type: "base_plan",
+                                    environment_id: "environment_id",
+                                    id: "id",
+                                    operator: "eq",
+                                    resource_ids: ["resource_ids"],
+                                    trait_value: "trait_value",
+                                },
+                            ],
+                            environment_id: "environment_id",
+                            id: "id",
+                            name: "name",
+                            priority: 1000000,
+                            rule_type: "company_override",
+                            value: true,
+                        },
+                    ],
                     keys: [
                         {
                             created_at: "2024-01-15T09:30:00Z",
@@ -6423,6 +6859,12 @@ describe("CheckoutClient", () => {
                         },
                     ],
                     name: "name",
+                    next_term_failure: {
+                        migration_id: "migration_id",
+                        plan_id: "plan_id",
+                        started: true,
+                        to_plan_version_id: "to_plan_version_id",
+                    },
                     parent: { id: "id", keys: { key: "value" }, name: "name" },
                     payment_methods: [
                         {
@@ -6439,6 +6881,7 @@ describe("CheckoutClient", () => {
                     pending_migration: {
                         migration_id: "migration_id",
                         strategy: "end_of_billing_period",
+                        term: "current_term",
                         to_plan_id: "to_plan_id",
                         to_plan_name: "to_plan_name",
                         to_plan_version_id: "to_plan_version_id",
@@ -6452,6 +6895,7 @@ describe("CheckoutClient", () => {
                                 billing_credit_can_buy_bundles: true,
                                 billing_credit_overdraft_user_controlled: true,
                                 billing_credit_postpaid_enabled: true,
+                                billing_credit_postpaid_user_controlled: true,
                                 billing_mode: "granted",
                                 company_credit_amount: 1000000,
                                 created_at: "2024-01-15T09:30:00Z",
@@ -6566,6 +7010,7 @@ describe("CheckoutClient", () => {
                                     billingCreditCanBuyBundles: true,
                                     billingCreditOverdraftUserControlled: true,
                                     billingCreditPostpaidEnabled: true,
+                                    billingCreditPostpaidUserControlled: true,
                                     billingMode: "granted",
                                     companyCreditAmount: 1000000,
                                     createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -6718,6 +7163,8 @@ describe("CheckoutClient", () => {
                     customPlanBillings: [
                         {
                             activationStrategy: "on_payment",
+                            awaitingStart: true,
+                            collectionMethod: "charge_automatically",
                             companyId: "company_id",
                             createdAt: new Date("2024-01-15T09:30:00.000Z"),
                             daysUntilDue: 1000000,
@@ -6735,6 +7182,43 @@ describe("CheckoutClient", () => {
                             sendInvoice: true,
                             status: "active",
                             updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                        },
+                    ],
+                    customPlanRules: [
+                        {
+                            accountId: "account_id",
+                            conditionGroups: [
+                                {
+                                    conditions: [
+                                        {
+                                            accountId: "account_id",
+                                            conditionType: "base_plan",
+                                            environmentId: "environment_id",
+                                            id: "id",
+                                            operator: "eq",
+                                            resourceIds: ["resource_ids"],
+                                            traitValue: "trait_value",
+                                        },
+                                    ],
+                                },
+                            ],
+                            conditions: [
+                                {
+                                    accountId: "account_id",
+                                    conditionType: "base_plan",
+                                    environmentId: "environment_id",
+                                    id: "id",
+                                    operator: "eq",
+                                    resourceIds: ["resource_ids"],
+                                    traitValue: "trait_value",
+                                },
+                            ],
+                            environmentId: "environment_id",
+                            id: "id",
+                            name: "name",
+                            priority: 1000000,
+                            ruleType: "company_override",
+                            value: true,
                         },
                     ],
                     defaultPaymentMethod: {
@@ -6766,6 +7250,43 @@ describe("CheckoutClient", () => {
                     ],
                     environmentId: "environment_id",
                     id: "id",
+                    inheritedRules: [
+                        {
+                            accountId: "account_id",
+                            conditionGroups: [
+                                {
+                                    conditions: [
+                                        {
+                                            accountId: "account_id",
+                                            conditionType: "base_plan",
+                                            environmentId: "environment_id",
+                                            id: "id",
+                                            operator: "eq",
+                                            resourceIds: ["resource_ids"],
+                                            traitValue: "trait_value",
+                                        },
+                                    ],
+                                },
+                            ],
+                            conditions: [
+                                {
+                                    accountId: "account_id",
+                                    conditionType: "base_plan",
+                                    environmentId: "environment_id",
+                                    id: "id",
+                                    operator: "eq",
+                                    resourceIds: ["resource_ids"],
+                                    traitValue: "trait_value",
+                                },
+                            ],
+                            environmentId: "environment_id",
+                            id: "id",
+                            name: "name",
+                            priority: 1000000,
+                            ruleType: "company_override",
+                            value: true,
+                        },
+                    ],
                     keys: [
                         {
                             createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -6796,6 +7317,12 @@ describe("CheckoutClient", () => {
                         },
                     ],
                     name: "name",
+                    nextTermFailure: {
+                        migrationId: "migration_id",
+                        planId: "plan_id",
+                        started: true,
+                        toPlanVersionId: "to_plan_version_id",
+                    },
                     parent: {
                         id: "id",
                         keys: {
@@ -6818,6 +7345,7 @@ describe("CheckoutClient", () => {
                     pendingMigration: {
                         migrationId: "migration_id",
                         strategy: "end_of_billing_period",
+                        term: "current_term",
                         toPlanId: "to_plan_id",
                         toPlanName: "to_plan_name",
                         toPlanVersionId: "to_plan_version_id",
@@ -6831,6 +7359,7 @@ describe("CheckoutClient", () => {
                                 billingCreditCanBuyBundles: true,
                                 billingCreditOverdraftUserControlled: true,
                                 billingCreditPostpaidEnabled: true,
+                                billingCreditPostpaidUserControlled: true,
                                 billingMode: "granted",
                                 companyCreditAmount: 1000000,
                                 createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -7062,6 +7591,7 @@ describe("CheckoutClient", () => {
                                     billing_credit_can_buy_bundles: true,
                                     billing_credit_overdraft_user_controlled: true,
                                     billing_credit_postpaid_enabled: true,
+                                    billing_credit_postpaid_user_controlled: true,
                                     billing_mode: "granted",
                                     company_credit_amount: 1000000,
                                     created_at: "2024-01-15T09:30:00Z",
@@ -7212,6 +7742,8 @@ describe("CheckoutClient", () => {
                     custom_plan_billings: [
                         {
                             activation_strategy: "on_payment",
+                            awaiting_start: true,
+                            collection_method: "charge_automatically",
                             company_id: "company_id",
                             created_at: "2024-01-15T09:30:00Z",
                             days_until_due: 1000000,
@@ -7229,6 +7761,43 @@ describe("CheckoutClient", () => {
                             send_invoice: true,
                             status: "active",
                             updated_at: "2024-01-15T09:30:00Z",
+                        },
+                    ],
+                    custom_plan_rules: [
+                        {
+                            account_id: "account_id",
+                            condition_groups: [
+                                {
+                                    conditions: [
+                                        {
+                                            account_id: "account_id",
+                                            condition_type: "base_plan",
+                                            environment_id: "environment_id",
+                                            id: "id",
+                                            operator: "eq",
+                                            resource_ids: ["resource_ids"],
+                                            trait_value: "trait_value",
+                                        },
+                                    ],
+                                },
+                            ],
+                            conditions: [
+                                {
+                                    account_id: "account_id",
+                                    condition_type: "base_plan",
+                                    environment_id: "environment_id",
+                                    id: "id",
+                                    operator: "eq",
+                                    resource_ids: ["resource_ids"],
+                                    trait_value: "trait_value",
+                                },
+                            ],
+                            environment_id: "environment_id",
+                            id: "id",
+                            name: "name",
+                            priority: 1000000,
+                            rule_type: "company_override",
+                            value: true,
                         },
                     ],
                     default_payment_method: {
@@ -7254,6 +7823,43 @@ describe("CheckoutClient", () => {
                     ],
                     environment_id: "environment_id",
                     id: "id",
+                    inherited_rules: [
+                        {
+                            account_id: "account_id",
+                            condition_groups: [
+                                {
+                                    conditions: [
+                                        {
+                                            account_id: "account_id",
+                                            condition_type: "base_plan",
+                                            environment_id: "environment_id",
+                                            id: "id",
+                                            operator: "eq",
+                                            resource_ids: ["resource_ids"],
+                                            trait_value: "trait_value",
+                                        },
+                                    ],
+                                },
+                            ],
+                            conditions: [
+                                {
+                                    account_id: "account_id",
+                                    condition_type: "base_plan",
+                                    environment_id: "environment_id",
+                                    id: "id",
+                                    operator: "eq",
+                                    resource_ids: ["resource_ids"],
+                                    trait_value: "trait_value",
+                                },
+                            ],
+                            environment_id: "environment_id",
+                            id: "id",
+                            name: "name",
+                            priority: 1000000,
+                            rule_type: "company_override",
+                            value: true,
+                        },
+                    ],
                     keys: [
                         {
                             created_at: "2024-01-15T09:30:00Z",
@@ -7284,6 +7890,12 @@ describe("CheckoutClient", () => {
                         },
                     ],
                     name: "name",
+                    next_term_failure: {
+                        migration_id: "migration_id",
+                        plan_id: "plan_id",
+                        started: true,
+                        to_plan_version_id: "to_plan_version_id",
+                    },
                     parent: { id: "id", keys: { key: "value" }, name: "name" },
                     payment_methods: [
                         {
@@ -7300,6 +7912,7 @@ describe("CheckoutClient", () => {
                     pending_migration: {
                         migration_id: "migration_id",
                         strategy: "end_of_billing_period",
+                        term: "current_term",
                         to_plan_id: "to_plan_id",
                         to_plan_name: "to_plan_name",
                         to_plan_version_id: "to_plan_version_id",
@@ -7313,6 +7926,7 @@ describe("CheckoutClient", () => {
                                 billing_credit_can_buy_bundles: true,
                                 billing_credit_overdraft_user_controlled: true,
                                 billing_credit_postpaid_enabled: true,
+                                billing_credit_postpaid_user_controlled: true,
                                 billing_mode: "granted",
                                 company_credit_amount: 1000000,
                                 created_at: "2024-01-15T09:30:00Z",
@@ -7428,6 +8042,7 @@ describe("CheckoutClient", () => {
                                     billingCreditCanBuyBundles: true,
                                     billingCreditOverdraftUserControlled: true,
                                     billingCreditPostpaidEnabled: true,
+                                    billingCreditPostpaidUserControlled: true,
                                     billingMode: "granted",
                                     companyCreditAmount: 1000000,
                                     createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -7580,6 +8195,8 @@ describe("CheckoutClient", () => {
                     customPlanBillings: [
                         {
                             activationStrategy: "on_payment",
+                            awaitingStart: true,
+                            collectionMethod: "charge_automatically",
                             companyId: "company_id",
                             createdAt: new Date("2024-01-15T09:30:00.000Z"),
                             daysUntilDue: 1000000,
@@ -7597,6 +8214,43 @@ describe("CheckoutClient", () => {
                             sendInvoice: true,
                             status: "active",
                             updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                        },
+                    ],
+                    customPlanRules: [
+                        {
+                            accountId: "account_id",
+                            conditionGroups: [
+                                {
+                                    conditions: [
+                                        {
+                                            accountId: "account_id",
+                                            conditionType: "base_plan",
+                                            environmentId: "environment_id",
+                                            id: "id",
+                                            operator: "eq",
+                                            resourceIds: ["resource_ids"],
+                                            traitValue: "trait_value",
+                                        },
+                                    ],
+                                },
+                            ],
+                            conditions: [
+                                {
+                                    accountId: "account_id",
+                                    conditionType: "base_plan",
+                                    environmentId: "environment_id",
+                                    id: "id",
+                                    operator: "eq",
+                                    resourceIds: ["resource_ids"],
+                                    traitValue: "trait_value",
+                                },
+                            ],
+                            environmentId: "environment_id",
+                            id: "id",
+                            name: "name",
+                            priority: 1000000,
+                            ruleType: "company_override",
+                            value: true,
                         },
                     ],
                     defaultPaymentMethod: {
@@ -7628,6 +8282,43 @@ describe("CheckoutClient", () => {
                     ],
                     environmentId: "environment_id",
                     id: "id",
+                    inheritedRules: [
+                        {
+                            accountId: "account_id",
+                            conditionGroups: [
+                                {
+                                    conditions: [
+                                        {
+                                            accountId: "account_id",
+                                            conditionType: "base_plan",
+                                            environmentId: "environment_id",
+                                            id: "id",
+                                            operator: "eq",
+                                            resourceIds: ["resource_ids"],
+                                            traitValue: "trait_value",
+                                        },
+                                    ],
+                                },
+                            ],
+                            conditions: [
+                                {
+                                    accountId: "account_id",
+                                    conditionType: "base_plan",
+                                    environmentId: "environment_id",
+                                    id: "id",
+                                    operator: "eq",
+                                    resourceIds: ["resource_ids"],
+                                    traitValue: "trait_value",
+                                },
+                            ],
+                            environmentId: "environment_id",
+                            id: "id",
+                            name: "name",
+                            priority: 1000000,
+                            ruleType: "company_override",
+                            value: true,
+                        },
+                    ],
                     keys: [
                         {
                             createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -7658,6 +8349,12 @@ describe("CheckoutClient", () => {
                         },
                     ],
                     name: "name",
+                    nextTermFailure: {
+                        migrationId: "migration_id",
+                        planId: "plan_id",
+                        started: true,
+                        toPlanVersionId: "to_plan_version_id",
+                    },
                     parent: {
                         id: "id",
                         keys: {
@@ -7680,6 +8377,7 @@ describe("CheckoutClient", () => {
                     pendingMigration: {
                         migrationId: "migration_id",
                         strategy: "end_of_billing_period",
+                        term: "current_term",
                         toPlanId: "to_plan_id",
                         toPlanName: "to_plan_name",
                         toPlanVersionId: "to_plan_version_id",
@@ -7693,6 +8391,7 @@ describe("CheckoutClient", () => {
                                 billingCreditCanBuyBundles: true,
                                 billingCreditOverdraftUserControlled: true,
                                 billingCreditPostpaidEnabled: true,
+                                billingCreditPostpaidUserControlled: true,
                                 billingMode: "granted",
                                 companyCreditAmount: 1000000,
                                 createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -7929,6 +8628,7 @@ describe("CheckoutClient", () => {
                                     billing_credit_can_buy_bundles: true,
                                     billing_credit_overdraft_user_controlled: true,
                                     billing_credit_postpaid_enabled: true,
+                                    billing_credit_postpaid_user_controlled: true,
                                     billing_mode: "granted",
                                     company_credit_amount: 1000000,
                                     created_at: "2024-01-15T09:30:00Z",
@@ -8079,6 +8779,8 @@ describe("CheckoutClient", () => {
                     custom_plan_billings: [
                         {
                             activation_strategy: "on_payment",
+                            awaiting_start: true,
+                            collection_method: "charge_automatically",
                             company_id: "company_id",
                             created_at: "2024-01-15T09:30:00Z",
                             days_until_due: 1000000,
@@ -8096,6 +8798,43 @@ describe("CheckoutClient", () => {
                             send_invoice: true,
                             status: "active",
                             updated_at: "2024-01-15T09:30:00Z",
+                        },
+                    ],
+                    custom_plan_rules: [
+                        {
+                            account_id: "account_id",
+                            condition_groups: [
+                                {
+                                    conditions: [
+                                        {
+                                            account_id: "account_id",
+                                            condition_type: "base_plan",
+                                            environment_id: "environment_id",
+                                            id: "id",
+                                            operator: "eq",
+                                            resource_ids: ["resource_ids"],
+                                            trait_value: "trait_value",
+                                        },
+                                    ],
+                                },
+                            ],
+                            conditions: [
+                                {
+                                    account_id: "account_id",
+                                    condition_type: "base_plan",
+                                    environment_id: "environment_id",
+                                    id: "id",
+                                    operator: "eq",
+                                    resource_ids: ["resource_ids"],
+                                    trait_value: "trait_value",
+                                },
+                            ],
+                            environment_id: "environment_id",
+                            id: "id",
+                            name: "name",
+                            priority: 1000000,
+                            rule_type: "company_override",
+                            value: true,
                         },
                     ],
                     default_payment_method: {
@@ -8121,6 +8860,43 @@ describe("CheckoutClient", () => {
                     ],
                     environment_id: "environment_id",
                     id: "id",
+                    inherited_rules: [
+                        {
+                            account_id: "account_id",
+                            condition_groups: [
+                                {
+                                    conditions: [
+                                        {
+                                            account_id: "account_id",
+                                            condition_type: "base_plan",
+                                            environment_id: "environment_id",
+                                            id: "id",
+                                            operator: "eq",
+                                            resource_ids: ["resource_ids"],
+                                            trait_value: "trait_value",
+                                        },
+                                    ],
+                                },
+                            ],
+                            conditions: [
+                                {
+                                    account_id: "account_id",
+                                    condition_type: "base_plan",
+                                    environment_id: "environment_id",
+                                    id: "id",
+                                    operator: "eq",
+                                    resource_ids: ["resource_ids"],
+                                    trait_value: "trait_value",
+                                },
+                            ],
+                            environment_id: "environment_id",
+                            id: "id",
+                            name: "name",
+                            priority: 1000000,
+                            rule_type: "company_override",
+                            value: true,
+                        },
+                    ],
                     keys: [
                         {
                             created_at: "2024-01-15T09:30:00Z",
@@ -8151,6 +8927,12 @@ describe("CheckoutClient", () => {
                         },
                     ],
                     name: "name",
+                    next_term_failure: {
+                        migration_id: "migration_id",
+                        plan_id: "plan_id",
+                        started: true,
+                        to_plan_version_id: "to_plan_version_id",
+                    },
                     parent: { id: "id", keys: { key: "value" }, name: "name" },
                     payment_methods: [
                         {
@@ -8167,6 +8949,7 @@ describe("CheckoutClient", () => {
                     pending_migration: {
                         migration_id: "migration_id",
                         strategy: "end_of_billing_period",
+                        term: "current_term",
                         to_plan_id: "to_plan_id",
                         to_plan_name: "to_plan_name",
                         to_plan_version_id: "to_plan_version_id",
@@ -8180,6 +8963,7 @@ describe("CheckoutClient", () => {
                                 billing_credit_can_buy_bundles: true,
                                 billing_credit_overdraft_user_controlled: true,
                                 billing_credit_postpaid_enabled: true,
+                                billing_credit_postpaid_user_controlled: true,
                                 billing_mode: "granted",
                                 company_credit_amount: 1000000,
                                 created_at: "2024-01-15T09:30:00Z",
@@ -8294,6 +9078,7 @@ describe("CheckoutClient", () => {
                                     billingCreditCanBuyBundles: true,
                                     billingCreditOverdraftUserControlled: true,
                                     billingCreditPostpaidEnabled: true,
+                                    billingCreditPostpaidUserControlled: true,
                                     billingMode: "granted",
                                     companyCreditAmount: 1000000,
                                     createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -8446,6 +9231,8 @@ describe("CheckoutClient", () => {
                     customPlanBillings: [
                         {
                             activationStrategy: "on_payment",
+                            awaitingStart: true,
+                            collectionMethod: "charge_automatically",
                             companyId: "company_id",
                             createdAt: new Date("2024-01-15T09:30:00.000Z"),
                             daysUntilDue: 1000000,
@@ -8463,6 +9250,43 @@ describe("CheckoutClient", () => {
                             sendInvoice: true,
                             status: "active",
                             updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                        },
+                    ],
+                    customPlanRules: [
+                        {
+                            accountId: "account_id",
+                            conditionGroups: [
+                                {
+                                    conditions: [
+                                        {
+                                            accountId: "account_id",
+                                            conditionType: "base_plan",
+                                            environmentId: "environment_id",
+                                            id: "id",
+                                            operator: "eq",
+                                            resourceIds: ["resource_ids"],
+                                            traitValue: "trait_value",
+                                        },
+                                    ],
+                                },
+                            ],
+                            conditions: [
+                                {
+                                    accountId: "account_id",
+                                    conditionType: "base_plan",
+                                    environmentId: "environment_id",
+                                    id: "id",
+                                    operator: "eq",
+                                    resourceIds: ["resource_ids"],
+                                    traitValue: "trait_value",
+                                },
+                            ],
+                            environmentId: "environment_id",
+                            id: "id",
+                            name: "name",
+                            priority: 1000000,
+                            ruleType: "company_override",
+                            value: true,
                         },
                     ],
                     defaultPaymentMethod: {
@@ -8494,6 +9318,43 @@ describe("CheckoutClient", () => {
                     ],
                     environmentId: "environment_id",
                     id: "id",
+                    inheritedRules: [
+                        {
+                            accountId: "account_id",
+                            conditionGroups: [
+                                {
+                                    conditions: [
+                                        {
+                                            accountId: "account_id",
+                                            conditionType: "base_plan",
+                                            environmentId: "environment_id",
+                                            id: "id",
+                                            operator: "eq",
+                                            resourceIds: ["resource_ids"],
+                                            traitValue: "trait_value",
+                                        },
+                                    ],
+                                },
+                            ],
+                            conditions: [
+                                {
+                                    accountId: "account_id",
+                                    conditionType: "base_plan",
+                                    environmentId: "environment_id",
+                                    id: "id",
+                                    operator: "eq",
+                                    resourceIds: ["resource_ids"],
+                                    traitValue: "trait_value",
+                                },
+                            ],
+                            environmentId: "environment_id",
+                            id: "id",
+                            name: "name",
+                            priority: 1000000,
+                            ruleType: "company_override",
+                            value: true,
+                        },
+                    ],
                     keys: [
                         {
                             createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -8524,6 +9385,12 @@ describe("CheckoutClient", () => {
                         },
                     ],
                     name: "name",
+                    nextTermFailure: {
+                        migrationId: "migration_id",
+                        planId: "plan_id",
+                        started: true,
+                        toPlanVersionId: "to_plan_version_id",
+                    },
                     parent: {
                         id: "id",
                         keys: {
@@ -8546,6 +9413,7 @@ describe("CheckoutClient", () => {
                     pendingMigration: {
                         migrationId: "migration_id",
                         strategy: "end_of_billing_period",
+                        term: "current_term",
                         toPlanId: "to_plan_id",
                         toPlanName: "to_plan_name",
                         toPlanVersionId: "to_plan_version_id",
@@ -8559,6 +9427,7 @@ describe("CheckoutClient", () => {
                                 billingCreditCanBuyBundles: true,
                                 billingCreditOverdraftUserControlled: true,
                                 billingCreditPostpaidEnabled: true,
+                                billingCreditPostpaidUserControlled: true,
                                 billingMode: "granted",
                                 companyCreditAmount: 1000000,
                                 createdAt: new Date("2024-01-15T09:30:00.000Z"),

@@ -13,6 +13,7 @@ import { EntityKeyDetailResponseData } from "./EntityKeyDetailResponseData";
 import { EntityTraitDetailResponseData } from "./EntityTraitDetailResponseData";
 import { FeatureEntitlement } from "./FeatureEntitlement";
 import { GenericPreviewObject } from "./GenericPreviewObject";
+import { NextTermFailureResponseData } from "./NextTermFailureResponseData";
 import { PaymentMethodResponseData } from "./PaymentMethodResponseData";
 import { PendingMigrationResponseData } from "./PendingMigrationResponseData";
 import { Rule } from "./Rule";
@@ -46,16 +47,19 @@ export const CompanyDetailResponseData: core.serialization.ObjectSchema<
         "custom_plan_billings",
         core.serialization.list(CustomPlanBillingResponseData),
     ),
+    customPlanRules: core.serialization.property("custom_plan_rules", core.serialization.list(Rule)),
     defaultPaymentMethod: core.serialization.property("default_payment_method", PaymentMethodResponseData.optional()),
     entitlements: core.serialization.list(FeatureEntitlement),
     entityTraits: core.serialization.property("entity_traits", core.serialization.list(EntityTraitDetailResponseData)),
     environmentId: core.serialization.property("environment_id", core.serialization.string()),
     id: core.serialization.string(),
+    inheritedRules: core.serialization.property("inherited_rules", core.serialization.list(Rule)),
     keys: core.serialization.list(EntityKeyDetailResponseData),
     lastSeenAt: core.serialization.property("last_seen_at", core.serialization.date().optional()),
     logoUrl: core.serialization.property("logo_url", core.serialization.string().optional()),
     metrics: core.serialization.list(CompanyEventPeriodMetricsResponseData),
     name: core.serialization.string(),
+    nextTermFailure: core.serialization.property("next_term_failure", NextTermFailureResponseData.optional()),
     parent: CompanyParentResponseData.optional(),
     paymentMethods: core.serialization.property("payment_methods", core.serialization.list(PaymentMethodResponseData)),
     pendingMigration: core.serialization.property("pending_migration", PendingMigrationResponseData.optional()),
@@ -85,16 +89,19 @@ export declare namespace CompanyDetailResponseData {
         company_type?: string | null;
         created_at: string;
         custom_plan_billings: CustomPlanBillingResponseData.Raw[];
+        custom_plan_rules: Rule.Raw[];
         default_payment_method?: PaymentMethodResponseData.Raw | null;
         entitlements: FeatureEntitlement.Raw[];
         entity_traits: EntityTraitDetailResponseData.Raw[];
         environment_id: string;
         id: string;
+        inherited_rules: Rule.Raw[];
         keys: EntityKeyDetailResponseData.Raw[];
         last_seen_at?: string | null;
         logo_url?: string | null;
         metrics: CompanyEventPeriodMetricsResponseData.Raw[];
         name: string;
+        next_term_failure?: NextTermFailureResponseData.Raw | null;
         parent?: CompanyParentResponseData.Raw | null;
         payment_methods: PaymentMethodResponseData.Raw[];
         pending_migration?: PendingMigrationResponseData.Raw | null;

@@ -6,6 +6,7 @@ import type * as serializers from "../index";
 import { MigrationProrationBehavior } from "./MigrationProrationBehavior";
 import { PlanVersionMigrationStatus } from "./PlanVersionMigrationStatus";
 import { PlanVersionMigrationStrategy } from "./PlanVersionMigrationStrategy";
+import { PlanVersionTerm } from "./PlanVersionTerm";
 
 export const PlanVersionMigrationResponseData: core.serialization.ObjectSchema<
     serializers.PlanVersionMigrationResponseData.Raw,
@@ -36,6 +37,7 @@ export const PlanVersionMigrationResponseData: core.serialization.ObjectSchema<
     startedAt: core.serialization.property("started_at", core.serialization.date().optional()),
     status: PlanVersionMigrationStatus,
     strategy: PlanVersionMigrationStrategy,
+    term: PlanVersionTerm,
     totalCompanies: core.serialization.property("total_companies", core.serialization.number()),
     updatedAt: core.serialization.property("updated_at", core.serialization.date()),
 });
@@ -61,6 +63,7 @@ export declare namespace PlanVersionMigrationResponseData {
         started_at?: string | null;
         status: PlanVersionMigrationStatus.Raw;
         strategy: PlanVersionMigrationStrategy.Raw;
+        term: PlanVersionTerm.Raw;
         total_companies: number;
         updated_at: string;
     }

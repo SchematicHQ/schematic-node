@@ -13,6 +13,7 @@ export const PlanVersionResponseData: core.serialization.ObjectSchema<
     serializers.PlanVersionResponseData.Raw,
     Schematic.PlanVersionResponseData
 > = core.serialization.object({
+    baseVersionId: core.serialization.property("base_version_id", core.serialization.string().optional()),
     createdAt: core.serialization.property("created_at", core.serialization.date()),
     description: core.serialization.string(),
     environmentId: core.serialization.property("environment_id", core.serialization.string()),
@@ -23,6 +24,7 @@ export const PlanVersionResponseData: core.serialization.ObjectSchema<
     planType: core.serialization.property("plan_type", PlanType),
     renewalDestination: core.serialization.property("renewal_destination", RenewalDestinationResponseData.optional()),
     renewalPolicy: core.serialization.property("renewal_policy", RenewalPolicy),
+    startsAt: core.serialization.property("starts_at", core.serialization.date().optional()),
     status: PlanVersionStatus,
     updatedAt: core.serialization.property("updated_at", core.serialization.date()),
     version: core.serialization.number(),
@@ -30,6 +32,7 @@ export const PlanVersionResponseData: core.serialization.ObjectSchema<
 
 export declare namespace PlanVersionResponseData {
     export interface Raw {
+        base_version_id?: string | null;
         created_at: string;
         description: string;
         environment_id: string;
@@ -40,6 +43,7 @@ export declare namespace PlanVersionResponseData {
         plan_type: PlanType.Raw;
         renewal_destination?: RenewalDestinationResponseData.Raw | null;
         renewal_policy: RenewalPolicy.Raw;
+        starts_at?: string | null;
         status: PlanVersionStatus.Raw;
         updated_at: string;
         version: number;

@@ -3,6 +3,8 @@
 import type * as Schematic from "../index";
 
 export interface PlanVersionResponseData {
+    /** The version a draft was forked from. A draft forked from a scheduled version edits a custom plan's next term. */
+    baseVersionId?: string;
     createdAt: Date;
     description: string;
     environmentId: string;
@@ -14,6 +16,8 @@ export interface PlanVersionResponseData {
     /** Where the company moves at term end when renewal_policy is migrate_to_plan. Null for any other policy. */
     renewalDestination?: Schematic.RenewalDestinationResponseData;
     renewalPolicy: Schematic.RenewalPolicy;
+    /** When a scheduled version is published. Null for any other status. */
+    startsAt?: Date;
     status: Schematic.PlanVersionStatus;
     updatedAt: Date;
     version: number;

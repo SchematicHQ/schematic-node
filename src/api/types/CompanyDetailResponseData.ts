@@ -16,16 +16,22 @@ export interface CompanyDetailResponseData {
     companyType?: string;
     createdAt: Date;
     customPlanBillings: Schematic.CustomPlanBillingResponseData[];
+    /** Entitlement rules from the company's custom plan, evaluated alongside the company's rules. Empty while an unpaid invoice has revoked the company's access. */
+    customPlanRules: Schematic.Rule[];
     defaultPaymentMethod?: Schematic.PaymentMethodResponseData;
     entitlements: Schematic.FeatureEntitlement[];
     entityTraits: Schematic.EntityTraitDetailResponseData[];
     environmentId: string;
     id: string;
+    /** Rules this company inherits from its parent company, evaluated alongside the company's own rules. Empty when it has no parent. */
+    inheritedRules: Schematic.Rule[];
     keys: Schematic.EntityKeyDetailResponseData[];
     lastSeenAt?: Date;
     logoUrl?: string;
     metrics: Schematic.CompanyEventPeriodMetricsResponseData[];
     name: string;
+    /** A custom plan's next term that couldn't be set up in Stripe: still unattached within a day of its start, or past its start without it. Null otherwise. */
+    nextTermFailure?: Schematic.NextTermFailureResponseData;
     /** The company this company belongs to. Null when it has no parent. */
     parent?: Schematic.CompanyParentResponseData;
     paymentMethods: Schematic.PaymentMethodResponseData[];

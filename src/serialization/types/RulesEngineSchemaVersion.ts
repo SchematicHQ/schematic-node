@@ -7,8 +7,8 @@ import type * as serializers from "../index";
 export const RulesEngineSchemaVersion: core.serialization.Schema<
     serializers.RulesEngineSchemaVersion.Raw,
     Schematic.RulesEngineSchemaVersion
-> = core.serialization.enum_(["vf4a06160", "placeholder-for-fern-compatibility"]);
+> = core.serialization.enum_(["v12fe7a48", "placeholder-for-fern-compatibility"]);
 
 export declare namespace RulesEngineSchemaVersion {
-    export type Raw = "vf4a06160" | "placeholder-for-fern-compatibility";
+    export type Raw = "v12fe7a48" | "placeholder-for-fern-compatibility";
 }

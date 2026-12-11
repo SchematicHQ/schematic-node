@@ -3,12 +3,14 @@
 import type * as Schematic from "../../../../../api/index";
 import * as core from "../../../../../core";
 import type * as serializers from "../../../../index";
+import { BillingProviderType } from "../../../../types/BillingProviderType";
 import { PlanIcon } from "../../../../types/PlanIcon";
 
 export const CreateCustomPlanRequestBody: core.serialization.Schema<
     serializers.CreateCustomPlanRequestBody.Raw,
     Schematic.CreateCustomPlanRequestBody
 > = core.serialization.object({
+    billingProvider: core.serialization.property("billing_provider", BillingProviderType.optional()),
     companyId: core.serialization.property("company_id", core.serialization.string()),
     copiedFromPlanId: core.serialization.property("copied_from_plan_id", core.serialization.string().optional()),
     copiedPriceId: core.serialization.property("copied_price_id", core.serialization.string().optional()),
@@ -19,6 +21,7 @@ export const CreateCustomPlanRequestBody: core.serialization.Schema<
 
 export declare namespace CreateCustomPlanRequestBody {
     export interface Raw {
+        billing_provider?: BillingProviderType.Raw | null;
         company_id: string;
         copied_from_plan_id?: string | null;
         copied_price_id?: string | null;

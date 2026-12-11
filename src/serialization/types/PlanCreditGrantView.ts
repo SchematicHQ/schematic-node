@@ -97,6 +97,10 @@ export const PlanCreditGrantView: core.serialization.ObjectSchema<
         "billing_credit_postpaid_rate_per_unit_decimal",
         core.serialization.string().optional(),
     ),
+    billingCreditPostpaidUserControlled: core.serialization.property(
+        "billing_credit_postpaid_user_controlled",
+        core.serialization.boolean(),
+    ),
     billingMode: core.serialization.property("billing_mode", BillingPlanCreditGrantBillingMode),
     billingProductPriceId: core.serialization.property(
         "billing_product_price_id",
@@ -150,6 +154,7 @@ export declare namespace PlanCreditGrantView {
         billing_credit_postpaid_enabled: boolean;
         billing_credit_postpaid_rate_per_unit?: number | null;
         billing_credit_postpaid_rate_per_unit_decimal?: string | null;
+        billing_credit_postpaid_user_controlled: boolean;
         billing_mode: BillingPlanCreditGrantBillingMode.Raw;
         billing_product_price_id?: string | null;
         company_credit_amount: number;

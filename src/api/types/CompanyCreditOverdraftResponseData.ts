@@ -7,6 +7,8 @@ export interface CompanyCreditOverdraftResponseData {
     adminLimit?: number;
     /** Whether the company's plan lets it set its own overdraft limit for this credit. */
     canChangeLimit: boolean;
+    /** Whether the company's plan lets it turn billing in arrears off for this credit. Turning it back on is always allowed while postpaid_enabled is false. */
+    canDisablePostpaid: boolean;
     /** The limit the company set itself, in credits; null when it has not set one. Ignored while the plan doesn't let it choose, and capped by max_limit. */
     companyLimit?: number;
     creditId: string;
@@ -14,16 +16,20 @@ export interface CompanyCreditOverdraftResponseData {
     currency?: Schematic.Currency;
     /** How far the balance is below zero, in credits. */
     debt: number;
-    /** Who set overdraft_limit: the plan's default, the company, or an admin's cap. */
+    /** Who set overdraft_limit: the plan's default, the company, an admin's cap, or the company's contract when its remaining overdraft room is tighter. */
     limitSource: Schematic.CreditOverdraftLimitSource;
     /** The highest overdraft limit the company may set, in credits: the plan's maximum, or the admin limit when lower; null when neither is set. */
     maxLimit?: number;
-    /** How far the balance may go below zero, in credits; null for no limit. */
+    /** How far the balance may go below zero, in credits, as draws are held to it: the lower of the credit's own limit and its debt plus the room left under the contract's overdraft limit; null for no limit. 0 while postpaid_enabled is false. */
     overdraftLimit?: number;
+    /** The overdraft limit that applies while postpaid_enabled is true, in credits; null for no limit. Equal to overdraft_limit while it is on, and the limit that applies again once it is turned back on. */
+    overdraftLimitWhenOn?: number;
     /** The plan's overdraft limit for a company that has not set its own, in credits; null for no limit. */
     planDefaultLimit?: number;
     /** The highest limit the plan lets a company choose, in credits, before any admin limit; null when the plan sets no maximum. */
     planMaxLimit?: number;
+    /** Whether usage may continue past a zero balance, billed in arrears. False when the company or an admin turned it off; charges accrued before that still invoice. */
+    postpaidEnabled: boolean;
     /** Amount charged per credit consumed past zero, in the currency's minor unit. */
     postpaidRatePerUnit?: number;
     /** Decimal form of postpaid_rate_per_unit, for rates finer than one minor unit. */

@@ -27,6 +27,7 @@ export const CreditCompanyGrantView: core.serialization.ObjectSchema<
     companyLicenseId: core.serialization.property("company_license_id", core.serialization.string().optional()),
     companyName: core.serialization.property("company_name", core.serialization.string()),
     createdAt: core.serialization.property("created_at", core.serialization.date()),
+    creditBundleName: core.serialization.property("credit_bundle_name", core.serialization.string().optional()),
     creditDescription: core.serialization.property("credit_description", core.serialization.string()),
     creditIcon: core.serialization.property("credit_icon", core.serialization.string().optional()),
     creditName: core.serialization.property("credit_name", core.serialization.string()),
@@ -78,6 +79,7 @@ export declare namespace CreditCompanyGrantView {
         company_license_id?: string | null;
         company_name: string;
         created_at: string;
+        credit_bundle_name?: string | null;
         credit_description: string;
         credit_icon?: string | null;
         credit_name: string;

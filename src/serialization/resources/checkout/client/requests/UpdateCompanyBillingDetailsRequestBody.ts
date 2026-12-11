@@ -13,6 +13,7 @@ export const UpdateCompanyBillingDetailsRequestBody: core.serialization.Schema<
 > = core.serialization.object({
     address: CustomerBillingAddress.optional(),
     email: core.serialization.string().optional(),
+    legalName: core.serialization.property("legal_name", core.serialization.string().optional()),
     phone: core.serialization.string().optional(),
     taxId: core.serialization.property("tax_id", TaxIdInput.optional()),
     values: core.serialization.list(CheckoutFieldValue),
@@ -22,6 +23,7 @@ export declare namespace UpdateCompanyBillingDetailsRequestBody {
     export interface Raw {
         address?: CustomerBillingAddress.Raw | null;
         email?: string | null;
+        legal_name?: string | null;
         phone?: string | null;
         tax_id?: TaxIdInput.Raw | null;
         values: CheckoutFieldValue.Raw[];

@@ -38,6 +38,7 @@ export const RulesengineCompany: core.serialization.ObjectSchema<
     id: core.serialization.string(),
     keys: core.serialization.record(core.serialization.string(), core.serialization.string()),
     metrics: core.serialization.list(RulesengineCompanyMetric),
+    parentId: core.serialization.property("parent_id", core.serialization.string().optional()),
     planIds: core.serialization.property("plan_ids", core.serialization.list(core.serialization.string())),
     planVersionIds: core.serialization.property(
         "plan_version_ids",
@@ -61,6 +62,7 @@ export declare namespace RulesengineCompany {
         id: string;
         keys: Record<string, string>;
         metrics: RulesengineCompanyMetric.Raw[];
+        parent_id?: string | null;
         plan_ids: string[];
         plan_version_ids: string[];
         rules: RulesengineRule.Raw[];

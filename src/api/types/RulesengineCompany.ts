@@ -14,6 +14,7 @@ export interface RulesengineCompany {
     id: string;
     keys: Record<string, string>;
     metrics: Schematic.RulesengineCompanyMetric[];
+    parentId?: string;
     planIds: string[];
     planVersionIds: string[];
     rules: Schematic.RulesengineRule[];

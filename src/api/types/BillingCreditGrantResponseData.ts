@@ -10,6 +10,8 @@ export interface BillingCreditGrantResponseData {
     createdAt: Date;
     /** The catalog bundle this grant was issued from, when the company bought one. */
     creditBundleId?: string;
+    /** Name of the catalog bundle this grant was issued from. */
+    creditBundleName?: string;
     creditIcon?: string;
     creditId: string;
     creditName: string;
@@ -36,6 +38,7 @@ export interface BillingCreditGrantResponseData {
     settled?: number;
     /** For rollover grants, the ID of the source grant that this grant rolled from. */
     sourceGrantId?: string;
+    /** Deprecated; compose the label from grant_reason, plan_name, license_name, credit_bundle_name and price. */
     sourceLabel: string;
     transfers?: Schematic.CreditTransferResponseData[];
     updatedAt: Date;

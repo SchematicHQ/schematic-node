@@ -4,15 +4,21 @@ import type * as Schematic from "../index";
 
 export interface CustomPlanBillingResponseData {
     activationStrategy: Schematic.CustomPlanActivationStrategy;
+    /** True while a first publish waits for its billing_start_date. No subscription exists yet, the company stays on its current plan, and the subscription starts on that date. Cancel it with the cancel endpoint. */
+    awaitingStart: boolean;
     /** The billing period renewal date pinned when the subscription started, when one was set. When no invoice exists yet, the first invoice is raised on this date. */
     billingCycleAnchor?: Date;
     /** The company that pays for the subscription, when it isn't the plan's company. Null when the company pays for itself. */
     billingEntityId?: string;
-    /** The date the contract term starts, when the operator pinned one. A past date was backdated onto the subscription so the first period runs from the contract date rather than from finalization. */
+    /** The date the contract term starts, when the operator pinned one. A past date was backdated onto the subscription so the first period runs from the contract date rather than from finalization. While awaiting_start is true, the date the subscription will start. */
     billingStartDate?: Date;
     /** The checkout this billing record was created from, when it was created from one. */
     checkoutId?: string;
+    /** How the invoices this record covers are collected: sent to the customer, or charged to the payment method on file. */
+    collectionMethod: Schematic.BillingCollectionMethod;
     companyId: string;
+    /** The Stripe coupon this record applies, when it has one. */
+    couponExternalId?: string;
     createdAt: Date;
     daysUntilDue: number;
     /** When a custom plan that doesn't renew ends: the renewal the subscription stops on and the company moves to the fallback plan. Null for a plan that renews. */

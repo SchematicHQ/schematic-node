@@ -5,6 +5,7 @@ import * as core from "../../../../../core";
 import type * as serializers from "../../../../index";
 import { PlanBundleCreditGrantRequestBody } from "../../../../types/PlanBundleCreditGrantRequestBody";
 import { PlanBundleEntitlementRequestBody } from "../../../../types/PlanBundleEntitlementRequestBody";
+import { PlanVersionTerm } from "../../../../types/PlanVersionTerm";
 import { RenewalDestinationRequestBody } from "../../../../types/RenewalDestinationRequestBody";
 import { RenewalPolicy } from "../../../../types/RenewalPolicy";
 import { UpdatePlanRequestBody } from "../../../../types/UpdatePlanRequestBody";
@@ -24,6 +25,7 @@ export const UpdatePlanBundleRequestBody: core.serialization.Schema<
     planVersionId: core.serialization.property("plan_version_id", core.serialization.string().optional()),
     renewalDestination: core.serialization.property("renewal_destination", RenewalDestinationRequestBody.optional()),
     renewalPolicy: core.serialization.property("renewal_policy", RenewalPolicy.optional()),
+    term: PlanVersionTerm.optional(),
 });
 
 export declare namespace UpdatePlanBundleRequestBody {
@@ -35,5 +37,6 @@ export declare namespace UpdatePlanBundleRequestBody {
         plan_version_id?: string | null;
         renewal_destination?: RenewalDestinationRequestBody.Raw | null;
         renewal_policy?: RenewalPolicy.Raw | null;
+        term?: PlanVersionTerm.Raw | null;
     }
 }

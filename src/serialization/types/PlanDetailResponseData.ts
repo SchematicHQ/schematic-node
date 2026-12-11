@@ -30,6 +30,7 @@ export const PlanDetailResponseData: core.serialization.ObjectSchema<
         BillingLinkedResourceResponseData.optional(),
     ),
     billingProduct: core.serialization.property("billing_product", BillingProductDetailResponseData.optional()),
+    billingProvider: core.serialization.property("billing_provider", BillingProviderType.optional()),
     billingStrategy: core.serialization.property("billing_strategy", BillingStrategy),
     catalogs: core.serialization.list(PlanCatalogMembershipResponseData).optional(),
     chargeType: core.serialization.property("charge_type", ChargeType),
@@ -75,6 +76,7 @@ export declare namespace PlanDetailResponseData {
         audience_type?: string | null;
         billing_linked_resource?: BillingLinkedResourceResponseData.Raw | null;
         billing_product?: BillingProductDetailResponseData.Raw | null;
+        billing_provider?: BillingProviderType.Raw | null;
         billing_strategy: BillingStrategy.Raw;
         catalogs?: PlanCatalogMembershipResponseData.Raw[] | null;
         charge_type: ChargeType.Raw;

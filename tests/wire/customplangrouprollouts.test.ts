@@ -296,6 +296,7 @@ describe("CustomplangrouprolloutsClient", () => {
         const rawRequestBody = { company_id: "company_id" };
         const rawResponseBody = {
             data: {
+                base_version_id: "base_version_id",
                 created_at: "2024-01-15T09:30:00Z",
                 description: "description",
                 environment_id: "environment_id",
@@ -306,6 +307,7 @@ describe("CustomplangrouprolloutsClient", () => {
                 plan_type: "plan",
                 renewal_destination: { billing_period: "monthly", plan_id: "plan_id" },
                 renewal_policy: "auto_renew",
+                starts_at: "2024-01-15T09:30:00Z",
                 status: "published",
                 updated_at: "2024-01-15T09:30:00Z",
                 version: 1000000,
@@ -327,6 +329,7 @@ describe("CustomplangrouprolloutsClient", () => {
         });
         expect(response).toEqual({
             data: {
+                baseVersionId: "base_version_id",
                 createdAt: new Date("2024-01-15T09:30:00.000Z"),
                 description: "description",
                 environmentId: "environment_id",
@@ -340,6 +343,7 @@ describe("CustomplangrouprolloutsClient", () => {
                     planId: "plan_id",
                 },
                 renewalPolicy: "auto_renew",
+                startsAt: new Date("2024-01-15T09:30:00.000Z"),
                 status: "published",
                 updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                 version: 1000000,

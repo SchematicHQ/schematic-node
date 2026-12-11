@@ -11,6 +11,7 @@ import { OrderedPlansInGroup } from "../../../../types/OrderedPlansInGroup";
 import { PlanGroupBundleOrder } from "../../../../types/PlanGroupBundleOrder";
 import { ProrationBehavior } from "../../../../types/ProrationBehavior";
 import { ScheduledDowngradeConfigBehavior } from "../../../../types/ScheduledDowngradeConfigBehavior";
+import { UpgradeActivation } from "../../../../types/UpgradeActivation";
 
 export const CreatePlanGroupRequestBody: core.serialization.Schema<
     serializers.CreatePlanGroupRequestBody.Raw,
@@ -98,6 +99,7 @@ export const CreatePlanGroupRequestBody: core.serialization.Schema<
         "trial_payment_method_required",
         core.serialization.boolean().optional(),
     ),
+    upgradeActivation: core.serialization.property("upgrade_activation", UpgradeActivation.optional()),
 });
 
 export declare namespace CreatePlanGroupRequestBody {
@@ -142,5 +144,6 @@ export declare namespace CreatePlanGroupRequestBody {
         trial_expiry_plan_id?: string | null;
         trial_expiry_plan_price_id?: string | null;
         trial_payment_method_required?: boolean | null;
+        upgrade_activation?: UpgradeActivation.Raw | null;
     }
 }

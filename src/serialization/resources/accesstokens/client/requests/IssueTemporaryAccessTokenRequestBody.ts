@@ -9,6 +9,12 @@ export const IssueTemporaryAccessTokenRequestBody: core.serialization.Schema<
     Schematic.IssueTemporaryAccessTokenRequestBody
 > = core.serialization.object({
     lookup: core.serialization.record(core.serialization.string(), core.serialization.string()),
+    scopes: core.serialization
+        .record(
+            core.serialization.string(),
+            core.serialization.record(core.serialization.string(), core.serialization.string()),
+        )
+        .optional(),
     userLookup: core.serialization.property(
         "user_lookup",
         core.serialization.record(core.serialization.string(), core.serialization.string()).optional(),
@@ -18,6 +24,7 @@ export const IssueTemporaryAccessTokenRequestBody: core.serialization.Schema<
 export declare namespace IssueTemporaryAccessTokenRequestBody {
     export interface Raw {
         lookup: Record<string, string>;
+        scopes?: Record<string, Record<string, string>> | null;
         user_lookup?: Record<string, string> | null;
     }
 }

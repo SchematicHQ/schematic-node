@@ -21,6 +21,7 @@ describe("PlansClient", () => {
                                 billing_credit_can_buy_bundles: true,
                                 billing_credit_overdraft_user_controlled: true,
                                 billing_credit_postpaid_enabled: true,
+                                billing_credit_postpaid_user_controlled: true,
                                 billing_mode: "granted",
                                 company_credit_amount: 1000000,
                                 created_at: "2024-01-15T09:30:00Z",
@@ -218,6 +219,8 @@ describe("PlansClient", () => {
                 custom_plan_billings: [
                     {
                         activation_strategy: "on_payment",
+                        awaiting_start: true,
+                        collection_method: "charge_automatically",
                         company_id: "company_id",
                         created_at: "2024-01-15T09:30:00Z",
                         days_until_due: 1000000,
@@ -235,6 +238,43 @@ describe("PlansClient", () => {
                         send_invoice: true,
                         status: "active",
                         updated_at: "2024-01-15T09:30:00Z",
+                    },
+                ],
+                custom_plan_rules: [
+                    {
+                        account_id: "account_id",
+                        condition_groups: [
+                            {
+                                conditions: [
+                                    {
+                                        account_id: "account_id",
+                                        condition_type: "base_plan",
+                                        environment_id: "environment_id",
+                                        id: "id",
+                                        operator: "eq",
+                                        resource_ids: ["resource_ids"],
+                                        trait_value: "trait_value",
+                                    },
+                                ],
+                            },
+                        ],
+                        conditions: [
+                            {
+                                account_id: "account_id",
+                                condition_type: "base_plan",
+                                environment_id: "environment_id",
+                                id: "id",
+                                operator: "eq",
+                                resource_ids: ["resource_ids"],
+                                trait_value: "trait_value",
+                            },
+                        ],
+                        environment_id: "environment_id",
+                        id: "id",
+                        name: "name",
+                        priority: 1000000,
+                        rule_type: "company_override",
+                        value: true,
                     },
                 ],
                 default_payment_method: {
@@ -270,6 +310,43 @@ describe("PlansClient", () => {
                 ],
                 environment_id: "environment_id",
                 id: "id",
+                inherited_rules: [
+                    {
+                        account_id: "account_id",
+                        condition_groups: [
+                            {
+                                conditions: [
+                                    {
+                                        account_id: "account_id",
+                                        condition_type: "base_plan",
+                                        environment_id: "environment_id",
+                                        id: "id",
+                                        operator: "eq",
+                                        resource_ids: ["resource_ids"],
+                                        trait_value: "trait_value",
+                                    },
+                                ],
+                            },
+                        ],
+                        conditions: [
+                            {
+                                account_id: "account_id",
+                                condition_type: "base_plan",
+                                environment_id: "environment_id",
+                                id: "id",
+                                operator: "eq",
+                                resource_ids: ["resource_ids"],
+                                trait_value: "trait_value",
+                            },
+                        ],
+                        environment_id: "environment_id",
+                        id: "id",
+                        name: "name",
+                        priority: 1000000,
+                        rule_type: "company_override",
+                        value: true,
+                    },
+                ],
                 keys: [
                     {
                         created_at: "2024-01-15T09:30:00Z",
@@ -300,6 +377,14 @@ describe("PlansClient", () => {
                     },
                 ],
                 name: "name",
+                next_term_failure: {
+                    error_message: "error_message",
+                    migration_id: "migration_id",
+                    plan_id: "plan_id",
+                    started: true,
+                    starts_at: "2024-01-15T09:30:00Z",
+                    to_plan_version_id: "to_plan_version_id",
+                },
                 parent: { id: "id", keys: { key: "value" }, name: "name" },
                 payment_methods: [
                     {
@@ -315,9 +400,11 @@ describe("PlansClient", () => {
                 ],
                 pending_migration: {
                     effective_at: "2024-01-15T09:30:00Z",
+                    ends_at: "2024-01-15T09:30:00Z",
                     migration_id: "migration_id",
                     proration_behavior: "always_invoice",
                     strategy: "end_of_billing_period",
+                    term: "current_term",
                     to_plan_id: "to_plan_id",
                     to_plan_name: "to_plan_name",
                     to_plan_version_id: "to_plan_version_id",
@@ -337,6 +424,7 @@ describe("PlansClient", () => {
                             billing_credit_can_buy_bundles: true,
                             billing_credit_overdraft_user_controlled: true,
                             billing_credit_postpaid_enabled: true,
+                            billing_credit_postpaid_user_controlled: true,
                             billing_mode: "granted",
                             company_credit_amount: 1000000,
                             created_at: "2024-01-15T09:30:00Z",
@@ -449,6 +537,7 @@ describe("PlansClient", () => {
                                 billingCreditCanBuyBundles: true,
                                 billingCreditOverdraftUserControlled: true,
                                 billingCreditPostpaidEnabled: true,
+                                billingCreditPostpaidUserControlled: true,
                                 billingMode: "granted",
                                 companyCreditAmount: 1000000,
                                 createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -650,6 +739,8 @@ describe("PlansClient", () => {
                 customPlanBillings: [
                     {
                         activationStrategy: "on_payment",
+                        awaitingStart: true,
+                        collectionMethod: "charge_automatically",
                         companyId: "company_id",
                         createdAt: new Date("2024-01-15T09:30:00.000Z"),
                         daysUntilDue: 1000000,
@@ -667,6 +758,43 @@ describe("PlansClient", () => {
                         sendInvoice: true,
                         status: "active",
                         updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                    },
+                ],
+                customPlanRules: [
+                    {
+                        accountId: "account_id",
+                        conditionGroups: [
+                            {
+                                conditions: [
+                                    {
+                                        accountId: "account_id",
+                                        conditionType: "base_plan",
+                                        environmentId: "environment_id",
+                                        id: "id",
+                                        operator: "eq",
+                                        resourceIds: ["resource_ids"],
+                                        traitValue: "trait_value",
+                                    },
+                                ],
+                            },
+                        ],
+                        conditions: [
+                            {
+                                accountId: "account_id",
+                                conditionType: "base_plan",
+                                environmentId: "environment_id",
+                                id: "id",
+                                operator: "eq",
+                                resourceIds: ["resource_ids"],
+                                traitValue: "trait_value",
+                            },
+                        ],
+                        environmentId: "environment_id",
+                        id: "id",
+                        name: "name",
+                        priority: 1000000,
+                        ruleType: "company_override",
+                        value: true,
                     },
                 ],
                 defaultPaymentMethod: {
@@ -708,6 +836,43 @@ describe("PlansClient", () => {
                 ],
                 environmentId: "environment_id",
                 id: "id",
+                inheritedRules: [
+                    {
+                        accountId: "account_id",
+                        conditionGroups: [
+                            {
+                                conditions: [
+                                    {
+                                        accountId: "account_id",
+                                        conditionType: "base_plan",
+                                        environmentId: "environment_id",
+                                        id: "id",
+                                        operator: "eq",
+                                        resourceIds: ["resource_ids"],
+                                        traitValue: "trait_value",
+                                    },
+                                ],
+                            },
+                        ],
+                        conditions: [
+                            {
+                                accountId: "account_id",
+                                conditionType: "base_plan",
+                                environmentId: "environment_id",
+                                id: "id",
+                                operator: "eq",
+                                resourceIds: ["resource_ids"],
+                                traitValue: "trait_value",
+                            },
+                        ],
+                        environmentId: "environment_id",
+                        id: "id",
+                        name: "name",
+                        priority: 1000000,
+                        ruleType: "company_override",
+                        value: true,
+                    },
+                ],
                 keys: [
                     {
                         createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -738,6 +903,14 @@ describe("PlansClient", () => {
                     },
                 ],
                 name: "name",
+                nextTermFailure: {
+                    errorMessage: "error_message",
+                    migrationId: "migration_id",
+                    planId: "plan_id",
+                    started: true,
+                    startsAt: new Date("2024-01-15T09:30:00.000Z"),
+                    toPlanVersionId: "to_plan_version_id",
+                },
                 parent: {
                     id: "id",
                     keys: {
@@ -759,9 +932,11 @@ describe("PlansClient", () => {
                 ],
                 pendingMigration: {
                     effectiveAt: new Date("2024-01-15T09:30:00.000Z"),
+                    endsAt: new Date("2024-01-15T09:30:00.000Z"),
                     migrationId: "migration_id",
                     prorationBehavior: "always_invoice",
                     strategy: "end_of_billing_period",
+                    term: "current_term",
                     toPlanId: "to_plan_id",
                     toPlanName: "to_plan_name",
                     toPlanVersionId: "to_plan_version_id",
@@ -781,6 +956,7 @@ describe("PlansClient", () => {
                             billingCreditCanBuyBundles: true,
                             billingCreditOverdraftUserControlled: true,
                             billingCreditPostpaidEnabled: true,
+                            billingCreditPostpaidUserControlled: true,
                             billingMode: "granted",
                             companyCreditAmount: 1000000,
                             createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -997,11 +1173,14 @@ describe("PlansClient", () => {
             data: [
                 {
                     activation_strategy: "on_payment",
+                    awaiting_start: true,
                     billing_cycle_anchor: "2024-01-15T09:30:00Z",
                     billing_entity_id: "billing_entity_id",
                     billing_start_date: "2024-01-15T09:30:00Z",
                     checkout_id: "checkout_id",
+                    collection_method: "charge_automatically",
                     company_id: "company_id",
+                    coupon_external_id: "coupon_external_id",
                     created_at: "2024-01-15T09:30:00Z",
                     days_until_due: 1000000,
                     end_date: "2024-01-15T09:30:00Z",
@@ -1058,11 +1237,14 @@ describe("PlansClient", () => {
             data: [
                 {
                     activationStrategy: "on_payment",
+                    awaitingStart: true,
                     billingCycleAnchor: new Date("2024-01-15T09:30:00.000Z"),
                     billingEntityId: "billing_entity_id",
                     billingStartDate: new Date("2024-01-15T09:30:00.000Z"),
                     checkoutId: "checkout_id",
+                    collectionMethod: "charge_automatically",
                     companyId: "company_id",
+                    couponExternalId: "coupon_external_id",
                     createdAt: new Date("2024-01-15T09:30:00.000Z"),
                     daysUntilDue: 1000000,
                     endDate: new Date("2024-01-15T09:30:00.000Z"),
@@ -1197,6 +1379,216 @@ describe("PlansClient", () => {
         }).rejects.toThrow(Schematic.InternalServerError);
     });
 
+    test("cancelScheduledCustomPlanBilling (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { key: "value" };
+        const rawResponseBody = {
+            data: {
+                activation_strategy: "on_payment",
+                awaiting_start: true,
+                billing_cycle_anchor: "2024-01-15T09:30:00Z",
+                billing_entity_id: "billing_entity_id",
+                billing_start_date: "2024-01-15T09:30:00Z",
+                checkout_id: "checkout_id",
+                collection_method: "charge_automatically",
+                company_id: "company_id",
+                coupon_external_id: "coupon_external_id",
+                created_at: "2024-01-15T09:30:00Z",
+                days_until_due: 1000000,
+                end_date: "2024-01-15T09:30:00Z",
+                external_invoice_id: "external_invoice_id",
+                id: "id",
+                migration_id: "migration_id",
+                paid_at: "2024-01-15T09:30:00Z",
+                plan_billing_source: "amendment",
+                plan_id: "plan_id",
+                problems: [
+                    { blocking: true, code: "add_on_conflicts_with_plan", message: "message", source: "provider" },
+                ],
+                prorate_first_period: true,
+                published_at: "2024-01-15T09:30:00Z",
+                send_invoice: true,
+                status: "active",
+                stripe_invoice_url: "stripe_invoice_url",
+                updated_at: "2024-01-15T09:30:00Z",
+            },
+            params: { key: "value" },
+        };
+
+        server
+            .mockEndpoint()
+            .put("/custom-plan-billings/custom_plan_billing_id/cancel")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.plans.cancelScheduledCustomPlanBilling("custom_plan_billing_id", {
+            key: "value",
+        });
+        expect(response).toEqual({
+            data: {
+                activationStrategy: "on_payment",
+                awaitingStart: true,
+                billingCycleAnchor: new Date("2024-01-15T09:30:00.000Z"),
+                billingEntityId: "billing_entity_id",
+                billingStartDate: new Date("2024-01-15T09:30:00.000Z"),
+                checkoutId: "checkout_id",
+                collectionMethod: "charge_automatically",
+                companyId: "company_id",
+                couponExternalId: "coupon_external_id",
+                createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                daysUntilDue: 1000000,
+                endDate: new Date("2024-01-15T09:30:00.000Z"),
+                externalInvoiceId: "external_invoice_id",
+                id: "id",
+                migrationId: "migration_id",
+                paidAt: new Date("2024-01-15T09:30:00.000Z"),
+                planBillingSource: "amendment",
+                planId: "plan_id",
+                problems: [
+                    {
+                        blocking: true,
+                        code: "add_on_conflicts_with_plan",
+                        message: "message",
+                        source: "provider",
+                    },
+                ],
+                prorateFirstPeriod: true,
+                publishedAt: new Date("2024-01-15T09:30:00.000Z"),
+                sendInvoice: true,
+                status: "active",
+                stripeInvoiceUrl: "stripe_invoice_url",
+                updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+            },
+            params: {
+                key: "value",
+            },
+        });
+    });
+
+    test("cancelScheduledCustomPlanBilling (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { string: { key: "value" } };
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .put("/custom-plan-billings/custom_plan_billing_id/cancel")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.plans.cancelScheduledCustomPlanBilling("custom_plan_billing_id", {
+                string: {
+                    key: "value",
+                },
+            });
+        }).rejects.toThrow(Schematic.BadRequestError);
+    });
+
+    test("cancelScheduledCustomPlanBilling (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { string: { key: "value" } };
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .put("/custom-plan-billings/custom_plan_billing_id/cancel")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.plans.cancelScheduledCustomPlanBilling("custom_plan_billing_id", {
+                string: {
+                    key: "value",
+                },
+            });
+        }).rejects.toThrow(Schematic.UnauthorizedError);
+    });
+
+    test("cancelScheduledCustomPlanBilling (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { string: { key: "value" } };
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .put("/custom-plan-billings/custom_plan_billing_id/cancel")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.plans.cancelScheduledCustomPlanBilling("custom_plan_billing_id", {
+                string: {
+                    key: "value",
+                },
+            });
+        }).rejects.toThrow(Schematic.ForbiddenError);
+    });
+
+    test("cancelScheduledCustomPlanBilling (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { string: { key: "value" } };
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .put("/custom-plan-billings/custom_plan_billing_id/cancel")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.plans.cancelScheduledCustomPlanBilling("custom_plan_billing_id", {
+                string: {
+                    key: "value",
+                },
+            });
+        }).rejects.toThrow(Schematic.NotFoundError);
+    });
+
+    test("cancelScheduledCustomPlanBilling (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { string: { key: "value" } };
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .put("/custom-plan-billings/custom_plan_billing_id/cancel")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.plans.cancelScheduledCustomPlanBilling("custom_plan_billing_id", {
+                string: {
+                    key: "value",
+                },
+            });
+        }).rejects.toThrow(Schematic.InternalServerError);
+    });
+
     test("markCustomPlanBillingPaid (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
@@ -1204,11 +1596,14 @@ describe("PlansClient", () => {
         const rawResponseBody = {
             data: {
                 activation_strategy: "on_payment",
+                awaiting_start: true,
                 billing_cycle_anchor: "2024-01-15T09:30:00Z",
                 billing_entity_id: "billing_entity_id",
                 billing_start_date: "2024-01-15T09:30:00Z",
                 checkout_id: "checkout_id",
+                collection_method: "charge_automatically",
                 company_id: "company_id",
+                coupon_external_id: "coupon_external_id",
                 created_at: "2024-01-15T09:30:00Z",
                 days_until_due: 1000000,
                 end_date: "2024-01-15T09:30:00Z",
@@ -1246,11 +1641,14 @@ describe("PlansClient", () => {
         expect(response).toEqual({
             data: {
                 activationStrategy: "on_payment",
+                awaitingStart: true,
                 billingCycleAnchor: new Date("2024-01-15T09:30:00.000Z"),
                 billingEntityId: "billing_entity_id",
                 billingStartDate: new Date("2024-01-15T09:30:00.000Z"),
                 checkoutId: "checkout_id",
+                collectionMethod: "charge_automatically",
                 companyId: "company_id",
+                couponExternalId: "coupon_external_id",
                 createdAt: new Date("2024-01-15T09:30:00.000Z"),
                 daysUntilDue: 1000000,
                 endDate: new Date("2024-01-15T09:30:00.000Z"),
@@ -1408,11 +1806,14 @@ describe("PlansClient", () => {
         const rawResponseBody = {
             data: {
                 activation_strategy: "on_payment",
+                awaiting_start: true,
                 billing_cycle_anchor: "2024-01-15T09:30:00Z",
                 billing_entity_id: "billing_entity_id",
                 billing_start_date: "2024-01-15T09:30:00Z",
                 checkout_id: "checkout_id",
+                collection_method: "charge_automatically",
                 company_id: "company_id",
+                coupon_external_id: "coupon_external_id",
                 created_at: "2024-01-15T09:30:00Z",
                 days_until_due: 1000000,
                 end_date: "2024-01-15T09:30:00Z",
@@ -1450,11 +1851,14 @@ describe("PlansClient", () => {
         expect(response).toEqual({
             data: {
                 activationStrategy: "on_payment",
+                awaitingStart: true,
                 billingCycleAnchor: new Date("2024-01-15T09:30:00.000Z"),
                 billingEntityId: "billing_entity_id",
                 billingStartDate: new Date("2024-01-15T09:30:00.000Z"),
                 checkoutId: "checkout_id",
+                collectionMethod: "charge_automatically",
                 companyId: "company_id",
+                couponExternalId: "coupon_external_id",
                 createdAt: new Date("2024-01-15T09:30:00.000Z"),
                 daysUntilDue: 1000000,
                 endDate: new Date("2024-01-15T09:30:00.000Z"),
@@ -1602,6 +2006,7 @@ describe("PlansClient", () => {
         const rawResponseBody = {
             data: {
                 active_version: {
+                    base_version_id: "base_version_id",
                     created_at: "2024-01-15T09:30:00Z",
                     description: "description",
                     environment_id: "environment_id",
@@ -1612,6 +2017,7 @@ describe("PlansClient", () => {
                     plan_type: "plan",
                     renewal_destination: { billing_period: "monthly", plan_id: "plan_id" },
                     renewal_policy: "auto_renew",
+                    starts_at: "2024-01-15T09:30:00Z",
                     status: "published",
                     updated_at: "2024-01-15T09:30:00Z",
                     version: 1000000,
@@ -1648,6 +2054,7 @@ describe("PlansClient", () => {
                     subscription_count: 1000000,
                     updated_at: "2024-01-15T09:30:00Z",
                 },
+                billing_provider: "metronome",
                 billing_strategy: "schematic_managed",
                 catalogs: [{ id: "id", name: "name" }],
                 charge_type: "free",
@@ -1676,6 +2083,7 @@ describe("PlansClient", () => {
                 currency_prices: [{ currency: "aed" }],
                 description: "description",
                 draft_version: {
+                    base_version_id: "base_version_id",
                     created_at: "2024-01-15T09:30:00Z",
                     description: "description",
                     environment_id: "environment_id",
@@ -1686,6 +2094,7 @@ describe("PlansClient", () => {
                     plan_type: "plan",
                     renewal_destination: { billing_period: "monthly", plan_id: "plan_id" },
                     renewal_policy: "auto_renew",
+                    starts_at: "2024-01-15T09:30:00Z",
                     status: "published",
                     updated_at: "2024-01-15T09:30:00Z",
                     version: 1000000,
@@ -1796,6 +2205,7 @@ describe("PlansClient", () => {
                         plan_id: "plan_id",
                         plan_name: "plan_name",
                         postpaid_enabled: true,
+                        postpaid_user_controlled: true,
                         price_tiers: [{ from: 1000000 }],
                         rollover_percentage: 1000000,
                         scaling: "fixed",
@@ -1892,6 +2302,7 @@ describe("PlansClient", () => {
         expect(response).toEqual({
             data: {
                 activeVersion: {
+                    baseVersionId: "base_version_id",
                     createdAt: new Date("2024-01-15T09:30:00.000Z"),
                     description: "description",
                     environmentId: "environment_id",
@@ -1905,6 +2316,7 @@ describe("PlansClient", () => {
                         planId: "plan_id",
                     },
                     renewalPolicy: "auto_renew",
+                    startsAt: new Date("2024-01-15T09:30:00.000Z"),
                     status: "published",
                     updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                     version: 1000000,
@@ -1941,6 +2353,7 @@ describe("PlansClient", () => {
                     subscriptionCount: 1000000,
                     updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                 },
+                billingProvider: "metronome",
                 billingStrategy: "schematic_managed",
                 catalogs: [
                     {
@@ -1982,6 +2395,7 @@ describe("PlansClient", () => {
                 ],
                 description: "description",
                 draftVersion: {
+                    baseVersionId: "base_version_id",
                     createdAt: new Date("2024-01-15T09:30:00.000Z"),
                     description: "description",
                     environmentId: "environment_id",
@@ -1995,6 +2409,7 @@ describe("PlansClient", () => {
                         planId: "plan_id",
                     },
                     renewalPolicy: "auto_renew",
+                    startsAt: new Date("2024-01-15T09:30:00.000Z"),
                     status: "published",
                     updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                     version: 1000000,
@@ -2130,6 +2545,7 @@ describe("PlansClient", () => {
                         planId: "plan_id",
                         planName: "plan_name",
                         postpaidEnabled: true,
+                        postpaidUserControlled: true,
                         priceTiers: [
                             {
                                 from: 1000000,
@@ -2389,6 +2805,7 @@ describe("PlansClient", () => {
                         subscription_count: 1000000,
                         updated_at: "2024-01-15T09:30:00Z",
                     },
+                    billing_provider: "metronome",
                     billing_strategy: "schematic_managed",
                     catalogs: [{ id: "id", name: "name" }],
                     charge_type: "free",
@@ -2535,6 +2952,7 @@ describe("PlansClient", () => {
                             plan_id: "plan_id",
                             plan_name: "plan_name",
                             postpaid_enabled: true,
+                            postpaid_user_controlled: true,
                             price_tiers: [{ from: 1000000 }],
                             rollover_percentage: 1000000,
                             scaling: "fixed",
@@ -2700,6 +3118,7 @@ describe("PlansClient", () => {
                         subscriptionCount: 1000000,
                         updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                     },
+                    billingProvider: "metronome",
                     billingStrategy: "schematic_managed",
                     catalogs: [
                         {
@@ -2884,6 +3303,7 @@ describe("PlansClient", () => {
                             planId: "plan_id",
                             planName: "plan_name",
                             postpaidEnabled: true,
+                            postpaidUserControlled: true,
                             priceTiers: [
                                 {
                                     from: 1000000,
@@ -3061,6 +3481,7 @@ describe("PlansClient", () => {
         const rawResponseBody = {
             data: {
                 active_version: {
+                    base_version_id: "base_version_id",
                     created_at: "2024-01-15T09:30:00Z",
                     description: "description",
                     environment_id: "environment_id",
@@ -3071,6 +3492,7 @@ describe("PlansClient", () => {
                     plan_type: "plan",
                     renewal_destination: { billing_period: "monthly", plan_id: "plan_id" },
                     renewal_policy: "auto_renew",
+                    starts_at: "2024-01-15T09:30:00Z",
                     status: "published",
                     updated_at: "2024-01-15T09:30:00Z",
                     version: 1000000,
@@ -3107,6 +3529,7 @@ describe("PlansClient", () => {
                     subscription_count: 1000000,
                     updated_at: "2024-01-15T09:30:00Z",
                 },
+                billing_provider: "metronome",
                 billing_strategy: "schematic_managed",
                 catalogs: [{ id: "id", name: "name" }],
                 charge_type: "free",
@@ -3135,6 +3558,7 @@ describe("PlansClient", () => {
                 currency_prices: [{ currency: "aed" }],
                 description: "description",
                 draft_version: {
+                    base_version_id: "base_version_id",
                     created_at: "2024-01-15T09:30:00Z",
                     description: "description",
                     environment_id: "environment_id",
@@ -3145,6 +3569,7 @@ describe("PlansClient", () => {
                     plan_type: "plan",
                     renewal_destination: { billing_period: "monthly", plan_id: "plan_id" },
                     renewal_policy: "auto_renew",
+                    starts_at: "2024-01-15T09:30:00Z",
                     status: "published",
                     updated_at: "2024-01-15T09:30:00Z",
                     version: 1000000,
@@ -3255,6 +3680,7 @@ describe("PlansClient", () => {
                         plan_id: "plan_id",
                         plan_name: "plan_name",
                         postpaid_enabled: true,
+                        postpaid_user_controlled: true,
                         price_tiers: [{ from: 1000000 }],
                         rollover_percentage: 1000000,
                         scaling: "fixed",
@@ -3351,6 +3777,7 @@ describe("PlansClient", () => {
         expect(response).toEqual({
             data: {
                 activeVersion: {
+                    baseVersionId: "base_version_id",
                     createdAt: new Date("2024-01-15T09:30:00.000Z"),
                     description: "description",
                     environmentId: "environment_id",
@@ -3364,6 +3791,7 @@ describe("PlansClient", () => {
                         planId: "plan_id",
                     },
                     renewalPolicy: "auto_renew",
+                    startsAt: new Date("2024-01-15T09:30:00.000Z"),
                     status: "published",
                     updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                     version: 1000000,
@@ -3400,6 +3828,7 @@ describe("PlansClient", () => {
                     subscriptionCount: 1000000,
                     updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                 },
+                billingProvider: "metronome",
                 billingStrategy: "schematic_managed",
                 catalogs: [
                     {
@@ -3441,6 +3870,7 @@ describe("PlansClient", () => {
                 ],
                 description: "description",
                 draftVersion: {
+                    baseVersionId: "base_version_id",
                     createdAt: new Date("2024-01-15T09:30:00.000Z"),
                     description: "description",
                     environmentId: "environment_id",
@@ -3454,6 +3884,7 @@ describe("PlansClient", () => {
                         planId: "plan_id",
                     },
                     renewalPolicy: "auto_renew",
+                    startsAt: new Date("2024-01-15T09:30:00.000Z"),
                     status: "published",
                     updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                     version: 1000000,
@@ -3589,6 +4020,7 @@ describe("PlansClient", () => {
                         planId: "plan_id",
                         planName: "plan_name",
                         postpaidEnabled: true,
+                        postpaidUserControlled: true,
                         priceTiers: [
                             {
                                 from: 1000000,
@@ -3804,6 +4236,7 @@ describe("PlansClient", () => {
         const rawResponseBody = {
             data: {
                 active_version: {
+                    base_version_id: "base_version_id",
                     created_at: "2024-01-15T09:30:00Z",
                     description: "description",
                     environment_id: "environment_id",
@@ -3814,6 +4247,7 @@ describe("PlansClient", () => {
                     plan_type: "plan",
                     renewal_destination: { billing_period: "monthly", plan_id: "plan_id" },
                     renewal_policy: "auto_renew",
+                    starts_at: "2024-01-15T09:30:00Z",
                     status: "published",
                     updated_at: "2024-01-15T09:30:00Z",
                     version: 1000000,
@@ -3850,6 +4284,7 @@ describe("PlansClient", () => {
                     subscription_count: 1000000,
                     updated_at: "2024-01-15T09:30:00Z",
                 },
+                billing_provider: "metronome",
                 billing_strategy: "schematic_managed",
                 catalogs: [{ id: "id", name: "name" }],
                 charge_type: "free",
@@ -3878,6 +4313,7 @@ describe("PlansClient", () => {
                 currency_prices: [{ currency: "aed" }],
                 description: "description",
                 draft_version: {
+                    base_version_id: "base_version_id",
                     created_at: "2024-01-15T09:30:00Z",
                     description: "description",
                     environment_id: "environment_id",
@@ -3888,6 +4324,7 @@ describe("PlansClient", () => {
                     plan_type: "plan",
                     renewal_destination: { billing_period: "monthly", plan_id: "plan_id" },
                     renewal_policy: "auto_renew",
+                    starts_at: "2024-01-15T09:30:00Z",
                     status: "published",
                     updated_at: "2024-01-15T09:30:00Z",
                     version: 1000000,
@@ -3998,6 +4435,7 @@ describe("PlansClient", () => {
                         plan_id: "plan_id",
                         plan_name: "plan_name",
                         postpaid_enabled: true,
+                        postpaid_user_controlled: true,
                         price_tiers: [{ from: 1000000 }],
                         rollover_percentage: 1000000,
                         scaling: "fixed",
@@ -4086,6 +4524,7 @@ describe("PlansClient", () => {
         expect(response).toEqual({
             data: {
                 activeVersion: {
+                    baseVersionId: "base_version_id",
                     createdAt: new Date("2024-01-15T09:30:00.000Z"),
                     description: "description",
                     environmentId: "environment_id",
@@ -4099,6 +4538,7 @@ describe("PlansClient", () => {
                         planId: "plan_id",
                     },
                     renewalPolicy: "auto_renew",
+                    startsAt: new Date("2024-01-15T09:30:00.000Z"),
                     status: "published",
                     updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                     version: 1000000,
@@ -4135,6 +4575,7 @@ describe("PlansClient", () => {
                     subscriptionCount: 1000000,
                     updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                 },
+                billingProvider: "metronome",
                 billingStrategy: "schematic_managed",
                 catalogs: [
                     {
@@ -4176,6 +4617,7 @@ describe("PlansClient", () => {
                 ],
                 description: "description",
                 draftVersion: {
+                    baseVersionId: "base_version_id",
                     createdAt: new Date("2024-01-15T09:30:00.000Z"),
                     description: "description",
                     environmentId: "environment_id",
@@ -4189,6 +4631,7 @@ describe("PlansClient", () => {
                         planId: "plan_id",
                     },
                     renewalPolicy: "auto_renew",
+                    startsAt: new Date("2024-01-15T09:30:00.000Z"),
                     status: "published",
                     updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                     version: 1000000,
@@ -4324,6 +4767,7 @@ describe("PlansClient", () => {
                         planId: "plan_id",
                         planName: "plan_name",
                         postpaidEnabled: true,
+                        postpaidUserControlled: true,
                         priceTiers: [
                             {
                                 from: 1000000,
@@ -4476,6 +4920,7 @@ describe("PlansClient", () => {
         const rawResponseBody = {
             data: {
                 active_version: {
+                    base_version_id: "base_version_id",
                     created_at: "2024-01-15T09:30:00Z",
                     description: "description",
                     environment_id: "environment_id",
@@ -4486,6 +4931,7 @@ describe("PlansClient", () => {
                     plan_type: "plan",
                     renewal_destination: { billing_period: "monthly", plan_id: "plan_id" },
                     renewal_policy: "auto_renew",
+                    starts_at: "2024-01-15T09:30:00Z",
                     status: "published",
                     updated_at: "2024-01-15T09:30:00Z",
                     version: 1000000,
@@ -4522,6 +4968,7 @@ describe("PlansClient", () => {
                     subscription_count: 1000000,
                     updated_at: "2024-01-15T09:30:00Z",
                 },
+                billing_provider: "metronome",
                 billing_strategy: "schematic_managed",
                 catalogs: [{ id: "id", name: "name" }],
                 charge_type: "free",
@@ -4550,6 +4997,7 @@ describe("PlansClient", () => {
                 currency_prices: [{ currency: "aed" }],
                 description: "description",
                 draft_version: {
+                    base_version_id: "base_version_id",
                     created_at: "2024-01-15T09:30:00Z",
                     description: "description",
                     environment_id: "environment_id",
@@ -4560,6 +5008,7 @@ describe("PlansClient", () => {
                     plan_type: "plan",
                     renewal_destination: { billing_period: "monthly", plan_id: "plan_id" },
                     renewal_policy: "auto_renew",
+                    starts_at: "2024-01-15T09:30:00Z",
                     status: "published",
                     updated_at: "2024-01-15T09:30:00Z",
                     version: 1000000,
@@ -4670,6 +5119,7 @@ describe("PlansClient", () => {
                         plan_id: "plan_id",
                         plan_name: "plan_name",
                         postpaid_enabled: true,
+                        postpaid_user_controlled: true,
                         price_tiers: [{ from: 1000000 }],
                         rollover_percentage: 1000000,
                         scaling: "fixed",
@@ -4765,6 +5215,7 @@ describe("PlansClient", () => {
         expect(response).toEqual({
             data: {
                 activeVersion: {
+                    baseVersionId: "base_version_id",
                     createdAt: new Date("2024-01-15T09:30:00.000Z"),
                     description: "description",
                     environmentId: "environment_id",
@@ -4778,6 +5229,7 @@ describe("PlansClient", () => {
                         planId: "plan_id",
                     },
                     renewalPolicy: "auto_renew",
+                    startsAt: new Date("2024-01-15T09:30:00.000Z"),
                     status: "published",
                     updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                     version: 1000000,
@@ -4814,6 +5266,7 @@ describe("PlansClient", () => {
                     subscriptionCount: 1000000,
                     updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                 },
+                billingProvider: "metronome",
                 billingStrategy: "schematic_managed",
                 catalogs: [
                     {
@@ -4855,6 +5308,7 @@ describe("PlansClient", () => {
                 ],
                 description: "description",
                 draftVersion: {
+                    baseVersionId: "base_version_id",
                     createdAt: new Date("2024-01-15T09:30:00.000Z"),
                     description: "description",
                     environmentId: "environment_id",
@@ -4868,6 +5322,7 @@ describe("PlansClient", () => {
                         planId: "plan_id",
                     },
                     renewalPolicy: "auto_renew",
+                    startsAt: new Date("2024-01-15T09:30:00.000Z"),
                     status: "published",
                     updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                     version: 1000000,
@@ -5003,6 +5458,7 @@ describe("PlansClient", () => {
                         planId: "plan_id",
                         planName: "plan_name",
                         postpaidEnabled: true,
+                        postpaidUserControlled: true,
                         priceTiers: [
                             {
                                 from: 1000000,
@@ -5475,6 +5931,7 @@ describe("PlansClient", () => {
         const rawResponseBody = {
             data: {
                 active_version: {
+                    base_version_id: "base_version_id",
                     created_at: "2024-01-15T09:30:00Z",
                     description: "description",
                     environment_id: "environment_id",
@@ -5485,6 +5942,7 @@ describe("PlansClient", () => {
                     plan_type: "plan",
                     renewal_destination: { billing_period: "monthly", plan_id: "plan_id" },
                     renewal_policy: "auto_renew",
+                    starts_at: "2024-01-15T09:30:00Z",
                     status: "published",
                     updated_at: "2024-01-15T09:30:00Z",
                     version: 1000000,
@@ -5521,6 +5979,7 @@ describe("PlansClient", () => {
                     subscription_count: 1000000,
                     updated_at: "2024-01-15T09:30:00Z",
                 },
+                billing_provider: "metronome",
                 billing_strategy: "schematic_managed",
                 catalogs: [{ id: "id", name: "name" }],
                 charge_type: "free",
@@ -5549,6 +6008,7 @@ describe("PlansClient", () => {
                 currency_prices: [{ currency: "aed" }],
                 description: "description",
                 draft_version: {
+                    base_version_id: "base_version_id",
                     created_at: "2024-01-15T09:30:00Z",
                     description: "description",
                     environment_id: "environment_id",
@@ -5559,6 +6019,7 @@ describe("PlansClient", () => {
                     plan_type: "plan",
                     renewal_destination: { billing_period: "monthly", plan_id: "plan_id" },
                     renewal_policy: "auto_renew",
+                    starts_at: "2024-01-15T09:30:00Z",
                     status: "published",
                     updated_at: "2024-01-15T09:30:00Z",
                     version: 1000000,
@@ -5669,6 +6130,7 @@ describe("PlansClient", () => {
                         plan_id: "plan_id",
                         plan_name: "plan_name",
                         postpaid_enabled: true,
+                        postpaid_user_controlled: true,
                         price_tiers: [{ from: 1000000 }],
                         rollover_percentage: 1000000,
                         scaling: "fixed",
@@ -5767,6 +6229,7 @@ describe("PlansClient", () => {
         expect(response).toEqual({
             data: {
                 activeVersion: {
+                    baseVersionId: "base_version_id",
                     createdAt: new Date("2024-01-15T09:30:00.000Z"),
                     description: "description",
                     environmentId: "environment_id",
@@ -5780,6 +6243,7 @@ describe("PlansClient", () => {
                         planId: "plan_id",
                     },
                     renewalPolicy: "auto_renew",
+                    startsAt: new Date("2024-01-15T09:30:00.000Z"),
                     status: "published",
                     updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                     version: 1000000,
@@ -5816,6 +6280,7 @@ describe("PlansClient", () => {
                     subscriptionCount: 1000000,
                     updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                 },
+                billingProvider: "metronome",
                 billingStrategy: "schematic_managed",
                 catalogs: [
                     {
@@ -5857,6 +6322,7 @@ describe("PlansClient", () => {
                 ],
                 description: "description",
                 draftVersion: {
+                    baseVersionId: "base_version_id",
                     createdAt: new Date("2024-01-15T09:30:00.000Z"),
                     description: "description",
                     environmentId: "environment_id",
@@ -5870,6 +6336,7 @@ describe("PlansClient", () => {
                         planId: "plan_id",
                     },
                     renewalPolicy: "auto_renew",
+                    startsAt: new Date("2024-01-15T09:30:00.000Z"),
                     status: "published",
                     updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                     version: 1000000,
@@ -6005,6 +6472,7 @@ describe("PlansClient", () => {
                         planId: "plan_id",
                         planName: "plan_name",
                         postpaidEnabled: true,
+                        postpaidUserControlled: true,
                         priceTiers: [
                             {
                                 from: 1000000,
@@ -6265,6 +6733,7 @@ describe("PlansClient", () => {
                                     billing_credit_can_buy_bundles: true,
                                     billing_credit_overdraft_user_controlled: true,
                                     billing_credit_postpaid_enabled: true,
+                                    billing_credit_postpaid_user_controlled: true,
                                     billing_mode: "granted",
                                     company_credit_amount: 1000000,
                                     created_at: "2024-01-15T09:30:00Z",
@@ -6415,6 +6884,8 @@ describe("PlansClient", () => {
                     custom_plan_billings: [
                         {
                             activation_strategy: "on_payment",
+                            awaiting_start: true,
+                            collection_method: "charge_automatically",
                             company_id: "company_id",
                             created_at: "2024-01-15T09:30:00Z",
                             days_until_due: 1000000,
@@ -6432,6 +6903,43 @@ describe("PlansClient", () => {
                             send_invoice: true,
                             status: "active",
                             updated_at: "2024-01-15T09:30:00Z",
+                        },
+                    ],
+                    custom_plan_rules: [
+                        {
+                            account_id: "account_id",
+                            condition_groups: [
+                                {
+                                    conditions: [
+                                        {
+                                            account_id: "account_id",
+                                            condition_type: "base_plan",
+                                            environment_id: "environment_id",
+                                            id: "id",
+                                            operator: "eq",
+                                            resource_ids: ["resource_ids"],
+                                            trait_value: "trait_value",
+                                        },
+                                    ],
+                                },
+                            ],
+                            conditions: [
+                                {
+                                    account_id: "account_id",
+                                    condition_type: "base_plan",
+                                    environment_id: "environment_id",
+                                    id: "id",
+                                    operator: "eq",
+                                    resource_ids: ["resource_ids"],
+                                    trait_value: "trait_value",
+                                },
+                            ],
+                            environment_id: "environment_id",
+                            id: "id",
+                            name: "name",
+                            priority: 1000000,
+                            rule_type: "company_override",
+                            value: true,
                         },
                     ],
                     default_payment_method: {
@@ -6457,6 +6965,43 @@ describe("PlansClient", () => {
                     ],
                     environment_id: "environment_id",
                     id: "id",
+                    inherited_rules: [
+                        {
+                            account_id: "account_id",
+                            condition_groups: [
+                                {
+                                    conditions: [
+                                        {
+                                            account_id: "account_id",
+                                            condition_type: "base_plan",
+                                            environment_id: "environment_id",
+                                            id: "id",
+                                            operator: "eq",
+                                            resource_ids: ["resource_ids"],
+                                            trait_value: "trait_value",
+                                        },
+                                    ],
+                                },
+                            ],
+                            conditions: [
+                                {
+                                    account_id: "account_id",
+                                    condition_type: "base_plan",
+                                    environment_id: "environment_id",
+                                    id: "id",
+                                    operator: "eq",
+                                    resource_ids: ["resource_ids"],
+                                    trait_value: "trait_value",
+                                },
+                            ],
+                            environment_id: "environment_id",
+                            id: "id",
+                            name: "name",
+                            priority: 1000000,
+                            rule_type: "company_override",
+                            value: true,
+                        },
+                    ],
                     keys: [
                         {
                             created_at: "2024-01-15T09:30:00Z",
@@ -6487,6 +7032,12 @@ describe("PlansClient", () => {
                         },
                     ],
                     name: "name",
+                    next_term_failure: {
+                        migration_id: "migration_id",
+                        plan_id: "plan_id",
+                        started: true,
+                        to_plan_version_id: "to_plan_version_id",
+                    },
                     parent: { id: "id", keys: { key: "value" }, name: "name" },
                     payment_methods: [
                         {
@@ -6503,6 +7054,7 @@ describe("PlansClient", () => {
                     pending_migration: {
                         migration_id: "migration_id",
                         strategy: "end_of_billing_period",
+                        term: "current_term",
                         to_plan_id: "to_plan_id",
                         to_plan_name: "to_plan_name",
                         to_plan_version_id: "to_plan_version_id",
@@ -6516,6 +7068,7 @@ describe("PlansClient", () => {
                                 billing_credit_can_buy_bundles: true,
                                 billing_credit_overdraft_user_controlled: true,
                                 billing_credit_postpaid_enabled: true,
+                                billing_credit_postpaid_user_controlled: true,
                                 billing_mode: "granted",
                                 company_credit_amount: 1000000,
                                 created_at: "2024-01-15T09:30:00Z",
@@ -6626,6 +7179,7 @@ describe("PlansClient", () => {
                                     billingCreditCanBuyBundles: true,
                                     billingCreditOverdraftUserControlled: true,
                                     billingCreditPostpaidEnabled: true,
+                                    billingCreditPostpaidUserControlled: true,
                                     billingMode: "granted",
                                     companyCreditAmount: 1000000,
                                     createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -6778,6 +7332,8 @@ describe("PlansClient", () => {
                     customPlanBillings: [
                         {
                             activationStrategy: "on_payment",
+                            awaitingStart: true,
+                            collectionMethod: "charge_automatically",
                             companyId: "company_id",
                             createdAt: new Date("2024-01-15T09:30:00.000Z"),
                             daysUntilDue: 1000000,
@@ -6795,6 +7351,43 @@ describe("PlansClient", () => {
                             sendInvoice: true,
                             status: "active",
                             updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                        },
+                    ],
+                    customPlanRules: [
+                        {
+                            accountId: "account_id",
+                            conditionGroups: [
+                                {
+                                    conditions: [
+                                        {
+                                            accountId: "account_id",
+                                            conditionType: "base_plan",
+                                            environmentId: "environment_id",
+                                            id: "id",
+                                            operator: "eq",
+                                            resourceIds: ["resource_ids"],
+                                            traitValue: "trait_value",
+                                        },
+                                    ],
+                                },
+                            ],
+                            conditions: [
+                                {
+                                    accountId: "account_id",
+                                    conditionType: "base_plan",
+                                    environmentId: "environment_id",
+                                    id: "id",
+                                    operator: "eq",
+                                    resourceIds: ["resource_ids"],
+                                    traitValue: "trait_value",
+                                },
+                            ],
+                            environmentId: "environment_id",
+                            id: "id",
+                            name: "name",
+                            priority: 1000000,
+                            ruleType: "company_override",
+                            value: true,
                         },
                     ],
                     defaultPaymentMethod: {
@@ -6826,6 +7419,43 @@ describe("PlansClient", () => {
                     ],
                     environmentId: "environment_id",
                     id: "id",
+                    inheritedRules: [
+                        {
+                            accountId: "account_id",
+                            conditionGroups: [
+                                {
+                                    conditions: [
+                                        {
+                                            accountId: "account_id",
+                                            conditionType: "base_plan",
+                                            environmentId: "environment_id",
+                                            id: "id",
+                                            operator: "eq",
+                                            resourceIds: ["resource_ids"],
+                                            traitValue: "trait_value",
+                                        },
+                                    ],
+                                },
+                            ],
+                            conditions: [
+                                {
+                                    accountId: "account_id",
+                                    conditionType: "base_plan",
+                                    environmentId: "environment_id",
+                                    id: "id",
+                                    operator: "eq",
+                                    resourceIds: ["resource_ids"],
+                                    traitValue: "trait_value",
+                                },
+                            ],
+                            environmentId: "environment_id",
+                            id: "id",
+                            name: "name",
+                            priority: 1000000,
+                            ruleType: "company_override",
+                            value: true,
+                        },
+                    ],
                     keys: [
                         {
                             createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -6856,6 +7486,12 @@ describe("PlansClient", () => {
                         },
                     ],
                     name: "name",
+                    nextTermFailure: {
+                        migrationId: "migration_id",
+                        planId: "plan_id",
+                        started: true,
+                        toPlanVersionId: "to_plan_version_id",
+                    },
                     parent: {
                         id: "id",
                         keys: {
@@ -6878,6 +7514,7 @@ describe("PlansClient", () => {
                     pendingMigration: {
                         migrationId: "migration_id",
                         strategy: "end_of_billing_period",
+                        term: "current_term",
                         toPlanId: "to_plan_id",
                         toPlanName: "to_plan_name",
                         toPlanVersionId: "to_plan_version_id",
@@ -6891,6 +7528,7 @@ describe("PlansClient", () => {
                                 billingCreditCanBuyBundles: true,
                                 billingCreditOverdraftUserControlled: true,
                                 billingCreditPostpaidEnabled: true,
+                                billingCreditPostpaidUserControlled: true,
                                 billingMode: "granted",
                                 companyCreditAmount: 1000000,
                                 createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -7672,6 +8310,7 @@ describe("PlansClient", () => {
                 credit_grants: [{ change_type: "added", changed_fields: ["changed_fields"], credit_id: "credit_id" }],
                 entitlements: [{ change_type: "added", changed_fields: ["changed_fields"], feature_id: "feature_id" }],
                 from: {
+                    base_version_id: "base_version_id",
                     created_at: "2024-01-15T09:30:00Z",
                     description: "description",
                     environment_id: "environment_id",
@@ -7682,6 +8321,7 @@ describe("PlansClient", () => {
                     plan_type: "plan",
                     renewal_destination: { billing_period: "monthly", plan_id: "plan_id" },
                     renewal_policy: "auto_renew",
+                    starts_at: "2024-01-15T09:30:00Z",
                     status: "published",
                     updated_at: "2024-01-15T09:30:00Z",
                     version: 1000000,
@@ -7690,6 +8330,7 @@ describe("PlansClient", () => {
                 plan_fields: [{ field: "field", "new": "new", old: "old" }],
                 prices: [{ cadence: "monthly", currency: "aed" }],
                 to: {
+                    base_version_id: "base_version_id",
                     created_at: "2024-01-15T09:30:00Z",
                     description: "description",
                     environment_id: "environment_id",
@@ -7700,6 +8341,7 @@ describe("PlansClient", () => {
                     plan_type: "plan",
                     renewal_destination: { billing_period: "monthly", plan_id: "plan_id" },
                     renewal_policy: "auto_renew",
+                    starts_at: "2024-01-15T09:30:00Z",
                     status: "published",
                     updated_at: "2024-01-15T09:30:00Z",
                     version: 1000000,
@@ -7790,6 +8432,7 @@ describe("PlansClient", () => {
                     },
                 ],
                 from: {
+                    baseVersionId: "base_version_id",
                     createdAt: new Date("2024-01-15T09:30:00.000Z"),
                     description: "description",
                     environmentId: "environment_id",
@@ -7803,6 +8446,7 @@ describe("PlansClient", () => {
                         planId: "plan_id",
                     },
                     renewalPolicy: "auto_renew",
+                    startsAt: new Date("2024-01-15T09:30:00.000Z"),
                     status: "published",
                     updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                     version: 1000000,
@@ -7822,6 +8466,7 @@ describe("PlansClient", () => {
                     },
                 ],
                 to: {
+                    baseVersionId: "base_version_id",
                     createdAt: new Date("2024-01-15T09:30:00.000Z"),
                     description: "description",
                     environmentId: "environment_id",
@@ -7835,6 +8480,7 @@ describe("PlansClient", () => {
                         planId: "plan_id",
                     },
                     renewalPolicy: "auto_renew",
+                    startsAt: new Date("2024-01-15T09:30:00.000Z"),
                     status: "published",
                     updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                     version: 1000000,
@@ -8111,6 +8757,7 @@ describe("PlansClient", () => {
         };
         const rawResponseBody = {
             data: {
+                base_version_id: "base_version_id",
                 created_at: "2024-01-15T09:30:00Z",
                 description: "description",
                 environment_id: "environment_id",
@@ -8121,6 +8768,7 @@ describe("PlansClient", () => {
                 plan_type: "plan",
                 renewal_destination: { billing_period: "monthly", plan_id: "plan_id" },
                 renewal_policy: "auto_renew",
+                starts_at: "2024-01-15T09:30:00Z",
                 status: "published",
                 updated_at: "2024-01-15T09:30:00Z",
                 version: 1000000,
@@ -8143,6 +8791,7 @@ describe("PlansClient", () => {
         });
         expect(response).toEqual({
             data: {
+                baseVersionId: "base_version_id",
                 createdAt: new Date("2024-01-15T09:30:00.000Z"),
                 description: "description",
                 environmentId: "environment_id",
@@ -8156,6 +8805,7 @@ describe("PlansClient", () => {
                     planId: "plan_id",
                 },
                 renewalPolicy: "auto_renew",
+                startsAt: new Date("2024-01-15T09:30:00.000Z"),
                 status: "published",
                 updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                 version: 1000000,
@@ -8313,6 +8963,7 @@ describe("PlansClient", () => {
                 current_period_start: "2024-01-15T09:30:00Z",
                 default_collection_method: "charge_automatically",
                 default_days_until_due: 1000000,
+                default_end_date: "2024-01-15T09:30:00Z",
                 default_send_invoice: true,
                 earliest_end_date: "2024-01-15T09:30:00Z",
                 effective_at: "2024-01-15T09:30:00Z",
@@ -8375,6 +9026,7 @@ describe("PlansClient", () => {
                 currentPeriodStart: new Date("2024-01-15T09:30:00.000Z"),
                 defaultCollectionMethod: "charge_automatically",
                 defaultDaysUntilDue: 1000000,
+                defaultEndDate: new Date("2024-01-15T09:30:00.000Z"),
                 defaultSendInvoice: true,
                 earliestEndDate: new Date("2024-01-15T09:30:00.000Z"),
                 effectiveAt: new Date("2024-01-15T09:30:00.000Z"),

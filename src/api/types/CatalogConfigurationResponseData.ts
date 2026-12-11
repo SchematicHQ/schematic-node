@@ -4,6 +4,8 @@ import type * as Schematic from "../index";
 
 export interface CatalogConfigurationResponseData {
     addOns: Schematic.PlanGroupPlanDetailResponseData[];
+    /** Who bills this catalog's plans in this environment. Null when the catalog offers plans from every provider. */
+    billingProvider?: Schematic.BillingProviderType;
     customCreditAmounts: Schematic.CatalogConfigCustomCreditAmountResponseData[];
     customPlanCtaText?: string;
     customPlanCtaUrl?: string;

@@ -5,6 +5,8 @@ import type * as Schematic from "../index";
 export interface PendingMigrationResponseData {
     /** When the company moves to the new version: the migration's date for a scheduled migration, or the end of the company's current billing period. Null when no date can be named yet, for example when the company's only subscription is past due or set to cancel; the company then moves at the next opportunity. */
     effectiveAt?: Date;
+    /** For a next term (term next_term) whose version doesn't renew, when the term ends and the subscription is canceled. Null when it renews, and for a change to the current term. */
+    endsAt?: Date;
     migrationId: string;
     /** How the price difference is billed when the company moves. Always none for an end-of-billing-period migration. */
     prorationBehavior?: Schematic.MigrationProrationBehavior;
@@ -12,6 +14,8 @@ export interface PendingMigrationResponseData {
     scheduledFor?: Date;
     /** Whether the company moves at the end of its billing period (end_of_billing_period) or on a specific date (scheduled). The type is shared with plan version migrations, but only those two values appear here: this view lists deferred migrations only, so an immediate migration is never shown, even while it is pending. */
     strategy: Schematic.PlanVersionMigrationStrategy;
+    /** Whether the move changes the company's current term (current_term) or starts its next term as a new version of its custom plan (next_term). A next term starts at effective_at. */
+    term: Schematic.PlanVersionTerm;
     toPlanId: string;
     toPlanName: string;
     toPlanVersionId: string;

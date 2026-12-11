@@ -16,6 +16,7 @@ export const CompanyBillingDetailsView: core.serialization.ObjectSchema<
     checkoutSettings: core.serialization.property("checkout_settings", CompanyBillingCheckoutSettings),
     customFields: core.serialization.property("custom_fields", core.serialization.list(CheckoutFieldWithValue)),
     email: core.serialization.string().optional(),
+    legalName: core.serialization.property("legal_name", core.serialization.string().optional()),
     phone: core.serialization.string().optional(),
     taxIds: core.serialization.property("tax_ids", core.serialization.list(CompanyTaxIdView)),
 });
@@ -26,6 +27,7 @@ export declare namespace CompanyBillingDetailsView {
         checkout_settings: CompanyBillingCheckoutSettings.Raw;
         custom_fields: CheckoutFieldWithValue.Raw[];
         email?: string | null;
+        legal_name?: string | null;
         phone?: string | null;
         tax_ids: CompanyTaxIdView.Raw[];
     }

@@ -215,6 +215,7 @@ describe("PlangroupsClient", () => {
                         subscription_count: 1000000,
                         updated_at: "2024-01-15T09:30:00Z",
                     },
+                    billing_provider: "metronome",
                     billing_strategy: "schematic_managed",
                     catalogs: [{ id: "id", name: "name" }],
                     charge_type: "free",
@@ -367,6 +368,7 @@ describe("PlangroupsClient", () => {
                             plan_id: "plan_id",
                             plan_name: "plan_name",
                             postpaid_enabled: true,
+                            postpaid_user_controlled: true,
                             price_tiers: [{ from: 1000000 }],
                             rollover_percentage: 1000000,
                             scaling: "fixed",
@@ -483,6 +485,7 @@ describe("PlangroupsClient", () => {
                         subscription_count: 1000000,
                         updated_at: "2024-01-15T09:30:00Z",
                     },
+                    billing_provider: "metronome",
                     billing_strategy: "schematic_managed",
                     catalogs: [{ id: "id", name: "name" }],
                     charge_type: "free",
@@ -635,6 +638,7 @@ describe("PlangroupsClient", () => {
                             plan_id: "plan_id",
                             plan_name: "plan_name",
                             postpaid_enabled: true,
+                            postpaid_user_controlled: true,
                             price_tiers: [{ from: 1000000 }],
                             rollover_percentage: 1000000,
                             scaling: "fixed",
@@ -753,6 +757,7 @@ describe("PlangroupsClient", () => {
                         subscription_count: 1000000,
                         updated_at: "2024-01-15T09:30:00Z",
                     },
+                    billing_provider: "metronome",
                     billing_strategy: "schematic_managed",
                     catalogs: [{ id: "id", name: "name" }],
                     charge_type: "free",
@@ -905,6 +910,7 @@ describe("PlangroupsClient", () => {
                             plan_id: "plan_id",
                             plan_name: "plan_name",
                             postpaid_enabled: true,
+                            postpaid_user_controlled: true,
                             price_tiers: [{ from: 1000000 }],
                             rollover_percentage: 1000000,
                             scaling: "fixed",
@@ -1191,6 +1197,7 @@ describe("PlangroupsClient", () => {
                         subscription_count: 1000000,
                         updated_at: "2024-01-15T09:30:00Z",
                     },
+                    billing_provider: "metronome",
                     billing_strategy: "schematic_managed",
                     catalogs: [{ id: "id", name: "name" }],
                     charge_type: "free",
@@ -1343,6 +1350,7 @@ describe("PlangroupsClient", () => {
                             plan_id: "plan_id",
                             plan_name: "plan_name",
                             postpaid_enabled: true,
+                            postpaid_user_controlled: true,
                             price_tiers: [{ from: 1000000 }],
                             rollover_percentage: 1000000,
                             scaling: "fixed",
@@ -1442,6 +1450,7 @@ describe("PlangroupsClient", () => {
                 },
                 trial_expiry_plan_price_id: "trial_expiry_plan_price_id",
                 trial_payment_method_required: true,
+                upgrade_activation: "immediate",
             },
             params: { include_company_counts: true },
         };
@@ -1684,6 +1693,7 @@ describe("PlangroupsClient", () => {
                         subscriptionCount: 1000000,
                         updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                     },
+                    billingProvider: "metronome",
                     billingStrategy: "schematic_managed",
                     catalogs: [
                         {
@@ -1874,6 +1884,7 @@ describe("PlangroupsClient", () => {
                             planId: "plan_id",
                             planName: "plan_name",
                             postpaidEnabled: true,
+                            postpaidUserControlled: true,
                             priceTiers: [
                                 {
                                     from: 1000000,
@@ -2000,6 +2011,7 @@ describe("PlangroupsClient", () => {
                         subscriptionCount: 1000000,
                         updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                     },
+                    billingProvider: "metronome",
                     billingStrategy: "schematic_managed",
                     catalogs: [
                         {
@@ -2190,6 +2202,7 @@ describe("PlangroupsClient", () => {
                             planId: "plan_id",
                             planName: "plan_name",
                             postpaidEnabled: true,
+                            postpaidUserControlled: true,
                             priceTiers: [
                                 {
                                     from: 1000000,
@@ -2318,6 +2331,7 @@ describe("PlangroupsClient", () => {
                         subscriptionCount: 1000000,
                         updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                     },
+                    billingProvider: "metronome",
                     billingStrategy: "schematic_managed",
                     catalogs: [
                         {
@@ -2508,6 +2522,7 @@ describe("PlangroupsClient", () => {
                             planId: "plan_id",
                             planName: "plan_name",
                             postpaidEnabled: true,
+                            postpaidUserControlled: true,
                             priceTiers: [
                                 {
                                     from: 1000000,
@@ -2851,6 +2866,7 @@ describe("PlangroupsClient", () => {
                         subscriptionCount: 1000000,
                         updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                     },
+                    billingProvider: "metronome",
                     billingStrategy: "schematic_managed",
                     catalogs: [
                         {
@@ -3041,6 +3057,7 @@ describe("PlangroupsClient", () => {
                             planId: "plan_id",
                             planName: "plan_name",
                             postpaidEnabled: true,
+                            postpaidUserControlled: true,
                             priceTiers: [
                                 {
                                     from: 1000000,
@@ -3150,6 +3167,7 @@ describe("PlangroupsClient", () => {
                 },
                 trialExpiryPlanPriceId: "trial_expiry_plan_price_id",
                 trialPaymentMethodRequired: true,
+                upgradeActivation: "immediate",
             },
             params: {
                 includeCompanyCounts: true,
@@ -3284,6 +3302,7 @@ describe("PlangroupsClient", () => {
                 trial_expiry_plan_id: "trial_expiry_plan_id",
                 trial_expiry_plan_price_id: "trial_expiry_plan_price_id",
                 trial_payment_method_required: true,
+                upgrade_activation: "immediate",
             },
             params: { key: "value" },
         };
@@ -3392,6 +3411,7 @@ describe("PlangroupsClient", () => {
                 trialExpiryPlanId: "trial_expiry_plan_id",
                 trialExpiryPlanPriceId: "trial_expiry_plan_price_id",
                 trialPaymentMethodRequired: true,
+                upgradeActivation: "immediate",
             },
             params: {
                 key: "value",
@@ -3899,6 +3919,7 @@ describe("PlangroupsClient", () => {
                 trial_expiry_plan_id: "trial_expiry_plan_id",
                 trial_expiry_plan_price_id: "trial_expiry_plan_price_id",
                 trial_payment_method_required: true,
+                upgrade_activation: "immediate",
             },
             params: { key: "value" },
         };
@@ -4007,6 +4028,7 @@ describe("PlangroupsClient", () => {
                 trialExpiryPlanId: "trial_expiry_plan_id",
                 trialExpiryPlanPriceId: "trial_expiry_plan_price_id",
                 trialPaymentMethodRequired: true,
+                upgradeActivation: "immediate",
             },
             params: {
                 key: "value",
