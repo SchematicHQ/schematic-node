@@ -6,7 +6,7 @@ import { RulesEngineClient } from '../rules-engine';
 import type { CheckFlagOptions } from '../wrapper';
 import { Logger } from '../logger';
 import { LazyEmitter } from './emitter';
-import { partialCompany, partialUser, deepCopyCompany as deepCopyCompanyFn } from './merge';
+import { partialCompany, partialUser, deepCopyCompany as deepCopyCompanyFn, parentIdOf, setParentId } from './merge';
 import * as serializers from '../serialization';
 
 // Import cache providers from the cache module
@@ -63,6 +63,23 @@ const MAX_CACHE_TTL = 30 * 24 * 60 * 60 * 1000; // 30 days (matches Go maxCacheT
 // Replicator mode defaults, applied only when replicatorMode is enabled (matches Go WithDatastream)
 const DEFAULT_REPLICATOR_HEALTH_URL = 'http://localhost:8090/ready';
 const DEFAULT_REPLICATOR_HEALTH_CHECK = 30 * 1000; // 30 seconds
+const COMPANY_ID_KEY = 'id';
+const COMPANY_ID_PREFIX = 'comp_';
+
+// Mirrors the server, which resolves keys by company ID only when they are
+// exactly {"id": "comp_..."}.
+function companyIdFromKeys(keys: Record<string, string>): string | undefined {
+  const entries = Object.entries(keys);
+  if (entries.length !== 1) {
+    return undefined;
+  }
+  const [key, value] = entries[0];
+  return key === COMPANY_ID_KEY && value.startsWith(COMPANY_ID_PREFIX) ? value : undefined;
+}
+
+function companyIdKeys(id: string): Record<string, string> {
+  return { [COMPANY_ID_KEY]: id };
+}
 
 /**
  * DataStreamClient provides a comprehensive client for Schematic's datastream
@@ -290,9 +307,19 @@ export class DataStreamClient extends LazyEmitter {
   }
 
   /**
-   * GetCompany retrieves a company by keys, using cache or datastream
+   * GetCompany retrieves a company by keys, using cache or datastream. A child
+   * company comes back with its parent's credits pooled in, and rejects if the
+   * parent cannot be fetched.
    */
   public async getCompany(keys: Record<string, string>): Promise<Schematic.RulesengineCompany> {
+    return this.withParentCredits(await this.getCompanyWithoutParent(keys));
+  }
+
+  /**
+   * GetCompanyWithoutParent resolves keys the way getCompany does but returns a
+   * child with its own credit figures, so it never waits on the child's parent.
+   */
+  public async getCompanyWithoutParent(keys: Record<string, string>): Promise<Schematic.RulesengineCompany> {
     // Check cache first for any of the keys
     const cached = await this.getCompanyFromCache(keys);
     if (cached) {
@@ -528,13 +555,15 @@ export class DataStreamClient extends LazyEmitter {
     if (this.replicatorMode) {
       // In replicator mode, if we don't have all cached data, evaluate with null values instead of fetching
       // The external replicator should have populated the cache with all necessary data
-      return this.evaluateFlag(flag, cachedCompany, cachedUser, options);
+      const company = cachedCompany && (await this.withParentCredits(cachedCompany));
+      return this.evaluateFlag(flag, company, cachedUser, options);
     }
 
     // Non-replicator mode: if we have all cached data we need, use it
     if ((!needsCompany || cachedCompany) && (!needsUser || cachedUser)) {
       this.logger.debug(`All required resources found in cache for flag ${flagKey} evaluation`);
-      return this.evaluateFlag(flag, cachedCompany, cachedUser, options);
+      const company = cachedCompany && (await this.withParentCredits(cachedCompany));
+      return this.evaluateFlag(flag, company, cachedUser, options);
     }
 
     // Check if we're connected to datastream for live fetching
@@ -543,9 +572,10 @@ export class DataStreamClient extends LazyEmitter {
     }
 
     // Fetch missing data from datastream in parallel
-    const companyPromise = needsCompany && !cachedCompany
-      ? this.getCompany(evalCtx.company!)
-      : Promise.resolve(cachedCompany);
+    const companyPromise = (needsCompany && !cachedCompany
+      ? this.getCompanyWithoutParent(evalCtx.company!)
+      : Promise.resolve(cachedCompany)
+    ).then((company) => company && this.withParentCredits(company));
 
     const userPromise = needsUser && !cachedUser
       ? this.getUser(evalCtx.user!)
@@ -565,7 +595,17 @@ export class DataStreamClient extends LazyEmitter {
   public async getCachedCompany(
     keys: Record<string, string>,
   ): Promise<Schematic.RulesengineCompany | null> {
-    return this.getCompanyFromCache(keys);
+    const company = await this.getCompanyFromCache(keys);
+    const parentId = company && parentIdOf(company);
+    if (!company || !parentId || !this.rulesEngine.isInitialized()) {
+      return company;
+    }
+
+    const parent = await this.getCompanyFromCache(companyIdKeys(parentId));
+    if (!parent || parent.id !== parentId) {
+      return company;
+    }
+    return this.rulesEngine.mergeParent(company, parent);
   }
 
   /** Public accessor for the cached user snapshot. */
@@ -805,6 +845,7 @@ export class DataStreamClient extends LazyEmitter {
         company = serializers.RulesengineCompany.parseOrThrow(message.data, {
           unrecognizedObjectKeys: "passthrough",
         });
+        setParentId(company as unknown as Record<string, unknown>, parentIdOf(company));
       } catch (error) {
         this.logger.warn(`Failed to deserialize company payload: ${error}`);
         return;
@@ -842,6 +883,50 @@ export class DataStreamClient extends LazyEmitter {
 
     // Notify pending requests
     this.notifyPendingCompanyRequests(company.keys || {}, company);
+    this.subscribeToParent(company);
+  }
+
+  // Must not wait for the parent: it arrives through the message handler that
+  // calls this. getCompanyWithoutParent's pending requests keep a burst of
+  // children from requesting the same parent twice.
+  private subscribeToParent(company: Schematic.RulesengineCompany): void {
+    const parentId = parentIdOf(company);
+    if (this.replicatorMode || !parentId) {
+      return;
+    }
+
+    this.getCompanyWithoutParent(companyIdKeys(parentId)).catch((error) => {
+      this.logger.debug(`Failed to subscribe to parent company '${parentId}': ${error}`);
+    });
+  }
+
+  // Pools into a copy so the cache keeps the child's own figures. The
+  // replicator fills the cache, so in replicator mode a parent it has not
+  // cached leaves the child with its own figures.
+  private async withParentCredits(company: Schematic.RulesengineCompany): Promise<Schematic.RulesengineCompany> {
+    const parentId = parentIdOf(company);
+    if (!parentId) {
+      return company;
+    }
+
+    const keys = companyIdKeys(parentId);
+    let parent = await this.getCompanyFromCache(keys);
+    if (!parent) {
+      if (this.replicatorMode) {
+        this.logger.debug(`Parent company '${parentId}' is not cached; evaluating company '${company.id}' with its own credits`);
+        return company;
+      }
+      try {
+        parent = await this.getCompanyWithoutParent(keys);
+      } catch (error) {
+        throw new Error(`Failed to get parent company ${parentId}: ${error}`);
+      }
+    }
+    if (parent.id !== parentId) {
+      throw new Error(`Parent company ${parentId} not found`);
+    }
+
+    return this.rulesEngine.mergeParent(company, parent);
   }
 
   /**
@@ -1080,6 +1165,16 @@ export class DataStreamClient extends LazyEmitter {
    * getCompanyFromCache attempts to retrieve a company from cache using any of the provided keys
    */
   private async getCompanyFromCache(keys: Record<string, string>): Promise<Schematic.RulesengineCompany | null> {
+    const id = companyIdFromKeys(keys);
+    if (id) {
+      try {
+        return (await this.companyCacheProvider.get(this.resourceIdCacheKey(CACHE_KEY_PREFIX_COMPANY, id))) ?? null;
+      } catch (error) {
+        this.logger.warn(`Failed to retrieve company from cache: ${error}`);
+        return null;
+      }
+    }
+
     for (const [key, value] of Object.entries(keys)) {
       const cacheKey = this.resourceKeyToCacheKey(CACHE_KEY_PREFIX_COMPANY, key, value);
       try {
@@ -1123,7 +1218,8 @@ export class DataStreamClient extends LazyEmitter {
     company: Schematic.RulesengineCompany,
     { keepTTL = false }: { keepTTL?: boolean } = {},
   ): Promise<void> {
-    if (!company.keys || Object.keys(company.keys).length === 0) {
+    const keys = company.keys ?? {};
+    if (!company.id && Object.keys(keys).length === 0) {
       throw new Error('No keys provided for company lookup');
     }
 
@@ -1132,7 +1228,7 @@ export class DataStreamClient extends LazyEmitter {
     const existing = await this.companyCacheProvider.get(resourceKey);
     if (existing?.keys) {
       for (const [key, value] of Object.entries(existing.keys)) {
-        if (company.keys[key] === undefined || company.keys[key] !== value) {
+        if (keys[key] === undefined || keys[key] !== value) {
           const staleCacheKey = this.resourceKeyToCacheKey(CACHE_KEY_PREFIX_COMPANY, key, value);
           try {
             await this.companyKeyCacheProvider.delete(staleCacheKey);
@@ -1147,7 +1243,7 @@ export class DataStreamClient extends LazyEmitter {
     await this.cacheSet(this.companyCacheProvider, resourceKey, company, keepTTL);
 
     // Cache each key → ID
-    for (const [key, value] of Object.entries(company.keys)) {
+    for (const [key, value] of Object.entries(keys)) {
       const cacheKey = this.resourceKeyToCacheKey(CACHE_KEY_PREFIX_COMPANY, key, value);
       try {
         await this.cacheSet(this.companyKeyCacheProvider, cacheKey, company.id, keepTTL);
@@ -1225,8 +1321,13 @@ export class DataStreamClient extends LazyEmitter {
    * notifyPendingCompanyRequests notifies all pending company requests
    */
   private notifyPendingCompanyRequests(keys: Record<string, string>, company: Schematic.RulesengineCompany | null): void {
-    for (const [key, value] of Object.entries(keys)) {
-      const cacheKey = this.resourceKeyToCacheKey(CACHE_KEY_PREFIX_COMPANY, key, value);
+    const cacheKeys = this.generateCacheKeysForCompany(keys);
+    // The payload's keys never include its ID, so a request made by ID would
+    // otherwise wait out its timeout.
+    if (company?.id) {
+      cacheKeys.push(this.resourceKeyToCacheKey(CACHE_KEY_PREFIX_COMPANY, COMPANY_ID_KEY, company.id));
+    }
+    for (const cacheKey of cacheKeys) {
       const handlers = this.pendingCompanyRequests.get(cacheKey);
       if (handlers) {
         this.pendingCompanyRequests.delete(cacheKey);

@@ -44,6 +44,7 @@ const mockDataStream = {
     getFlag: jest.fn(),
     getCachedCompany: jest.fn(),
     getCompany: jest.fn(),
+    getCompanyWithoutParent: jest.fn(),
     getCachedUser: jest.fn().mockResolvedValue(null),
     getUser: jest.fn(),
     getRulesEngine: jest.fn(),
@@ -821,18 +822,18 @@ describe("client.prewarm (datastream resolution)", () => {
     it("actively fetches a not-yet-cached company over the datastream before acquiring", async () => {
         configureSuccessfulAcquire();
         mockDataStream.getFlag.mockResolvedValue(flag);
-        // Not cached yet. prewarm actively fetches via getCompany (identify
+        // Not cached yet. prewarm actively fetches via getCompanyWithoutParent (identify
         // doesn't push the company into the cache on its own). Reject once to
         // exercise the WS-connecting retry, then surface the company.
         mockDataStream.getCachedCompany.mockResolvedValue(null);
-        mockDataStream.getCompany
+        mockDataStream.getCompanyWithoutParent
             .mockRejectedValueOnce(new Error("DataStream client is not connected"))
             .mockResolvedValue(company);
 
         const client = makeClient();
         await client.prewarm({ company: { external_id: "ext-co-1" } }, ["bilcr_inference"]);
 
-        expect(mockDataStream.getCompany).toHaveBeenCalledWith({ external_id: "ext-co-1" });
+        expect(mockDataStream.getCompanyWithoutParent).toHaveBeenCalledWith({ external_id: "ext-co-1" });
         expect(mockAcquireCreditLease).toHaveBeenCalledTimes(1);
         expect(mockAcquireCreditLease).toHaveBeenCalledWith(
             expect.objectContaining({ companyId: "co_1", creditTypeId: "bilcr_inference" }),
@@ -846,7 +847,7 @@ describe("client.prewarm (datastream resolution)", () => {
         mockDataStream.getFlag.mockResolvedValue(flag);
         mockDataStream.getCachedCompany.mockResolvedValue(null);
         // Company never surfaces over the datastream.
-        mockDataStream.getCompany.mockRejectedValue(new Error("DataStream client is not connected"));
+        mockDataStream.getCompanyWithoutParent.mockRejectedValue(new Error("DataStream client is not connected"));
 
         const client = new SchematicClient({
             apiKey: "test-key",

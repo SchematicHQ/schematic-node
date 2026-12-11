@@ -1207,7 +1207,7 @@ export class SchematicClient extends BaseClient {
      * never surfaced within `prewarmResolveTimeoutMs`, or undefined.
      *
      * `identify` does not push a company into the datastream cache —  companies
-     * are only streamed in response to a request. So we call `getCompany`
+     * are only streamed in response to a request. So we call `getCompanyWithoutParent`
      * (cache-first, then sends the request and awaits the push) rather than
      * passively polling `getCachedCompany`, which would watch an empty cache
      * until it times out. Fetching also primes the cache so the first real
@@ -1232,7 +1232,7 @@ export class SchematicClient extends BaseClient {
             // nothing, and close() would be waiting out the rest of this poll.
             if (this.closing) return undefined;
             try {
-                const resolved = await datastream.getCompany(company);
+                const resolved = await datastream.getCompanyWithoutParent(company);
                 if (resolved?.id) return resolved.id;
             } catch (err) {
                 this.logger.debug(`prewarm: datastream company fetch failed (${err})`);
