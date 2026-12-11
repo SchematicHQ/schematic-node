@@ -15,6 +15,8 @@ export interface CheckoutSubscription {
     customerExternalId: string;
     defaultPaymentMethodId?: string;
     expiredAt?: Date;
+    /** Set while the billing provider holds the change until its payment succeeds. The hold lapses at this time, and nothing has changed yet. */
+    heldUntil?: Date;
     id: string;
     interval: string;
     invoiceId?: string;
@@ -23,6 +25,7 @@ export interface CheckoutSubscription {
     pauseBehavior?: Schematic.BillingSubscriptionPauseBehavior;
     pauseResumesAt?: number;
     pausedAt?: Date;
+    paymentFailure?: Schematic.PaymentFailureResponseData;
     periodEnd: number;
     periodStart: number;
     providerType: Schematic.BillingProviderType;

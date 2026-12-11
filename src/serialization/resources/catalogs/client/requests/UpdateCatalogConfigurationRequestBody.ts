@@ -3,6 +3,7 @@
 import type * as Schematic from "../../../../../api/index";
 import * as core from "../../../../../core";
 import type * as serializers from "../../../../index";
+import { BillingProviderType } from "../../../../types/BillingProviderType";
 import { CatalogConfigOrderedBundle } from "../../../../types/CatalogConfigOrderedBundle";
 import { CatalogConfigOrderedPlan } from "../../../../types/CatalogConfigOrderedPlan";
 import { CatalogCustomCreditAmount } from "../../../../types/CatalogCustomCreditAmount";
@@ -11,6 +12,7 @@ export const UpdateCatalogConfigurationRequestBody: core.serialization.Schema<
     serializers.UpdateCatalogConfigurationRequestBody.Raw,
     Schematic.UpdateCatalogConfigurationRequestBody
 > = core.serialization.object({
+    billingProvider: core.serialization.property("billing_provider", BillingProviderType.optional()),
     customCreditAmounts: core.serialization.property(
         "custom_credit_amounts",
         core.serialization.list(CatalogCustomCreditAmount).optional(),
@@ -38,6 +40,7 @@ export const UpdateCatalogConfigurationRequestBody: core.serialization.Schema<
 
 export declare namespace UpdateCatalogConfigurationRequestBody {
     export interface Raw {
+        billing_provider?: BillingProviderType.Raw | null;
         custom_credit_amounts?: CatalogCustomCreditAmount.Raw[] | null;
         custom_plan_cta_text?: string | null;
         custom_plan_cta_url?: string | null;

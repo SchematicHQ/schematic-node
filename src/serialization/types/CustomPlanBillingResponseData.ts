@@ -3,6 +3,7 @@
 import type * as Schematic from "../../api/index";
 import * as core from "../../core";
 import type * as serializers from "../index";
+import { BillingCollectionMethod } from "./BillingCollectionMethod";
 import { CheckoutProblemResponseData } from "./CheckoutProblemResponseData";
 import { CustomPlanActivationStrategy } from "./CustomPlanActivationStrategy";
 import { CustomPlanBillingStatus } from "./CustomPlanBillingStatus";
@@ -13,11 +14,14 @@ export const CustomPlanBillingResponseData: core.serialization.ObjectSchema<
     Schematic.CustomPlanBillingResponseData
 > = core.serialization.object({
     activationStrategy: core.serialization.property("activation_strategy", CustomPlanActivationStrategy),
+    awaitingStart: core.serialization.property("awaiting_start", core.serialization.boolean()),
     billingCycleAnchor: core.serialization.property("billing_cycle_anchor", core.serialization.date().optional()),
     billingEntityId: core.serialization.property("billing_entity_id", core.serialization.string().optional()),
     billingStartDate: core.serialization.property("billing_start_date", core.serialization.date().optional()),
     checkoutId: core.serialization.property("checkout_id", core.serialization.string().optional()),
+    collectionMethod: core.serialization.property("collection_method", BillingCollectionMethod),
     companyId: core.serialization.property("company_id", core.serialization.string()),
+    couponExternalId: core.serialization.property("coupon_external_id", core.serialization.string().optional()),
     createdAt: core.serialization.property("created_at", core.serialization.date()),
     daysUntilDue: core.serialization.property("days_until_due", core.serialization.number()),
     endDate: core.serialization.property("end_date", core.serialization.date().optional()),
@@ -39,11 +43,14 @@ export const CustomPlanBillingResponseData: core.serialization.ObjectSchema<
 export declare namespace CustomPlanBillingResponseData {
     export interface Raw {
         activation_strategy: CustomPlanActivationStrategy.Raw;
+        awaiting_start: boolean;
         billing_cycle_anchor?: string | null;
         billing_entity_id?: string | null;
         billing_start_date?: string | null;
         checkout_id?: string | null;
+        collection_method: BillingCollectionMethod.Raw;
         company_id: string;
+        coupon_external_id?: string | null;
         created_at: string;
         days_until_due: number;
         end_date?: string | null;

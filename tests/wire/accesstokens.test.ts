@@ -18,6 +18,7 @@ describe("AccesstokensClient", () => {
                 id: "id",
                 issuer_type: "api_key",
                 resource_type: "company",
+                scopes: { key: { key: "value" } },
                 token: "token",
                 updated_at: "2024-01-15T09:30:00Z",
                 user_id: "user_id",
@@ -48,6 +49,11 @@ describe("AccesstokensClient", () => {
                 id: "id",
                 issuerType: "api_key",
                 resourceType: "company",
+                scopes: {
+                    key: {
+                        key: "value",
+                    },
+                },
                 token: "token",
                 updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                 userId: "user_id",

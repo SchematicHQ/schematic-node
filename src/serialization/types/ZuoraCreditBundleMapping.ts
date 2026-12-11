@@ -18,6 +18,7 @@ export const ZuoraCreditBundleMapping: core.serialization.ObjectSchema<
     creditName: core.serialization.property("credit_name", core.serialization.string()),
     id: core.serialization.string(),
     ratePlanId: core.serialization.property("rate_plan_id", core.serialization.string()),
+    ratePlanName: core.serialization.property("rate_plan_name", core.serialization.string().optional()),
     updatedAt: core.serialization.property("updated_at", core.serialization.date()),
 });
 
@@ -32,6 +33,7 @@ export declare namespace ZuoraCreditBundleMapping {
         credit_name: string;
         id: string;
         rate_plan_id: string;
+        rate_plan_name?: string | null;
         updated_at: string;
     }
 }

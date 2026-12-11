@@ -7,6 +7,7 @@ import { CheckoutSettingsResponseData } from "./CheckoutSettingsResponseData";
 import { CompatiblePlansResponseData } from "./CompatiblePlansResponseData";
 import { ComponentSettingsResponseData } from "./ComponentSettingsResponseData";
 import { OrderedPlansInGroup } from "./OrderedPlansInGroup";
+import { UpgradeActivation } from "./UpgradeActivation";
 
 export const PlanGroupResponseData: core.serialization.ObjectSchema<
     serializers.PlanGroupResponseData.Raw,
@@ -71,6 +72,7 @@ export const PlanGroupResponseData: core.serialization.ObjectSchema<
         "trial_payment_method_required",
         core.serialization.boolean().optional(),
     ),
+    upgradeActivation: core.serialization.property("upgrade_activation", UpgradeActivation),
 });
 
 export declare namespace PlanGroupResponseData {
@@ -104,5 +106,6 @@ export declare namespace PlanGroupResponseData {
         trial_expiry_plan_id?: string | null;
         trial_expiry_plan_price_id?: string | null;
         trial_payment_method_required?: boolean | null;
+        upgrade_activation: UpgradeActivation.Raw;
     }
 }

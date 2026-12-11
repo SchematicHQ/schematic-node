@@ -7,6 +7,7 @@ import { BillingProviderType } from "./BillingProviderType";
 import { BillingSubscriptionPauseBehavior } from "./BillingSubscriptionPauseBehavior";
 import { BillingSubscriptionTrialEndSetting } from "./BillingSubscriptionTrialEndSetting";
 import { Currency } from "./Currency";
+import { PaymentFailureResponseData } from "./PaymentFailureResponseData";
 
 export const CheckoutSubscription: core.serialization.ObjectSchema<
     serializers.CheckoutSubscription.Raw,
@@ -33,6 +34,7 @@ export const CheckoutSubscription: core.serialization.ObjectSchema<
         core.serialization.string().optional(),
     ),
     expiredAt: core.serialization.property("expired_at", core.serialization.date().optional()),
+    heldUntil: core.serialization.property("held_until", core.serialization.date().optional()),
     id: core.serialization.string(),
     interval: core.serialization.string(),
     invoiceId: core.serialization.property("invoice_id", core.serialization.string().optional()),
@@ -41,6 +43,7 @@ export const CheckoutSubscription: core.serialization.ObjectSchema<
     pauseBehavior: core.serialization.property("pause_behavior", BillingSubscriptionPauseBehavior.optional()),
     pauseResumesAt: core.serialization.property("pause_resumes_at", core.serialization.number().optional()),
     pausedAt: core.serialization.property("paused_at", core.serialization.date().optional()),
+    paymentFailure: core.serialization.property("payment_failure", PaymentFailureResponseData.optional()),
     periodEnd: core.serialization.property("period_end", core.serialization.number()),
     periodStart: core.serialization.property("period_start", core.serialization.number()),
     providerType: core.serialization.property("provider_type", BillingProviderType),
@@ -65,6 +68,7 @@ export declare namespace CheckoutSubscription {
         customer_external_id: string;
         default_payment_method_id?: string | null;
         expired_at?: string | null;
+        held_until?: string | null;
         id: string;
         interval: string;
         invoice_id?: string | null;
@@ -73,6 +77,7 @@ export declare namespace CheckoutSubscription {
         pause_behavior?: BillingSubscriptionPauseBehavior.Raw | null;
         pause_resumes_at?: number | null;
         paused_at?: string | null;
+        payment_failure?: PaymentFailureResponseData.Raw | null;
         period_end: number;
         period_start: number;
         provider_type: BillingProviderType.Raw;

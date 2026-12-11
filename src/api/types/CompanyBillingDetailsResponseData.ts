@@ -7,6 +7,7 @@ export interface CompanyBillingDetailsResponseData {
     checkoutSettings: Schematic.CompanyBillingCheckoutSettings;
     customFields: Schematic.CheckoutFieldWithValue[];
     email?: string;
+    legalName?: string;
     phone?: string;
     taxIds: Schematic.CompanyTaxIdView[];
 }

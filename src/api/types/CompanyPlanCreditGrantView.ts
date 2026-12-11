@@ -22,6 +22,7 @@ export interface CompanyPlanCreditGrantView {
     billingCreditPostpaidEnabled: boolean;
     billingCreditPostpaidRatePerUnit?: number;
     billingCreditPostpaidRatePerUnitDecimal?: string;
+    billingCreditPostpaidUserControlled: boolean;
     billingMode: Schematic.BillingPlanCreditGrantBillingMode;
     billingProductPriceId?: string;
     companyAutoTopupAmount?: number;

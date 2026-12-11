@@ -19,6 +19,7 @@ export const BillingCreditGrantResponseData: core.serialization.ObjectSchema<
     companyName: core.serialization.property("company_name", core.serialization.string()),
     createdAt: core.serialization.property("created_at", core.serialization.date()),
     creditBundleId: core.serialization.property("credit_bundle_id", core.serialization.string().optional()),
+    creditBundleName: core.serialization.property("credit_bundle_name", core.serialization.string().optional()),
     creditIcon: core.serialization.property("credit_icon", core.serialization.string().optional()),
     creditId: core.serialization.property("credit_id", core.serialization.string()),
     creditName: core.serialization.property("credit_name", core.serialization.string()),
@@ -59,6 +60,7 @@ export declare namespace BillingCreditGrantResponseData {
         company_name: string;
         created_at: string;
         credit_bundle_id?: string | null;
+        credit_bundle_name?: string | null;
         credit_icon?: string | null;
         credit_id: string;
         credit_name: string;

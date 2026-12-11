@@ -1,6 +1,7 @@
 export type { CountCompanyOverridesRequest } from "./CountCompanyOverridesRequest";
 export type { CountCompanyUserUsageRequest } from "./CountCompanyUserUsageRequest";
 export type { CountFeatureCompaniesRequest } from "./CountFeatureCompaniesRequest";
+export type { CountFeatureUsageByChildrenRequest } from "./CountFeatureUsageByChildrenRequest";
 export type { CountFeatureUsageRequest } from "./CountFeatureUsageRequest";
 export type { CountFeatureUsersRequest } from "./CountFeatureUsersRequest";
 export type { CountPlanEntitlementsRequest } from "./CountPlanEntitlementsRequest";
@@ -16,6 +17,7 @@ export type { GetUserUsageDetailRequest } from "./GetUserUsageDetailRequest";
 export type { ListCompanyOverridesRequest } from "./ListCompanyOverridesRequest";
 export type { ListCompanyUserUsageRequest } from "./ListCompanyUserUsageRequest";
 export type { ListFeatureCompaniesRequest } from "./ListFeatureCompaniesRequest";
+export type { ListFeatureUsageByChildrenRequest } from "./ListFeatureUsageByChildrenRequest";
 export type { ListFeatureUsageHistoryRequest } from "./ListFeatureUsageHistoryRequest";
 export type { ListFeatureUsageRequest } from "./ListFeatureUsageRequest";
 export type { ListFeatureUsersRequest } from "./ListFeatureUsersRequest";

@@ -11,6 +11,7 @@ import { CustomPlanViewConfigResponseData } from "./CustomPlanViewConfigResponse
 import { PlanGroupBundleOrder } from "./PlanGroupBundleOrder";
 import { PlanGroupPlanDetailResponseData } from "./PlanGroupPlanDetailResponseData";
 import { PlanGroupPlanEntitlementsOrder } from "./PlanGroupPlanEntitlementsOrder";
+import { UpgradeActivation } from "./UpgradeActivation";
 
 export const PlanGroupDetailResponseData: core.serialization.ObjectSchema<
     serializers.PlanGroupDetailResponseData.Raw,
@@ -94,6 +95,7 @@ export const PlanGroupDetailResponseData: core.serialization.ObjectSchema<
         "trial_payment_method_required",
         core.serialization.boolean().optional(),
     ),
+    upgradeActivation: core.serialization.property("upgrade_activation", UpgradeActivation),
 });
 
 export declare namespace PlanGroupDetailResponseData {
@@ -137,5 +139,6 @@ export declare namespace PlanGroupDetailResponseData {
         trial_expiry_plan_price?: BillingPriceView.Raw | null;
         trial_expiry_plan_price_id?: string | null;
         trial_payment_method_required?: boolean | null;
+        upgrade_activation: UpgradeActivation.Raw;
     }
 }

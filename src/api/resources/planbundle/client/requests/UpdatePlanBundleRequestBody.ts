@@ -22,4 +22,6 @@ export interface UpdatePlanBundleRequestBody {
     /** Where the company moves at term end when the version's renewal_policy is migrate_to_plan. Left out, the version keeps the destination it has; refused for any other policy. */
     renewalDestination?: Schematic.RenewalDestinationRequestBody;
     renewalPolicy?: Schematic.RenewalPolicy;
+    /** Which term of a custom plan the edit changes when no plan_version_id names it: current_term, the default, or next_term, which drafts from the staged next term. Refused when the plan's open draft is for the other term. */
+    term?: Schematic.PlanVersionTerm;
 }

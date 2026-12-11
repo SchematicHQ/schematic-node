@@ -11121,6 +11121,116 @@ await client.entitlements.listFeatureUsage({
 </dl>
 </details>
 
+<details><summary><code>client.entitlements.<a href="/src/api/resources/entitlements/client/Client.ts">listFeatureUsageByChildren</a>({ ...params }) -> Schematic.ListFeatureUsageByChildrenResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.entitlements.listFeatureUsageByChildren({
+    featureIds: ["feature_ids"],
+    parentId: "parent_id",
+    q: "q",
+    limit: 1000000,
+    offset: 1000000
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Schematic.ListFeatureUsageByChildrenRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `EntitlementsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.entitlements.<a href="/src/api/resources/entitlements/client/Client.ts">countFeatureUsageByChildren</a>({ ...params }) -> Schematic.CountFeatureUsageByChildrenResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.entitlements.countFeatureUsageByChildren({
+    featureIds: ["feature_ids"],
+    parentId: "parent_id",
+    q: "q",
+    limit: 1000000,
+    offset: 1000000
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Schematic.CountFeatureUsageByChildrenRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `EntitlementsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.entitlements.<a href="/src/api/resources/entitlements/client/Client.ts">listFeatureUsageHistory</a>({ ...params }) -> Schematic.ListFeatureUsageHistoryResponse</code></summary>
 <dl>
 <dd>
@@ -12268,6 +12378,65 @@ await client.plans.listCustomPlanBillings({
 <dd>
 
 **request:** `Schematic.ListCustomPlanBillingsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PlansClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.plans.<a href="/src/api/resources/plans/client/Client.ts">cancelScheduledCustomPlanBilling</a>(custom_plan_billing_id, { ...params }) -> Schematic.CancelScheduledCustomPlanBillingResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.plans.cancelScheduledCustomPlanBilling("custom_plan_billing_id", {
+    "key": "value"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**custom_plan_billing_id:** `string` — custom_plan_billing_id
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Schematic.CancelCustomPlanBillingRequestBody` 
     
 </dd>
 </dl>
@@ -18346,6 +18515,55 @@ await client.planmigrations.completeMigrationNow("plan_version_migration_id");
 </dl>
 </details>
 
+<details><summary><code>client.planmigrations.<a href="/src/api/resources/planmigrations/client/Client.ts">reopenNextTerm</a>(plan_version_migration_id) -> Schematic.ReopenNextTermResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.planmigrations.reopenNextTerm("plan_version_migration_id");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**plan_version_migration_id:** `string` — plan_version_migration_id
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PlanmigrationsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.planmigrations.<a href="/src/api/resources/planmigrations/client/Client.ts">retryMigration</a>(plan_version_migration_id, { ...params }) -> Schematic.RetryMigrationResponse</code></summary>
 <dl>
 <dd>
@@ -18386,6 +18604,55 @@ await client.planmigrations.retryMigration("plan_version_migration_id", {
 <dd>
 
 **request:** `Schematic.RetryMigrationRequestBody` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PlanmigrationsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.planmigrations.<a href="/src/api/resources/planmigrations/client/Client.ts">retryNextTerm</a>(plan_version_migration_id) -> Schematic.RetryNextTermResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.planmigrations.retryNextTerm("plan_version_migration_id");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**plan_version_migration_id:** `string` — plan_version_migration_id
     
 </dd>
 </dl>

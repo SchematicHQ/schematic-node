@@ -4,15 +4,18 @@ import type * as Schematic from "../../../../../api/index";
 import * as core from "../../../../../core";
 import type * as serializers from "../../../../index";
 import { BillingProviderType } from "../../../../types/BillingProviderType";
+import { BusinessDetailsRequestBody } from "../../../../types/BusinessDetailsRequestBody";
 import { Collector } from "../../../../types/Collector";
 
 export const UpdateBillingSettingsRequestBody: core.serialization.Schema<
     serializers.UpdateBillingSettingsRequestBody.Raw,
     Schematic.UpdateBillingSettingsRequestBody
 > = core.serialization.object({
+    businessDetails: core.serialization.property("business_details", BusinessDetailsRequestBody.optional()),
     defaultCollector: core.serialization.property("default_collector", Collector.optional()),
     defaultProviderType: core.serialization.property("default_provider_type", BillingProviderType.optional()),
     invoiceReplyToEmail: core.serialization.property("invoice_reply_to_email", core.serialization.string().optional()),
+    paymentInstructions: core.serialization.property("payment_instructions", core.serialization.string().optional()),
     schematicBillingEnabled: core.serialization.property(
         "schematic_billing_enabled",
         core.serialization.boolean().optional(),
@@ -21,9 +24,11 @@ export const UpdateBillingSettingsRequestBody: core.serialization.Schema<
 
 export declare namespace UpdateBillingSettingsRequestBody {
     export interface Raw {
+        business_details?: BusinessDetailsRequestBody.Raw | null;
         default_collector?: Collector.Raw | null;
         default_provider_type?: BillingProviderType.Raw | null;
         invoice_reply_to_email?: string | null;
+        payment_instructions?: string | null;
         schematic_billing_enabled?: boolean | null;
     }
 }

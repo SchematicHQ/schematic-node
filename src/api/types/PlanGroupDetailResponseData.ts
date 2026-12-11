@@ -42,4 +42,5 @@ export interface PlanGroupDetailResponseData {
     trialExpiryPlanPrice?: Schematic.BillingPriceView;
     trialExpiryPlanPriceId?: string;
     trialPaymentMethodRequired?: boolean;
+    upgradeActivation: Schematic.UpgradeActivation;
 }

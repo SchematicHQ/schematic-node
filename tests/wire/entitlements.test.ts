@@ -23,6 +23,7 @@ describe("EntitlementsClient", () => {
                                         billing_credit_can_buy_bundles: true,
                                         billing_credit_overdraft_user_controlled: true,
                                         billing_credit_postpaid_enabled: true,
+                                        billing_credit_postpaid_user_controlled: true,
                                         billing_mode: "granted",
                                         company_credit_amount: 1000000,
                                         created_at: "2024-01-15T09:30:00Z",
@@ -95,6 +96,8 @@ describe("EntitlementsClient", () => {
                         custom_plan_billings: [
                             {
                                 activation_strategy: "on_payment",
+                                awaiting_start: true,
+                                collection_method: "charge_automatically",
                                 company_id: "company_id",
                                 created_at: "2024-01-15T09:30:00Z",
                                 days_until_due: 1000000,
@@ -114,6 +117,43 @@ describe("EntitlementsClient", () => {
                                 updated_at: "2024-01-15T09:30:00Z",
                             },
                         ],
+                        custom_plan_rules: [
+                            {
+                                account_id: "account_id",
+                                condition_groups: [
+                                    {
+                                        conditions: [
+                                            {
+                                                account_id: "account_id",
+                                                condition_type: "base_plan",
+                                                environment_id: "environment_id",
+                                                id: "id",
+                                                operator: "eq",
+                                                resource_ids: ["resource_ids"],
+                                                trait_value: "trait_value",
+                                            },
+                                        ],
+                                    },
+                                ],
+                                conditions: [
+                                    {
+                                        account_id: "account_id",
+                                        condition_type: "base_plan",
+                                        environment_id: "environment_id",
+                                        id: "id",
+                                        operator: "eq",
+                                        resource_ids: ["resource_ids"],
+                                        trait_value: "trait_value",
+                                    },
+                                ],
+                                environment_id: "environment_id",
+                                id: "id",
+                                name: "name",
+                                priority: 1000000,
+                                rule_type: "company_override",
+                                value: true,
+                            },
+                        ],
                         entitlements: [{ feature_id: "feature_id", feature_key: "feature_key", value_type: "boolean" }],
                         entity_traits: [
                             {
@@ -127,6 +167,43 @@ describe("EntitlementsClient", () => {
                         ],
                         environment_id: "environment_id",
                         id: "id",
+                        inherited_rules: [
+                            {
+                                account_id: "account_id",
+                                condition_groups: [
+                                    {
+                                        conditions: [
+                                            {
+                                                account_id: "account_id",
+                                                condition_type: "base_plan",
+                                                environment_id: "environment_id",
+                                                id: "id",
+                                                operator: "eq",
+                                                resource_ids: ["resource_ids"],
+                                                trait_value: "trait_value",
+                                            },
+                                        ],
+                                    },
+                                ],
+                                conditions: [
+                                    {
+                                        account_id: "account_id",
+                                        condition_type: "base_plan",
+                                        environment_id: "environment_id",
+                                        id: "id",
+                                        operator: "eq",
+                                        resource_ids: ["resource_ids"],
+                                        trait_value: "trait_value",
+                                    },
+                                ],
+                                environment_id: "environment_id",
+                                id: "id",
+                                name: "name",
+                                priority: 1000000,
+                                rule_type: "company_override",
+                                value: true,
+                            },
+                        ],
                         keys: [
                             {
                                 created_at: "2024-01-15T09:30:00Z",
@@ -311,6 +388,7 @@ describe("EntitlementsClient", () => {
                                         billingCreditCanBuyBundles: true,
                                         billingCreditOverdraftUserControlled: true,
                                         billingCreditPostpaidEnabled: true,
+                                        billingCreditPostpaidUserControlled: true,
                                         billingMode: "granted",
                                         companyCreditAmount: 1000000,
                                         createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -383,6 +461,8 @@ describe("EntitlementsClient", () => {
                         customPlanBillings: [
                             {
                                 activationStrategy: "on_payment",
+                                awaitingStart: true,
+                                collectionMethod: "charge_automatically",
                                 companyId: "company_id",
                                 createdAt: new Date("2024-01-15T09:30:00.000Z"),
                                 daysUntilDue: 1000000,
@@ -400,6 +480,43 @@ describe("EntitlementsClient", () => {
                                 sendInvoice: true,
                                 status: "active",
                                 updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                            },
+                        ],
+                        customPlanRules: [
+                            {
+                                accountId: "account_id",
+                                conditionGroups: [
+                                    {
+                                        conditions: [
+                                            {
+                                                accountId: "account_id",
+                                                conditionType: "base_plan",
+                                                environmentId: "environment_id",
+                                                id: "id",
+                                                operator: "eq",
+                                                resourceIds: ["resource_ids"],
+                                                traitValue: "trait_value",
+                                            },
+                                        ],
+                                    },
+                                ],
+                                conditions: [
+                                    {
+                                        accountId: "account_id",
+                                        conditionType: "base_plan",
+                                        environmentId: "environment_id",
+                                        id: "id",
+                                        operator: "eq",
+                                        resourceIds: ["resource_ids"],
+                                        traitValue: "trait_value",
+                                    },
+                                ],
+                                environmentId: "environment_id",
+                                id: "id",
+                                name: "name",
+                                priority: 1000000,
+                                ruleType: "company_override",
+                                value: true,
                             },
                         ],
                         entitlements: [
@@ -421,6 +538,43 @@ describe("EntitlementsClient", () => {
                         ],
                         environmentId: "environment_id",
                         id: "id",
+                        inheritedRules: [
+                            {
+                                accountId: "account_id",
+                                conditionGroups: [
+                                    {
+                                        conditions: [
+                                            {
+                                                accountId: "account_id",
+                                                conditionType: "base_plan",
+                                                environmentId: "environment_id",
+                                                id: "id",
+                                                operator: "eq",
+                                                resourceIds: ["resource_ids"],
+                                                traitValue: "trait_value",
+                                            },
+                                        ],
+                                    },
+                                ],
+                                conditions: [
+                                    {
+                                        accountId: "account_id",
+                                        conditionType: "base_plan",
+                                        environmentId: "environment_id",
+                                        id: "id",
+                                        operator: "eq",
+                                        resourceIds: ["resource_ids"],
+                                        traitValue: "trait_value",
+                                    },
+                                ],
+                                environmentId: "environment_id",
+                                id: "id",
+                                name: "name",
+                                priority: 1000000,
+                                ruleType: "company_override",
+                                value: true,
+                            },
+                        ],
                         keys: [
                             {
                                 createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -678,6 +832,7 @@ describe("EntitlementsClient", () => {
                                     billing_credit_can_buy_bundles: true,
                                     billing_credit_overdraft_user_controlled: true,
                                     billing_credit_postpaid_enabled: true,
+                                    billing_credit_postpaid_user_controlled: true,
                                     billing_mode: "granted",
                                     company_credit_amount: 1000000,
                                     created_at: "2024-01-15T09:30:00Z",
@@ -828,6 +983,8 @@ describe("EntitlementsClient", () => {
                     custom_plan_billings: [
                         {
                             activation_strategy: "on_payment",
+                            awaiting_start: true,
+                            collection_method: "charge_automatically",
                             company_id: "company_id",
                             created_at: "2024-01-15T09:30:00Z",
                             days_until_due: 1000000,
@@ -845,6 +1002,43 @@ describe("EntitlementsClient", () => {
                             send_invoice: true,
                             status: "active",
                             updated_at: "2024-01-15T09:30:00Z",
+                        },
+                    ],
+                    custom_plan_rules: [
+                        {
+                            account_id: "account_id",
+                            condition_groups: [
+                                {
+                                    conditions: [
+                                        {
+                                            account_id: "account_id",
+                                            condition_type: "base_plan",
+                                            environment_id: "environment_id",
+                                            id: "id",
+                                            operator: "eq",
+                                            resource_ids: ["resource_ids"],
+                                            trait_value: "trait_value",
+                                        },
+                                    ],
+                                },
+                            ],
+                            conditions: [
+                                {
+                                    account_id: "account_id",
+                                    condition_type: "base_plan",
+                                    environment_id: "environment_id",
+                                    id: "id",
+                                    operator: "eq",
+                                    resource_ids: ["resource_ids"],
+                                    trait_value: "trait_value",
+                                },
+                            ],
+                            environment_id: "environment_id",
+                            id: "id",
+                            name: "name",
+                            priority: 1000000,
+                            rule_type: "company_override",
+                            value: true,
                         },
                     ],
                     default_payment_method: {
@@ -870,6 +1064,43 @@ describe("EntitlementsClient", () => {
                     ],
                     environment_id: "environment_id",
                     id: "id",
+                    inherited_rules: [
+                        {
+                            account_id: "account_id",
+                            condition_groups: [
+                                {
+                                    conditions: [
+                                        {
+                                            account_id: "account_id",
+                                            condition_type: "base_plan",
+                                            environment_id: "environment_id",
+                                            id: "id",
+                                            operator: "eq",
+                                            resource_ids: ["resource_ids"],
+                                            trait_value: "trait_value",
+                                        },
+                                    ],
+                                },
+                            ],
+                            conditions: [
+                                {
+                                    account_id: "account_id",
+                                    condition_type: "base_plan",
+                                    environment_id: "environment_id",
+                                    id: "id",
+                                    operator: "eq",
+                                    resource_ids: ["resource_ids"],
+                                    trait_value: "trait_value",
+                                },
+                            ],
+                            environment_id: "environment_id",
+                            id: "id",
+                            name: "name",
+                            priority: 1000000,
+                            rule_type: "company_override",
+                            value: true,
+                        },
+                    ],
                     keys: [
                         {
                             created_at: "2024-01-15T09:30:00Z",
@@ -900,6 +1131,12 @@ describe("EntitlementsClient", () => {
                         },
                     ],
                     name: "name",
+                    next_term_failure: {
+                        migration_id: "migration_id",
+                        plan_id: "plan_id",
+                        started: true,
+                        to_plan_version_id: "to_plan_version_id",
+                    },
                     parent: { id: "id", keys: { key: "value" }, name: "name" },
                     payment_methods: [
                         {
@@ -916,6 +1153,7 @@ describe("EntitlementsClient", () => {
                     pending_migration: {
                         migration_id: "migration_id",
                         strategy: "end_of_billing_period",
+                        term: "current_term",
                         to_plan_id: "to_plan_id",
                         to_plan_name: "to_plan_name",
                         to_plan_version_id: "to_plan_version_id",
@@ -929,6 +1167,7 @@ describe("EntitlementsClient", () => {
                                 billing_credit_can_buy_bundles: true,
                                 billing_credit_overdraft_user_controlled: true,
                                 billing_credit_postpaid_enabled: true,
+                                billing_credit_postpaid_user_controlled: true,
                                 billing_mode: "granted",
                                 company_credit_amount: 1000000,
                                 created_at: "2024-01-15T09:30:00Z",
@@ -1135,6 +1374,7 @@ describe("EntitlementsClient", () => {
                                     billingCreditCanBuyBundles: true,
                                     billingCreditOverdraftUserControlled: true,
                                     billingCreditPostpaidEnabled: true,
+                                    billingCreditPostpaidUserControlled: true,
                                     billingMode: "granted",
                                     companyCreditAmount: 1000000,
                                     createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -1287,6 +1527,8 @@ describe("EntitlementsClient", () => {
                     customPlanBillings: [
                         {
                             activationStrategy: "on_payment",
+                            awaitingStart: true,
+                            collectionMethod: "charge_automatically",
                             companyId: "company_id",
                             createdAt: new Date("2024-01-15T09:30:00.000Z"),
                             daysUntilDue: 1000000,
@@ -1304,6 +1546,43 @@ describe("EntitlementsClient", () => {
                             sendInvoice: true,
                             status: "active",
                             updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                        },
+                    ],
+                    customPlanRules: [
+                        {
+                            accountId: "account_id",
+                            conditionGroups: [
+                                {
+                                    conditions: [
+                                        {
+                                            accountId: "account_id",
+                                            conditionType: "base_plan",
+                                            environmentId: "environment_id",
+                                            id: "id",
+                                            operator: "eq",
+                                            resourceIds: ["resource_ids"],
+                                            traitValue: "trait_value",
+                                        },
+                                    ],
+                                },
+                            ],
+                            conditions: [
+                                {
+                                    accountId: "account_id",
+                                    conditionType: "base_plan",
+                                    environmentId: "environment_id",
+                                    id: "id",
+                                    operator: "eq",
+                                    resourceIds: ["resource_ids"],
+                                    traitValue: "trait_value",
+                                },
+                            ],
+                            environmentId: "environment_id",
+                            id: "id",
+                            name: "name",
+                            priority: 1000000,
+                            ruleType: "company_override",
+                            value: true,
                         },
                     ],
                     defaultPaymentMethod: {
@@ -1335,6 +1614,43 @@ describe("EntitlementsClient", () => {
                     ],
                     environmentId: "environment_id",
                     id: "id",
+                    inheritedRules: [
+                        {
+                            accountId: "account_id",
+                            conditionGroups: [
+                                {
+                                    conditions: [
+                                        {
+                                            accountId: "account_id",
+                                            conditionType: "base_plan",
+                                            environmentId: "environment_id",
+                                            id: "id",
+                                            operator: "eq",
+                                            resourceIds: ["resource_ids"],
+                                            traitValue: "trait_value",
+                                        },
+                                    ],
+                                },
+                            ],
+                            conditions: [
+                                {
+                                    accountId: "account_id",
+                                    conditionType: "base_plan",
+                                    environmentId: "environment_id",
+                                    id: "id",
+                                    operator: "eq",
+                                    resourceIds: ["resource_ids"],
+                                    traitValue: "trait_value",
+                                },
+                            ],
+                            environmentId: "environment_id",
+                            id: "id",
+                            name: "name",
+                            priority: 1000000,
+                            ruleType: "company_override",
+                            value: true,
+                        },
+                    ],
                     keys: [
                         {
                             createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -1365,6 +1681,12 @@ describe("EntitlementsClient", () => {
                         },
                     ],
                     name: "name",
+                    nextTermFailure: {
+                        migrationId: "migration_id",
+                        planId: "plan_id",
+                        started: true,
+                        toPlanVersionId: "to_plan_version_id",
+                    },
                     parent: {
                         id: "id",
                         keys: {
@@ -1387,6 +1709,7 @@ describe("EntitlementsClient", () => {
                     pendingMigration: {
                         migrationId: "migration_id",
                         strategy: "end_of_billing_period",
+                        term: "current_term",
                         toPlanId: "to_plan_id",
                         toPlanName: "to_plan_name",
                         toPlanVersionId: "to_plan_version_id",
@@ -1400,6 +1723,7 @@ describe("EntitlementsClient", () => {
                                 billingCreditCanBuyBundles: true,
                                 billingCreditOverdraftUserControlled: true,
                                 billingCreditPostpaidEnabled: true,
+                                billingCreditPostpaidUserControlled: true,
                                 billingMode: "granted",
                                 companyCreditAmount: 1000000,
                                 createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -1738,6 +2062,7 @@ describe("EntitlementsClient", () => {
                                     billing_credit_can_buy_bundles: true,
                                     billing_credit_overdraft_user_controlled: true,
                                     billing_credit_postpaid_enabled: true,
+                                    billing_credit_postpaid_user_controlled: true,
                                     billing_mode: "granted",
                                     company_credit_amount: 1000000,
                                     created_at: "2024-01-15T09:30:00Z",
@@ -1888,6 +2213,8 @@ describe("EntitlementsClient", () => {
                     custom_plan_billings: [
                         {
                             activation_strategy: "on_payment",
+                            awaiting_start: true,
+                            collection_method: "charge_automatically",
                             company_id: "company_id",
                             created_at: "2024-01-15T09:30:00Z",
                             days_until_due: 1000000,
@@ -1905,6 +2232,43 @@ describe("EntitlementsClient", () => {
                             send_invoice: true,
                             status: "active",
                             updated_at: "2024-01-15T09:30:00Z",
+                        },
+                    ],
+                    custom_plan_rules: [
+                        {
+                            account_id: "account_id",
+                            condition_groups: [
+                                {
+                                    conditions: [
+                                        {
+                                            account_id: "account_id",
+                                            condition_type: "base_plan",
+                                            environment_id: "environment_id",
+                                            id: "id",
+                                            operator: "eq",
+                                            resource_ids: ["resource_ids"],
+                                            trait_value: "trait_value",
+                                        },
+                                    ],
+                                },
+                            ],
+                            conditions: [
+                                {
+                                    account_id: "account_id",
+                                    condition_type: "base_plan",
+                                    environment_id: "environment_id",
+                                    id: "id",
+                                    operator: "eq",
+                                    resource_ids: ["resource_ids"],
+                                    trait_value: "trait_value",
+                                },
+                            ],
+                            environment_id: "environment_id",
+                            id: "id",
+                            name: "name",
+                            priority: 1000000,
+                            rule_type: "company_override",
+                            value: true,
                         },
                     ],
                     default_payment_method: {
@@ -1930,6 +2294,43 @@ describe("EntitlementsClient", () => {
                     ],
                     environment_id: "environment_id",
                     id: "id",
+                    inherited_rules: [
+                        {
+                            account_id: "account_id",
+                            condition_groups: [
+                                {
+                                    conditions: [
+                                        {
+                                            account_id: "account_id",
+                                            condition_type: "base_plan",
+                                            environment_id: "environment_id",
+                                            id: "id",
+                                            operator: "eq",
+                                            resource_ids: ["resource_ids"],
+                                            trait_value: "trait_value",
+                                        },
+                                    ],
+                                },
+                            ],
+                            conditions: [
+                                {
+                                    account_id: "account_id",
+                                    condition_type: "base_plan",
+                                    environment_id: "environment_id",
+                                    id: "id",
+                                    operator: "eq",
+                                    resource_ids: ["resource_ids"],
+                                    trait_value: "trait_value",
+                                },
+                            ],
+                            environment_id: "environment_id",
+                            id: "id",
+                            name: "name",
+                            priority: 1000000,
+                            rule_type: "company_override",
+                            value: true,
+                        },
+                    ],
                     keys: [
                         {
                             created_at: "2024-01-15T09:30:00Z",
@@ -1960,6 +2361,12 @@ describe("EntitlementsClient", () => {
                         },
                     ],
                     name: "name",
+                    next_term_failure: {
+                        migration_id: "migration_id",
+                        plan_id: "plan_id",
+                        started: true,
+                        to_plan_version_id: "to_plan_version_id",
+                    },
                     parent: { id: "id", keys: { key: "value" }, name: "name" },
                     payment_methods: [
                         {
@@ -1976,6 +2383,7 @@ describe("EntitlementsClient", () => {
                     pending_migration: {
                         migration_id: "migration_id",
                         strategy: "end_of_billing_period",
+                        term: "current_term",
                         to_plan_id: "to_plan_id",
                         to_plan_name: "to_plan_name",
                         to_plan_version_id: "to_plan_version_id",
@@ -1989,6 +2397,7 @@ describe("EntitlementsClient", () => {
                                 billing_credit_can_buy_bundles: true,
                                 billing_credit_overdraft_user_controlled: true,
                                 billing_credit_postpaid_enabled: true,
+                                billing_credit_postpaid_user_controlled: true,
                                 billing_mode: "granted",
                                 company_credit_amount: 1000000,
                                 created_at: "2024-01-15T09:30:00Z",
@@ -2190,6 +2599,7 @@ describe("EntitlementsClient", () => {
                                     billingCreditCanBuyBundles: true,
                                     billingCreditOverdraftUserControlled: true,
                                     billingCreditPostpaidEnabled: true,
+                                    billingCreditPostpaidUserControlled: true,
                                     billingMode: "granted",
                                     companyCreditAmount: 1000000,
                                     createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -2342,6 +2752,8 @@ describe("EntitlementsClient", () => {
                     customPlanBillings: [
                         {
                             activationStrategy: "on_payment",
+                            awaitingStart: true,
+                            collectionMethod: "charge_automatically",
                             companyId: "company_id",
                             createdAt: new Date("2024-01-15T09:30:00.000Z"),
                             daysUntilDue: 1000000,
@@ -2359,6 +2771,43 @@ describe("EntitlementsClient", () => {
                             sendInvoice: true,
                             status: "active",
                             updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                        },
+                    ],
+                    customPlanRules: [
+                        {
+                            accountId: "account_id",
+                            conditionGroups: [
+                                {
+                                    conditions: [
+                                        {
+                                            accountId: "account_id",
+                                            conditionType: "base_plan",
+                                            environmentId: "environment_id",
+                                            id: "id",
+                                            operator: "eq",
+                                            resourceIds: ["resource_ids"],
+                                            traitValue: "trait_value",
+                                        },
+                                    ],
+                                },
+                            ],
+                            conditions: [
+                                {
+                                    accountId: "account_id",
+                                    conditionType: "base_plan",
+                                    environmentId: "environment_id",
+                                    id: "id",
+                                    operator: "eq",
+                                    resourceIds: ["resource_ids"],
+                                    traitValue: "trait_value",
+                                },
+                            ],
+                            environmentId: "environment_id",
+                            id: "id",
+                            name: "name",
+                            priority: 1000000,
+                            ruleType: "company_override",
+                            value: true,
                         },
                     ],
                     defaultPaymentMethod: {
@@ -2390,6 +2839,43 @@ describe("EntitlementsClient", () => {
                     ],
                     environmentId: "environment_id",
                     id: "id",
+                    inheritedRules: [
+                        {
+                            accountId: "account_id",
+                            conditionGroups: [
+                                {
+                                    conditions: [
+                                        {
+                                            accountId: "account_id",
+                                            conditionType: "base_plan",
+                                            environmentId: "environment_id",
+                                            id: "id",
+                                            operator: "eq",
+                                            resourceIds: ["resource_ids"],
+                                            traitValue: "trait_value",
+                                        },
+                                    ],
+                                },
+                            ],
+                            conditions: [
+                                {
+                                    accountId: "account_id",
+                                    conditionType: "base_plan",
+                                    environmentId: "environment_id",
+                                    id: "id",
+                                    operator: "eq",
+                                    resourceIds: ["resource_ids"],
+                                    traitValue: "trait_value",
+                                },
+                            ],
+                            environmentId: "environment_id",
+                            id: "id",
+                            name: "name",
+                            priority: 1000000,
+                            ruleType: "company_override",
+                            value: true,
+                        },
+                    ],
                     keys: [
                         {
                             createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -2420,6 +2906,12 @@ describe("EntitlementsClient", () => {
                         },
                     ],
                     name: "name",
+                    nextTermFailure: {
+                        migrationId: "migration_id",
+                        planId: "plan_id",
+                        started: true,
+                        toPlanVersionId: "to_plan_version_id",
+                    },
                     parent: {
                         id: "id",
                         keys: {
@@ -2442,6 +2934,7 @@ describe("EntitlementsClient", () => {
                     pendingMigration: {
                         migrationId: "migration_id",
                         strategy: "end_of_billing_period",
+                        term: "current_term",
                         toPlanId: "to_plan_id",
                         toPlanName: "to_plan_name",
                         toPlanVersionId: "to_plan_version_id",
@@ -2455,6 +2948,7 @@ describe("EntitlementsClient", () => {
                                 billingCreditCanBuyBundles: true,
                                 billingCreditOverdraftUserControlled: true,
                                 billingCreditPostpaidEnabled: true,
+                                billingCreditPostpaidUserControlled: true,
                                 billingMode: "granted",
                                 companyCreditAmount: 1000000,
                                 createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -2749,6 +3243,7 @@ describe("EntitlementsClient", () => {
                                     billing_credit_can_buy_bundles: true,
                                     billing_credit_overdraft_user_controlled: true,
                                     billing_credit_postpaid_enabled: true,
+                                    billing_credit_postpaid_user_controlled: true,
                                     billing_mode: "granted",
                                     company_credit_amount: 1000000,
                                     created_at: "2024-01-15T09:30:00Z",
@@ -2899,6 +3394,8 @@ describe("EntitlementsClient", () => {
                     custom_plan_billings: [
                         {
                             activation_strategy: "on_payment",
+                            awaiting_start: true,
+                            collection_method: "charge_automatically",
                             company_id: "company_id",
                             created_at: "2024-01-15T09:30:00Z",
                             days_until_due: 1000000,
@@ -2916,6 +3413,43 @@ describe("EntitlementsClient", () => {
                             send_invoice: true,
                             status: "active",
                             updated_at: "2024-01-15T09:30:00Z",
+                        },
+                    ],
+                    custom_plan_rules: [
+                        {
+                            account_id: "account_id",
+                            condition_groups: [
+                                {
+                                    conditions: [
+                                        {
+                                            account_id: "account_id",
+                                            condition_type: "base_plan",
+                                            environment_id: "environment_id",
+                                            id: "id",
+                                            operator: "eq",
+                                            resource_ids: ["resource_ids"],
+                                            trait_value: "trait_value",
+                                        },
+                                    ],
+                                },
+                            ],
+                            conditions: [
+                                {
+                                    account_id: "account_id",
+                                    condition_type: "base_plan",
+                                    environment_id: "environment_id",
+                                    id: "id",
+                                    operator: "eq",
+                                    resource_ids: ["resource_ids"],
+                                    trait_value: "trait_value",
+                                },
+                            ],
+                            environment_id: "environment_id",
+                            id: "id",
+                            name: "name",
+                            priority: 1000000,
+                            rule_type: "company_override",
+                            value: true,
                         },
                     ],
                     default_payment_method: {
@@ -2941,6 +3475,43 @@ describe("EntitlementsClient", () => {
                     ],
                     environment_id: "environment_id",
                     id: "id",
+                    inherited_rules: [
+                        {
+                            account_id: "account_id",
+                            condition_groups: [
+                                {
+                                    conditions: [
+                                        {
+                                            account_id: "account_id",
+                                            condition_type: "base_plan",
+                                            environment_id: "environment_id",
+                                            id: "id",
+                                            operator: "eq",
+                                            resource_ids: ["resource_ids"],
+                                            trait_value: "trait_value",
+                                        },
+                                    ],
+                                },
+                            ],
+                            conditions: [
+                                {
+                                    account_id: "account_id",
+                                    condition_type: "base_plan",
+                                    environment_id: "environment_id",
+                                    id: "id",
+                                    operator: "eq",
+                                    resource_ids: ["resource_ids"],
+                                    trait_value: "trait_value",
+                                },
+                            ],
+                            environment_id: "environment_id",
+                            id: "id",
+                            name: "name",
+                            priority: 1000000,
+                            rule_type: "company_override",
+                            value: true,
+                        },
+                    ],
                     keys: [
                         {
                             created_at: "2024-01-15T09:30:00Z",
@@ -2971,6 +3542,12 @@ describe("EntitlementsClient", () => {
                         },
                     ],
                     name: "name",
+                    next_term_failure: {
+                        migration_id: "migration_id",
+                        plan_id: "plan_id",
+                        started: true,
+                        to_plan_version_id: "to_plan_version_id",
+                    },
                     parent: { id: "id", keys: { key: "value" }, name: "name" },
                     payment_methods: [
                         {
@@ -2987,6 +3564,7 @@ describe("EntitlementsClient", () => {
                     pending_migration: {
                         migration_id: "migration_id",
                         strategy: "end_of_billing_period",
+                        term: "current_term",
                         to_plan_id: "to_plan_id",
                         to_plan_name: "to_plan_name",
                         to_plan_version_id: "to_plan_version_id",
@@ -3000,6 +3578,7 @@ describe("EntitlementsClient", () => {
                                 billing_credit_can_buy_bundles: true,
                                 billing_credit_overdraft_user_controlled: true,
                                 billing_credit_postpaid_enabled: true,
+                                billing_credit_postpaid_user_controlled: true,
                                 billing_mode: "granted",
                                 company_credit_amount: 1000000,
                                 created_at: "2024-01-15T09:30:00Z",
@@ -3204,6 +3783,7 @@ describe("EntitlementsClient", () => {
                                     billingCreditCanBuyBundles: true,
                                     billingCreditOverdraftUserControlled: true,
                                     billingCreditPostpaidEnabled: true,
+                                    billingCreditPostpaidUserControlled: true,
                                     billingMode: "granted",
                                     companyCreditAmount: 1000000,
                                     createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -3356,6 +3936,8 @@ describe("EntitlementsClient", () => {
                     customPlanBillings: [
                         {
                             activationStrategy: "on_payment",
+                            awaitingStart: true,
+                            collectionMethod: "charge_automatically",
                             companyId: "company_id",
                             createdAt: new Date("2024-01-15T09:30:00.000Z"),
                             daysUntilDue: 1000000,
@@ -3373,6 +3955,43 @@ describe("EntitlementsClient", () => {
                             sendInvoice: true,
                             status: "active",
                             updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                        },
+                    ],
+                    customPlanRules: [
+                        {
+                            accountId: "account_id",
+                            conditionGroups: [
+                                {
+                                    conditions: [
+                                        {
+                                            accountId: "account_id",
+                                            conditionType: "base_plan",
+                                            environmentId: "environment_id",
+                                            id: "id",
+                                            operator: "eq",
+                                            resourceIds: ["resource_ids"],
+                                            traitValue: "trait_value",
+                                        },
+                                    ],
+                                },
+                            ],
+                            conditions: [
+                                {
+                                    accountId: "account_id",
+                                    conditionType: "base_plan",
+                                    environmentId: "environment_id",
+                                    id: "id",
+                                    operator: "eq",
+                                    resourceIds: ["resource_ids"],
+                                    traitValue: "trait_value",
+                                },
+                            ],
+                            environmentId: "environment_id",
+                            id: "id",
+                            name: "name",
+                            priority: 1000000,
+                            ruleType: "company_override",
+                            value: true,
                         },
                     ],
                     defaultPaymentMethod: {
@@ -3404,6 +4023,43 @@ describe("EntitlementsClient", () => {
                     ],
                     environmentId: "environment_id",
                     id: "id",
+                    inheritedRules: [
+                        {
+                            accountId: "account_id",
+                            conditionGroups: [
+                                {
+                                    conditions: [
+                                        {
+                                            accountId: "account_id",
+                                            conditionType: "base_plan",
+                                            environmentId: "environment_id",
+                                            id: "id",
+                                            operator: "eq",
+                                            resourceIds: ["resource_ids"],
+                                            traitValue: "trait_value",
+                                        },
+                                    ],
+                                },
+                            ],
+                            conditions: [
+                                {
+                                    accountId: "account_id",
+                                    conditionType: "base_plan",
+                                    environmentId: "environment_id",
+                                    id: "id",
+                                    operator: "eq",
+                                    resourceIds: ["resource_ids"],
+                                    traitValue: "trait_value",
+                                },
+                            ],
+                            environmentId: "environment_id",
+                            id: "id",
+                            name: "name",
+                            priority: 1000000,
+                            ruleType: "company_override",
+                            value: true,
+                        },
+                    ],
                     keys: [
                         {
                             createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -3434,6 +4090,12 @@ describe("EntitlementsClient", () => {
                         },
                     ],
                     name: "name",
+                    nextTermFailure: {
+                        migrationId: "migration_id",
+                        planId: "plan_id",
+                        started: true,
+                        toPlanVersionId: "to_plan_version_id",
+                    },
                     parent: {
                         id: "id",
                         keys: {
@@ -3456,6 +4118,7 @@ describe("EntitlementsClient", () => {
                     pendingMigration: {
                         migrationId: "migration_id",
                         strategy: "end_of_billing_period",
+                        term: "current_term",
                         toPlanId: "to_plan_id",
                         toPlanName: "to_plan_name",
                         toPlanVersionId: "to_plan_version_id",
@@ -3469,6 +4132,7 @@ describe("EntitlementsClient", () => {
                                 billingCreditCanBuyBundles: true,
                                 billingCreditOverdraftUserControlled: true,
                                 billingCreditPostpaidEnabled: true,
+                                billingCreditPostpaidUserControlled: true,
                                 billingMode: "granted",
                                 companyCreditAmount: 1000000,
                                 createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -4072,6 +4736,7 @@ describe("EntitlementsClient", () => {
                                         billing_credit_can_buy_bundles: true,
                                         billing_credit_overdraft_user_controlled: true,
                                         billing_credit_postpaid_enabled: true,
+                                        billing_credit_postpaid_user_controlled: true,
                                         billing_mode: "granted",
                                         company_credit_amount: 1000000,
                                         created_at: "2024-01-15T09:30:00Z",
@@ -4144,6 +4809,8 @@ describe("EntitlementsClient", () => {
                         custom_plan_billings: [
                             {
                                 activation_strategy: "on_payment",
+                                awaiting_start: true,
+                                collection_method: "charge_automatically",
                                 company_id: "company_id",
                                 created_at: "2024-01-15T09:30:00Z",
                                 days_until_due: 1000000,
@@ -4163,6 +4830,43 @@ describe("EntitlementsClient", () => {
                                 updated_at: "2024-01-15T09:30:00Z",
                             },
                         ],
+                        custom_plan_rules: [
+                            {
+                                account_id: "account_id",
+                                condition_groups: [
+                                    {
+                                        conditions: [
+                                            {
+                                                account_id: "account_id",
+                                                condition_type: "base_plan",
+                                                environment_id: "environment_id",
+                                                id: "id",
+                                                operator: "eq",
+                                                resource_ids: ["resource_ids"],
+                                                trait_value: "trait_value",
+                                            },
+                                        ],
+                                    },
+                                ],
+                                conditions: [
+                                    {
+                                        account_id: "account_id",
+                                        condition_type: "base_plan",
+                                        environment_id: "environment_id",
+                                        id: "id",
+                                        operator: "eq",
+                                        resource_ids: ["resource_ids"],
+                                        trait_value: "trait_value",
+                                    },
+                                ],
+                                environment_id: "environment_id",
+                                id: "id",
+                                name: "name",
+                                priority: 1000000,
+                                rule_type: "company_override",
+                                value: true,
+                            },
+                        ],
                         entitlements: [{ feature_id: "feature_id", feature_key: "feature_key", value_type: "boolean" }],
                         entity_traits: [
                             {
@@ -4176,6 +4880,43 @@ describe("EntitlementsClient", () => {
                         ],
                         environment_id: "environment_id",
                         id: "id",
+                        inherited_rules: [
+                            {
+                                account_id: "account_id",
+                                condition_groups: [
+                                    {
+                                        conditions: [
+                                            {
+                                                account_id: "account_id",
+                                                condition_type: "base_plan",
+                                                environment_id: "environment_id",
+                                                id: "id",
+                                                operator: "eq",
+                                                resource_ids: ["resource_ids"],
+                                                trait_value: "trait_value",
+                                            },
+                                        ],
+                                    },
+                                ],
+                                conditions: [
+                                    {
+                                        account_id: "account_id",
+                                        condition_type: "base_plan",
+                                        environment_id: "environment_id",
+                                        id: "id",
+                                        operator: "eq",
+                                        resource_ids: ["resource_ids"],
+                                        trait_value: "trait_value",
+                                    },
+                                ],
+                                environment_id: "environment_id",
+                                id: "id",
+                                name: "name",
+                                priority: 1000000,
+                                rule_type: "company_override",
+                                value: true,
+                            },
+                        ],
                         keys: [
                             {
                                 created_at: "2024-01-15T09:30:00Z",
@@ -4361,6 +5102,7 @@ describe("EntitlementsClient", () => {
                         updated_at: "2024-01-15T09:30:00Z",
                     },
                     has_valid_allocation: true,
+                    inherited_from_company_id: "inherited_from_company_id",
                     is_unlimited: true,
                     metric_reset_at: "2024-01-15T09:30:00Z",
                     month_reset: "billing_cycle",
@@ -4481,6 +5223,7 @@ describe("EntitlementsClient", () => {
                                         billingCreditCanBuyBundles: true,
                                         billingCreditOverdraftUserControlled: true,
                                         billingCreditPostpaidEnabled: true,
+                                        billingCreditPostpaidUserControlled: true,
                                         billingMode: "granted",
                                         companyCreditAmount: 1000000,
                                         createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -4553,6 +5296,8 @@ describe("EntitlementsClient", () => {
                         customPlanBillings: [
                             {
                                 activationStrategy: "on_payment",
+                                awaitingStart: true,
+                                collectionMethod: "charge_automatically",
                                 companyId: "company_id",
                                 createdAt: new Date("2024-01-15T09:30:00.000Z"),
                                 daysUntilDue: 1000000,
@@ -4570,6 +5315,43 @@ describe("EntitlementsClient", () => {
                                 sendInvoice: true,
                                 status: "active",
                                 updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                            },
+                        ],
+                        customPlanRules: [
+                            {
+                                accountId: "account_id",
+                                conditionGroups: [
+                                    {
+                                        conditions: [
+                                            {
+                                                accountId: "account_id",
+                                                conditionType: "base_plan",
+                                                environmentId: "environment_id",
+                                                id: "id",
+                                                operator: "eq",
+                                                resourceIds: ["resource_ids"],
+                                                traitValue: "trait_value",
+                                            },
+                                        ],
+                                    },
+                                ],
+                                conditions: [
+                                    {
+                                        accountId: "account_id",
+                                        conditionType: "base_plan",
+                                        environmentId: "environment_id",
+                                        id: "id",
+                                        operator: "eq",
+                                        resourceIds: ["resource_ids"],
+                                        traitValue: "trait_value",
+                                    },
+                                ],
+                                environmentId: "environment_id",
+                                id: "id",
+                                name: "name",
+                                priority: 1000000,
+                                ruleType: "company_override",
+                                value: true,
                             },
                         ],
                         entitlements: [
@@ -4591,6 +5373,43 @@ describe("EntitlementsClient", () => {
                         ],
                         environmentId: "environment_id",
                         id: "id",
+                        inheritedRules: [
+                            {
+                                accountId: "account_id",
+                                conditionGroups: [
+                                    {
+                                        conditions: [
+                                            {
+                                                accountId: "account_id",
+                                                conditionType: "base_plan",
+                                                environmentId: "environment_id",
+                                                id: "id",
+                                                operator: "eq",
+                                                resourceIds: ["resource_ids"],
+                                                traitValue: "trait_value",
+                                            },
+                                        ],
+                                    },
+                                ],
+                                conditions: [
+                                    {
+                                        accountId: "account_id",
+                                        conditionType: "base_plan",
+                                        environmentId: "environment_id",
+                                        id: "id",
+                                        operator: "eq",
+                                        resourceIds: ["resource_ids"],
+                                        traitValue: "trait_value",
+                                    },
+                                ],
+                                environmentId: "environment_id",
+                                id: "id",
+                                name: "name",
+                                priority: 1000000,
+                                ruleType: "company_override",
+                                value: true,
+                            },
+                        ],
                         keys: [
                             {
                                 createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -4803,6 +5622,7 @@ describe("EntitlementsClient", () => {
                         updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                     },
                     hasValidAllocation: true,
+                    inheritedFromCompanyId: "inherited_from_company_id",
                     isUnlimited: true,
                     metricResetAt: new Date("2024-01-15T09:30:00.000Z"),
                     monthReset: "billing_cycle",
@@ -5244,6 +6064,7 @@ describe("EntitlementsClient", () => {
                         updated_at: "2024-01-15T09:30:00Z",
                     },
                     has_valid_allocation: true,
+                    inherited_from_company_id: "inherited_from_company_id",
                     is_unlimited: true,
                     metric_reset_at: "2024-01-15T09:30:00Z",
                     month_reset: "billing_cycle",
@@ -5493,6 +6314,7 @@ describe("EntitlementsClient", () => {
                         updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                     },
                     hasValidAllocation: true,
+                    inheritedFromCompanyId: "inherited_from_company_id",
                     isUnlimited: true,
                     metricResetAt: new Date("2024-01-15T09:30:00.000Z"),
                     monthReset: "billing_cycle",
@@ -5673,6 +6495,350 @@ describe("EntitlementsClient", () => {
 
         await expect(async () => {
             return await client.entitlements.listFeatureUsage();
+        }).rejects.toThrow(Schematic.InternalServerError);
+    });
+
+    test("listFeatureUsageByChildren (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {
+            data: [
+                {
+                    company: {
+                        created_at: "2024-01-15T09:30:00Z",
+                        id: "id",
+                        keys: [
+                            {
+                                created_at: "2024-01-15T09:30:00Z",
+                                definition_id: "definition_id",
+                                entity_id: "entity_id",
+                                entity_type: "company",
+                                environment_id: "environment_id",
+                                id: "id",
+                                key: "key",
+                                updated_at: "2024-01-15T09:30:00Z",
+                                value: "value",
+                            },
+                        ],
+                        name: "name",
+                        updated_at: "2024-01-15T09:30:00Z",
+                    },
+                    features: [
+                        {
+                            access: true,
+                            allocation_type: "boolean",
+                            entitlement_id: "entitlement_id",
+                            entitlement_type: "company_override",
+                        },
+                    ],
+                },
+            ],
+            params: { feature_ids: ["feature_ids"], limit: 1000000, offset: 1000000, parent_id: "parent_id", q: "q" },
+        };
+
+        server
+            .mockEndpoint()
+            .get("/feature-usage-by-children")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.entitlements.listFeatureUsageByChildren({
+            featureIds: ["feature_ids"],
+            parentId: "parent_id",
+            q: "q",
+            limit: 1000000,
+            offset: 1000000,
+        });
+        expect(response).toEqual({
+            data: [
+                {
+                    company: {
+                        createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                        id: "id",
+                        keys: [
+                            {
+                                createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                                definitionId: "definition_id",
+                                entityId: "entity_id",
+                                entityType: "company",
+                                environmentId: "environment_id",
+                                id: "id",
+                                key: "key",
+                                updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                                value: "value",
+                            },
+                        ],
+                        name: "name",
+                        updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                    },
+                    features: [
+                        {
+                            access: true,
+                            allocationType: "boolean",
+                            entitlementId: "entitlement_id",
+                            entitlementType: "company_override",
+                        },
+                    ],
+                },
+            ],
+            params: {
+                featureIds: ["feature_ids"],
+                limit: 1000000,
+                offset: 1000000,
+                parentId: "parent_id",
+                q: "q",
+            },
+        });
+    });
+
+    test("listFeatureUsageByChildren (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .get("/feature-usage-by-children")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.entitlements.listFeatureUsageByChildren({
+                parentId: "parent_id",
+            });
+        }).rejects.toThrow(Schematic.BadRequestError);
+    });
+
+    test("listFeatureUsageByChildren (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .get("/feature-usage-by-children")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.entitlements.listFeatureUsageByChildren({
+                parentId: "parent_id",
+            });
+        }).rejects.toThrow(Schematic.UnauthorizedError);
+    });
+
+    test("listFeatureUsageByChildren (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .get("/feature-usage-by-children")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.entitlements.listFeatureUsageByChildren({
+                parentId: "parent_id",
+            });
+        }).rejects.toThrow(Schematic.ForbiddenError);
+    });
+
+    test("listFeatureUsageByChildren (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .get("/feature-usage-by-children")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.entitlements.listFeatureUsageByChildren({
+                parentId: "parent_id",
+            });
+        }).rejects.toThrow(Schematic.NotFoundError);
+    });
+
+    test("listFeatureUsageByChildren (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .get("/feature-usage-by-children")
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.entitlements.listFeatureUsageByChildren({
+                parentId: "parent_id",
+            });
+        }).rejects.toThrow(Schematic.InternalServerError);
+    });
+
+    test("countFeatureUsageByChildren (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {
+            data: { count: 1000000 },
+            params: { feature_ids: ["feature_ids"], limit: 1000000, offset: 1000000, parent_id: "parent_id", q: "q" },
+        };
+
+        server
+            .mockEndpoint()
+            .get("/feature-usage-by-children/count")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.entitlements.countFeatureUsageByChildren({
+            featureIds: ["feature_ids"],
+            parentId: "parent_id",
+            q: "q",
+            limit: 1000000,
+            offset: 1000000,
+        });
+        expect(response).toEqual({
+            data: {
+                count: 1000000,
+            },
+            params: {
+                featureIds: ["feature_ids"],
+                limit: 1000000,
+                offset: 1000000,
+                parentId: "parent_id",
+                q: "q",
+            },
+        });
+    });
+
+    test("countFeatureUsageByChildren (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .get("/feature-usage-by-children/count")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.entitlements.countFeatureUsageByChildren({
+                parentId: "parent_id",
+            });
+        }).rejects.toThrow(Schematic.BadRequestError);
+    });
+
+    test("countFeatureUsageByChildren (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .get("/feature-usage-by-children/count")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.entitlements.countFeatureUsageByChildren({
+                parentId: "parent_id",
+            });
+        }).rejects.toThrow(Schematic.UnauthorizedError);
+    });
+
+    test("countFeatureUsageByChildren (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .get("/feature-usage-by-children/count")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.entitlements.countFeatureUsageByChildren({
+                parentId: "parent_id",
+            });
+        }).rejects.toThrow(Schematic.ForbiddenError);
+    });
+
+    test("countFeatureUsageByChildren (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .get("/feature-usage-by-children/count")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.entitlements.countFeatureUsageByChildren({
+                parentId: "parent_id",
+            });
+        }).rejects.toThrow(Schematic.NotFoundError);
+    });
+
+    test("countFeatureUsageByChildren (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .get("/feature-usage-by-children/count")
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.entitlements.countFeatureUsageByChildren({
+                parentId: "parent_id",
+            });
         }).rejects.toThrow(Schematic.InternalServerError);
     });
 
@@ -6188,6 +7354,7 @@ describe("EntitlementsClient", () => {
                                         billing_credit_can_buy_bundles: true,
                                         billing_credit_overdraft_user_controlled: true,
                                         billing_credit_postpaid_enabled: true,
+                                        billing_credit_postpaid_user_controlled: true,
                                         billing_mode: "granted",
                                         company_credit_amount: 1000000,
                                         created_at: "2024-01-15T09:30:00Z",
@@ -6260,6 +7427,8 @@ describe("EntitlementsClient", () => {
                         custom_plan_billings: [
                             {
                                 activation_strategy: "on_payment",
+                                awaiting_start: true,
+                                collection_method: "charge_automatically",
                                 company_id: "company_id",
                                 created_at: "2024-01-15T09:30:00Z",
                                 days_until_due: 1000000,
@@ -6279,6 +7448,43 @@ describe("EntitlementsClient", () => {
                                 updated_at: "2024-01-15T09:30:00Z",
                             },
                         ],
+                        custom_plan_rules: [
+                            {
+                                account_id: "account_id",
+                                condition_groups: [
+                                    {
+                                        conditions: [
+                                            {
+                                                account_id: "account_id",
+                                                condition_type: "base_plan",
+                                                environment_id: "environment_id",
+                                                id: "id",
+                                                operator: "eq",
+                                                resource_ids: ["resource_ids"],
+                                                trait_value: "trait_value",
+                                            },
+                                        ],
+                                    },
+                                ],
+                                conditions: [
+                                    {
+                                        account_id: "account_id",
+                                        condition_type: "base_plan",
+                                        environment_id: "environment_id",
+                                        id: "id",
+                                        operator: "eq",
+                                        resource_ids: ["resource_ids"],
+                                        trait_value: "trait_value",
+                                    },
+                                ],
+                                environment_id: "environment_id",
+                                id: "id",
+                                name: "name",
+                                priority: 1000000,
+                                rule_type: "company_override",
+                                value: true,
+                            },
+                        ],
                         entitlements: [{ feature_id: "feature_id", feature_key: "feature_key", value_type: "boolean" }],
                         entity_traits: [
                             {
@@ -6292,6 +7498,43 @@ describe("EntitlementsClient", () => {
                         ],
                         environment_id: "environment_id",
                         id: "id",
+                        inherited_rules: [
+                            {
+                                account_id: "account_id",
+                                condition_groups: [
+                                    {
+                                        conditions: [
+                                            {
+                                                account_id: "account_id",
+                                                condition_type: "base_plan",
+                                                environment_id: "environment_id",
+                                                id: "id",
+                                                operator: "eq",
+                                                resource_ids: ["resource_ids"],
+                                                trait_value: "trait_value",
+                                            },
+                                        ],
+                                    },
+                                ],
+                                conditions: [
+                                    {
+                                        account_id: "account_id",
+                                        condition_type: "base_plan",
+                                        environment_id: "environment_id",
+                                        id: "id",
+                                        operator: "eq",
+                                        resource_ids: ["resource_ids"],
+                                        trait_value: "trait_value",
+                                    },
+                                ],
+                                environment_id: "environment_id",
+                                id: "id",
+                                name: "name",
+                                priority: 1000000,
+                                rule_type: "company_override",
+                                value: true,
+                            },
+                        ],
                         keys: [
                             {
                                 created_at: "2024-01-15T09:30:00Z",
@@ -6496,6 +7739,7 @@ describe("EntitlementsClient", () => {
                                         billingCreditCanBuyBundles: true,
                                         billingCreditOverdraftUserControlled: true,
                                         billingCreditPostpaidEnabled: true,
+                                        billingCreditPostpaidUserControlled: true,
                                         billingMode: "granted",
                                         companyCreditAmount: 1000000,
                                         createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -6568,6 +7812,8 @@ describe("EntitlementsClient", () => {
                         customPlanBillings: [
                             {
                                 activationStrategy: "on_payment",
+                                awaitingStart: true,
+                                collectionMethod: "charge_automatically",
                                 companyId: "company_id",
                                 createdAt: new Date("2024-01-15T09:30:00.000Z"),
                                 daysUntilDue: 1000000,
@@ -6585,6 +7831,43 @@ describe("EntitlementsClient", () => {
                                 sendInvoice: true,
                                 status: "active",
                                 updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                            },
+                        ],
+                        customPlanRules: [
+                            {
+                                accountId: "account_id",
+                                conditionGroups: [
+                                    {
+                                        conditions: [
+                                            {
+                                                accountId: "account_id",
+                                                conditionType: "base_plan",
+                                                environmentId: "environment_id",
+                                                id: "id",
+                                                operator: "eq",
+                                                resourceIds: ["resource_ids"],
+                                                traitValue: "trait_value",
+                                            },
+                                        ],
+                                    },
+                                ],
+                                conditions: [
+                                    {
+                                        accountId: "account_id",
+                                        conditionType: "base_plan",
+                                        environmentId: "environment_id",
+                                        id: "id",
+                                        operator: "eq",
+                                        resourceIds: ["resource_ids"],
+                                        traitValue: "trait_value",
+                                    },
+                                ],
+                                environmentId: "environment_id",
+                                id: "id",
+                                name: "name",
+                                priority: 1000000,
+                                ruleType: "company_override",
+                                value: true,
                             },
                         ],
                         entitlements: [
@@ -6606,6 +7889,43 @@ describe("EntitlementsClient", () => {
                         ],
                         environmentId: "environment_id",
                         id: "id",
+                        inheritedRules: [
+                            {
+                                accountId: "account_id",
+                                conditionGroups: [
+                                    {
+                                        conditions: [
+                                            {
+                                                accountId: "account_id",
+                                                conditionType: "base_plan",
+                                                environmentId: "environment_id",
+                                                id: "id",
+                                                operator: "eq",
+                                                resourceIds: ["resource_ids"],
+                                                traitValue: "trait_value",
+                                            },
+                                        ],
+                                    },
+                                ],
+                                conditions: [
+                                    {
+                                        accountId: "account_id",
+                                        conditionType: "base_plan",
+                                        environmentId: "environment_id",
+                                        id: "id",
+                                        operator: "eq",
+                                        resourceIds: ["resource_ids"],
+                                        traitValue: "trait_value",
+                                    },
+                                ],
+                                environmentId: "environment_id",
+                                id: "id",
+                                name: "name",
+                                priority: 1000000,
+                                ruleType: "company_override",
+                                value: true,
+                            },
+                        ],
                         keys: [
                             {
                                 createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -10327,6 +11647,8 @@ describe("EntitlementsClient", () => {
                                 custom_plan_billings: [
                                     {
                                         activation_strategy: "on_payment",
+                                        awaiting_start: true,
+                                        collection_method: "charge_automatically",
                                         company_id: "company_id",
                                         created_at: "2024-01-15T09:30:00Z",
                                         days_until_due: 1000000,
@@ -10340,6 +11662,8 @@ describe("EntitlementsClient", () => {
                                     },
                                     {
                                         activation_strategy: "on_payment",
+                                        awaiting_start: true,
+                                        collection_method: "charge_automatically",
                                         company_id: "company_id",
                                         created_at: "2024-01-15T09:30:00Z",
                                         days_until_due: 1000000,
@@ -10350,6 +11674,30 @@ describe("EntitlementsClient", () => {
                                         send_invoice: true,
                                         status: "active",
                                         updated_at: "2024-01-15T09:30:00Z",
+                                    },
+                                ],
+                                custom_plan_rules: [
+                                    {
+                                        account_id: "account_id",
+                                        condition_groups: [],
+                                        conditions: [],
+                                        environment_id: "environment_id",
+                                        id: "id",
+                                        name: "name",
+                                        priority: 1000000,
+                                        rule_type: "company_override",
+                                        value: true,
+                                    },
+                                    {
+                                        account_id: "account_id",
+                                        condition_groups: [],
+                                        conditions: [],
+                                        environment_id: "environment_id",
+                                        id: "id",
+                                        name: "name",
+                                        priority: 1000000,
+                                        rule_type: "company_override",
+                                        value: true,
                                     },
                                 ],
                                 default_payment_method: {
@@ -10386,6 +11734,30 @@ describe("EntitlementsClient", () => {
                                 ],
                                 environment_id: "environment_id",
                                 id: "id",
+                                inherited_rules: [
+                                    {
+                                        account_id: "account_id",
+                                        condition_groups: [],
+                                        conditions: [],
+                                        environment_id: "environment_id",
+                                        id: "id",
+                                        name: "name",
+                                        priority: 1000000,
+                                        rule_type: "company_override",
+                                        value: true,
+                                    },
+                                    {
+                                        account_id: "account_id",
+                                        condition_groups: [],
+                                        conditions: [],
+                                        environment_id: "environment_id",
+                                        id: "id",
+                                        name: "name",
+                                        priority: 1000000,
+                                        rule_type: "company_override",
+                                        value: true,
+                                    },
+                                ],
                                 keys: [
                                     {
                                         created_at: "2024-01-15T09:30:00Z",
@@ -10439,6 +11811,12 @@ describe("EntitlementsClient", () => {
                                     },
                                 ],
                                 name: "name",
+                                next_term_failure: {
+                                    migration_id: "migration_id",
+                                    plan_id: "plan_id",
+                                    started: true,
+                                    to_plan_version_id: "to_plan_version_id",
+                                },
                                 parent: { id: "id", keys: {}, name: "name" },
                                 payment_methods: [
                                     {
@@ -10465,6 +11843,7 @@ describe("EntitlementsClient", () => {
                                 pending_migration: {
                                     migration_id: "migration_id",
                                     strategy: "end_of_billing_period",
+                                    term: "current_term",
                                     to_plan_id: "to_plan_id",
                                     to_plan_name: "to_plan_name",
                                     to_plan_version_id: "to_plan_version_id",
@@ -10801,6 +12180,7 @@ describe("EntitlementsClient", () => {
                             usage_limit_trait_id: "usage_limit_trait_id",
                         },
                         has_valid_allocation: true,
+                        inherited_from_company_id: "inherited_from_company_id",
                         is_unlimited: true,
                         metric_reset_at: "2024-01-15T09:30:00Z",
                         month_reset: "billing_cycle",
@@ -11359,6 +12739,8 @@ describe("EntitlementsClient", () => {
                                 custom_plan_billings: [
                                     {
                                         activation_strategy: "on_payment",
+                                        awaiting_start: true,
+                                        collection_method: "charge_automatically",
                                         company_id: "company_id",
                                         created_at: "2024-01-15T09:30:00Z",
                                         days_until_due: 1000000,
@@ -11372,6 +12754,8 @@ describe("EntitlementsClient", () => {
                                     },
                                     {
                                         activation_strategy: "on_payment",
+                                        awaiting_start: true,
+                                        collection_method: "charge_automatically",
                                         company_id: "company_id",
                                         created_at: "2024-01-15T09:30:00Z",
                                         days_until_due: 1000000,
@@ -11382,6 +12766,30 @@ describe("EntitlementsClient", () => {
                                         send_invoice: true,
                                         status: "active",
                                         updated_at: "2024-01-15T09:30:00Z",
+                                    },
+                                ],
+                                custom_plan_rules: [
+                                    {
+                                        account_id: "account_id",
+                                        condition_groups: [],
+                                        conditions: [],
+                                        environment_id: "environment_id",
+                                        id: "id",
+                                        name: "name",
+                                        priority: 1000000,
+                                        rule_type: "company_override",
+                                        value: true,
+                                    },
+                                    {
+                                        account_id: "account_id",
+                                        condition_groups: [],
+                                        conditions: [],
+                                        environment_id: "environment_id",
+                                        id: "id",
+                                        name: "name",
+                                        priority: 1000000,
+                                        rule_type: "company_override",
+                                        value: true,
                                     },
                                 ],
                                 default_payment_method: {
@@ -11418,6 +12826,30 @@ describe("EntitlementsClient", () => {
                                 ],
                                 environment_id: "environment_id",
                                 id: "id",
+                                inherited_rules: [
+                                    {
+                                        account_id: "account_id",
+                                        condition_groups: [],
+                                        conditions: [],
+                                        environment_id: "environment_id",
+                                        id: "id",
+                                        name: "name",
+                                        priority: 1000000,
+                                        rule_type: "company_override",
+                                        value: true,
+                                    },
+                                    {
+                                        account_id: "account_id",
+                                        condition_groups: [],
+                                        conditions: [],
+                                        environment_id: "environment_id",
+                                        id: "id",
+                                        name: "name",
+                                        priority: 1000000,
+                                        rule_type: "company_override",
+                                        value: true,
+                                    },
+                                ],
                                 keys: [
                                     {
                                         created_at: "2024-01-15T09:30:00Z",
@@ -11471,6 +12903,12 @@ describe("EntitlementsClient", () => {
                                     },
                                 ],
                                 name: "name",
+                                next_term_failure: {
+                                    migration_id: "migration_id",
+                                    plan_id: "plan_id",
+                                    started: true,
+                                    to_plan_version_id: "to_plan_version_id",
+                                },
                                 parent: { id: "id", keys: {}, name: "name" },
                                 payment_methods: [
                                     {
@@ -11497,6 +12935,7 @@ describe("EntitlementsClient", () => {
                                 pending_migration: {
                                     migration_id: "migration_id",
                                     strategy: "end_of_billing_period",
+                                    term: "current_term",
                                     to_plan_id: "to_plan_id",
                                     to_plan_name: "to_plan_name",
                                     to_plan_version_id: "to_plan_version_id",
@@ -11833,6 +13272,7 @@ describe("EntitlementsClient", () => {
                             usage_limit_trait_id: "usage_limit_trait_id",
                         },
                         has_valid_allocation: true,
+                        inherited_from_company_id: "inherited_from_company_id",
                         is_unlimited: true,
                         metric_reset_at: "2024-01-15T09:30:00Z",
                         month_reset: "billing_cycle",
@@ -12416,6 +13856,8 @@ describe("EntitlementsClient", () => {
                                 customPlanBillings: [
                                     {
                                         activationStrategy: "on_payment",
+                                        awaitingStart: true,
+                                        collectionMethod: "charge_automatically",
                                         companyId: "company_id",
                                         createdAt: new Date("2024-01-15T09:30:00.000Z"),
                                         daysUntilDue: 1000000,
@@ -12429,6 +13871,8 @@ describe("EntitlementsClient", () => {
                                     },
                                     {
                                         activationStrategy: "on_payment",
+                                        awaitingStart: true,
+                                        collectionMethod: "charge_automatically",
                                         companyId: "company_id",
                                         createdAt: new Date("2024-01-15T09:30:00.000Z"),
                                         daysUntilDue: 1000000,
@@ -12439,6 +13883,30 @@ describe("EntitlementsClient", () => {
                                         sendInvoice: true,
                                         status: "active",
                                         updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                                    },
+                                ],
+                                customPlanRules: [
+                                    {
+                                        accountId: "account_id",
+                                        conditionGroups: [],
+                                        conditions: [],
+                                        environmentId: "environment_id",
+                                        id: "id",
+                                        name: "name",
+                                        priority: 1000000,
+                                        ruleType: "company_override",
+                                        value: true,
+                                    },
+                                    {
+                                        accountId: "account_id",
+                                        conditionGroups: [],
+                                        conditions: [],
+                                        environmentId: "environment_id",
+                                        id: "id",
+                                        name: "name",
+                                        priority: 1000000,
+                                        ruleType: "company_override",
+                                        value: true,
                                     },
                                 ],
                                 defaultPaymentMethod: {
@@ -12483,6 +13951,30 @@ describe("EntitlementsClient", () => {
                                 ],
                                 environmentId: "environment_id",
                                 id: "id",
+                                inheritedRules: [
+                                    {
+                                        accountId: "account_id",
+                                        conditionGroups: [],
+                                        conditions: [],
+                                        environmentId: "environment_id",
+                                        id: "id",
+                                        name: "name",
+                                        priority: 1000000,
+                                        ruleType: "company_override",
+                                        value: true,
+                                    },
+                                    {
+                                        accountId: "account_id",
+                                        conditionGroups: [],
+                                        conditions: [],
+                                        environmentId: "environment_id",
+                                        id: "id",
+                                        name: "name",
+                                        priority: 1000000,
+                                        ruleType: "company_override",
+                                        value: true,
+                                    },
+                                ],
                                 keys: [
                                     {
                                         createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -12536,6 +14028,12 @@ describe("EntitlementsClient", () => {
                                     },
                                 ],
                                 name: "name",
+                                nextTermFailure: {
+                                    migrationId: "migration_id",
+                                    planId: "plan_id",
+                                    started: true,
+                                    toPlanVersionId: "to_plan_version_id",
+                                },
                                 parent: {
                                     id: "id",
                                     keys: {},
@@ -12566,6 +14064,7 @@ describe("EntitlementsClient", () => {
                                 pendingMigration: {
                                     migrationId: "migration_id",
                                     strategy: "end_of_billing_period",
+                                    term: "current_term",
                                     toPlanId: "to_plan_id",
                                     toPlanName: "to_plan_name",
                                     toPlanVersionId: "to_plan_version_id",
@@ -12947,6 +14446,7 @@ describe("EntitlementsClient", () => {
                             usageLimitTraitId: "usage_limit_trait_id",
                         },
                         hasValidAllocation: true,
+                        inheritedFromCompanyId: "inherited_from_company_id",
                         isUnlimited: true,
                         metricResetAt: new Date("2024-01-15T09:30:00.000Z"),
                         monthReset: "billing_cycle",
@@ -13542,6 +15042,8 @@ describe("EntitlementsClient", () => {
                                 customPlanBillings: [
                                     {
                                         activationStrategy: "on_payment",
+                                        awaitingStart: true,
+                                        collectionMethod: "charge_automatically",
                                         companyId: "company_id",
                                         createdAt: new Date("2024-01-15T09:30:00.000Z"),
                                         daysUntilDue: 1000000,
@@ -13555,6 +15057,8 @@ describe("EntitlementsClient", () => {
                                     },
                                     {
                                         activationStrategy: "on_payment",
+                                        awaitingStart: true,
+                                        collectionMethod: "charge_automatically",
                                         companyId: "company_id",
                                         createdAt: new Date("2024-01-15T09:30:00.000Z"),
                                         daysUntilDue: 1000000,
@@ -13565,6 +15069,30 @@ describe("EntitlementsClient", () => {
                                         sendInvoice: true,
                                         status: "active",
                                         updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+                                    },
+                                ],
+                                customPlanRules: [
+                                    {
+                                        accountId: "account_id",
+                                        conditionGroups: [],
+                                        conditions: [],
+                                        environmentId: "environment_id",
+                                        id: "id",
+                                        name: "name",
+                                        priority: 1000000,
+                                        ruleType: "company_override",
+                                        value: true,
+                                    },
+                                    {
+                                        accountId: "account_id",
+                                        conditionGroups: [],
+                                        conditions: [],
+                                        environmentId: "environment_id",
+                                        id: "id",
+                                        name: "name",
+                                        priority: 1000000,
+                                        ruleType: "company_override",
+                                        value: true,
                                     },
                                 ],
                                 defaultPaymentMethod: {
@@ -13609,6 +15137,30 @@ describe("EntitlementsClient", () => {
                                 ],
                                 environmentId: "environment_id",
                                 id: "id",
+                                inheritedRules: [
+                                    {
+                                        accountId: "account_id",
+                                        conditionGroups: [],
+                                        conditions: [],
+                                        environmentId: "environment_id",
+                                        id: "id",
+                                        name: "name",
+                                        priority: 1000000,
+                                        ruleType: "company_override",
+                                        value: true,
+                                    },
+                                    {
+                                        accountId: "account_id",
+                                        conditionGroups: [],
+                                        conditions: [],
+                                        environmentId: "environment_id",
+                                        id: "id",
+                                        name: "name",
+                                        priority: 1000000,
+                                        ruleType: "company_override",
+                                        value: true,
+                                    },
+                                ],
                                 keys: [
                                     {
                                         createdAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -13662,6 +15214,12 @@ describe("EntitlementsClient", () => {
                                     },
                                 ],
                                 name: "name",
+                                nextTermFailure: {
+                                    migrationId: "migration_id",
+                                    planId: "plan_id",
+                                    started: true,
+                                    toPlanVersionId: "to_plan_version_id",
+                                },
                                 parent: {
                                     id: "id",
                                     keys: {},
@@ -13692,6 +15250,7 @@ describe("EntitlementsClient", () => {
                                 pendingMigration: {
                                     migrationId: "migration_id",
                                     strategy: "end_of_billing_period",
+                                    term: "current_term",
                                     toPlanId: "to_plan_id",
                                     toPlanName: "to_plan_name",
                                     toPlanVersionId: "to_plan_version_id",
@@ -14073,6 +15632,7 @@ describe("EntitlementsClient", () => {
                             usageLimitTraitId: "usage_limit_trait_id",
                         },
                         hasValidAllocation: true,
+                        inheritedFromCompanyId: "inherited_from_company_id",
                         isUnlimited: true,
                         metricResetAt: new Date("2024-01-15T09:30:00.000Z"),
                         monthReset: "billing_cycle",

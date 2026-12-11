@@ -3,6 +3,7 @@
 import type * as Schematic from "../../api/index";
 import * as core from "../../core";
 import type * as serializers from "../index";
+import { BillingProviderType } from "./BillingProviderType";
 import { CatalogConfigCustomCreditAmountResponseData } from "./CatalogConfigCustomCreditAmountResponseData";
 import { CatalogConfigOrderedBundleResponseData } from "./CatalogConfigOrderedBundleResponseData";
 import { CatalogConfigOrderedPlanResponseData } from "./CatalogConfigOrderedPlanResponseData";
@@ -13,6 +14,7 @@ export const CatalogConfigurationResponseData: core.serialization.ObjectSchema<
     Schematic.CatalogConfigurationResponseData
 > = core.serialization.object({
     addOns: core.serialization.property("add_ons", core.serialization.list(PlanGroupPlanDetailResponseData)),
+    billingProvider: core.serialization.property("billing_provider", BillingProviderType.optional()),
     customCreditAmounts: core.serialization.property(
         "custom_credit_amounts",
         core.serialization.list(CatalogConfigCustomCreditAmountResponseData),
@@ -42,6 +44,7 @@ export const CatalogConfigurationResponseData: core.serialization.ObjectSchema<
 export declare namespace CatalogConfigurationResponseData {
     export interface Raw {
         add_ons: PlanGroupPlanDetailResponseData.Raw[];
+        billing_provider?: BillingProviderType.Raw | null;
         custom_credit_amounts: CatalogConfigCustomCreditAmountResponseData.Raw[];
         custom_plan_cta_text?: string | null;
         custom_plan_cta_url?: string | null;

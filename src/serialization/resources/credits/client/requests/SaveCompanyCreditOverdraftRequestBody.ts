@@ -11,6 +11,7 @@ export const SaveCompanyCreditOverdraftRequestBody: core.serialization.Schema<
     companyId: core.serialization.property("company_id", core.serialization.string()),
     creditId: core.serialization.property("credit_id", core.serialization.string()),
     overdraftLimit: core.serialization.property("overdraft_limit", core.serialization.number().optional()),
+    postpaidEnabled: core.serialization.property("postpaid_enabled", core.serialization.boolean().optional()),
 });
 
 export declare namespace SaveCompanyCreditOverdraftRequestBody {
@@ -18,5 +19,6 @@ export declare namespace SaveCompanyCreditOverdraftRequestBody {
         company_id: string;
         credit_id: string;
         overdraft_limit?: number | null;
+        postpaid_enabled?: boolean | null;
     }
 }

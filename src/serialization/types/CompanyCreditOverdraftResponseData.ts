@@ -12,6 +12,7 @@ export const CompanyCreditOverdraftResponseData: core.serialization.ObjectSchema
 > = core.serialization.object({
     adminLimit: core.serialization.property("admin_limit", core.serialization.number().optional()),
     canChangeLimit: core.serialization.property("can_change_limit", core.serialization.boolean()),
+    canDisablePostpaid: core.serialization.property("can_disable_postpaid", core.serialization.boolean()),
     companyLimit: core.serialization.property("company_limit", core.serialization.number().optional()),
     creditId: core.serialization.property("credit_id", core.serialization.string()),
     currency: Currency.optional(),
@@ -19,8 +20,13 @@ export const CompanyCreditOverdraftResponseData: core.serialization.ObjectSchema
     limitSource: core.serialization.property("limit_source", CreditOverdraftLimitSource),
     maxLimit: core.serialization.property("max_limit", core.serialization.number().optional()),
     overdraftLimit: core.serialization.property("overdraft_limit", core.serialization.number().optional()),
+    overdraftLimitWhenOn: core.serialization.property(
+        "overdraft_limit_when_on",
+        core.serialization.number().optional(),
+    ),
     planDefaultLimit: core.serialization.property("plan_default_limit", core.serialization.number().optional()),
     planMaxLimit: core.serialization.property("plan_max_limit", core.serialization.number().optional()),
+    postpaidEnabled: core.serialization.property("postpaid_enabled", core.serialization.boolean()),
     postpaidRatePerUnit: core.serialization.property("postpaid_rate_per_unit", core.serialization.number().optional()),
     postpaidRatePerUnitDecimal: core.serialization.property(
         "postpaid_rate_per_unit_decimal",
@@ -32,6 +38,7 @@ export declare namespace CompanyCreditOverdraftResponseData {
     export interface Raw {
         admin_limit?: number | null;
         can_change_limit: boolean;
+        can_disable_postpaid: boolean;
         company_limit?: number | null;
         credit_id: string;
         currency?: Currency.Raw | null;
@@ -39,8 +46,10 @@ export declare namespace CompanyCreditOverdraftResponseData {
         limit_source: CreditOverdraftLimitSource.Raw;
         max_limit?: number | null;
         overdraft_limit?: number | null;
+        overdraft_limit_when_on?: number | null;
         plan_default_limit?: number | null;
         plan_max_limit?: number | null;
+        postpaid_enabled: boolean;
         postpaid_rate_per_unit?: number | null;
         postpaid_rate_per_unit_decimal?: string | null;
     }

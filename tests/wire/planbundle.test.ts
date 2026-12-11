@@ -47,6 +47,7 @@ describe("PlanbundleClient", () => {
                         plan_id: "plan_id",
                         plan_name: "plan_name",
                         postpaid_enabled: true,
+                        postpaid_user_controlled: true,
                         price_tiers: [{ from: 1000000 }],
                         rollover_percentage: 1000000,
                         scaling: "fixed",
@@ -80,6 +81,7 @@ describe("PlanbundleClient", () => {
                     updated_at: "2024-01-15T09:30:00Z",
                 },
                 plan_version: {
+                    base_version_id: "base_version_id",
                     created_at: "2024-01-15T09:30:00Z",
                     description: "description",
                     environment_id: "environment_id",
@@ -90,6 +92,7 @@ describe("PlanbundleClient", () => {
                     plan_type: "plan",
                     renewal_destination: { billing_period: "monthly", plan_id: "plan_id" },
                     renewal_policy: "auto_renew",
+                    starts_at: "2024-01-15T09:30:00Z",
                     status: "published",
                     updated_at: "2024-01-15T09:30:00Z",
                     version: 1000000,
@@ -156,6 +159,7 @@ describe("PlanbundleClient", () => {
                         planId: "plan_id",
                         planName: "plan_name",
                         postpaidEnabled: true,
+                        postpaidUserControlled: true,
                         priceTiers: [
                             {
                                 from: 1000000,
@@ -209,6 +213,7 @@ describe("PlanbundleClient", () => {
                     updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                 },
                 planVersion: {
+                    baseVersionId: "base_version_id",
                     createdAt: new Date("2024-01-15T09:30:00.000Z"),
                     description: "description",
                     environmentId: "environment_id",
@@ -222,6 +227,7 @@ describe("PlanbundleClient", () => {
                         planId: "plan_id",
                     },
                     renewalPolicy: "auto_renew",
+                    startsAt: new Date("2024-01-15T09:30:00.000Z"),
                     status: "published",
                     updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                     version: 1000000,
@@ -476,6 +482,7 @@ describe("PlanbundleClient", () => {
                         plan_id: "plan_id",
                         plan_name: "plan_name",
                         postpaid_enabled: true,
+                        postpaid_user_controlled: true,
                         price_tiers: [{ from: 1000000 }],
                         rollover_percentage: 1000000,
                         scaling: "fixed",
@@ -509,6 +516,7 @@ describe("PlanbundleClient", () => {
                     updated_at: "2024-01-15T09:30:00Z",
                 },
                 plan_version: {
+                    base_version_id: "base_version_id",
                     created_at: "2024-01-15T09:30:00Z",
                     description: "description",
                     environment_id: "environment_id",
@@ -519,6 +527,7 @@ describe("PlanbundleClient", () => {
                     plan_type: "plan",
                     renewal_destination: { billing_period: "monthly", plan_id: "plan_id" },
                     renewal_policy: "auto_renew",
+                    starts_at: "2024-01-15T09:30:00Z",
                     status: "published",
                     updated_at: "2024-01-15T09:30:00Z",
                     version: 1000000,
@@ -581,6 +590,7 @@ describe("PlanbundleClient", () => {
                         planId: "plan_id",
                         planName: "plan_name",
                         postpaidEnabled: true,
+                        postpaidUserControlled: true,
                         priceTiers: [
                             {
                                 from: 1000000,
@@ -634,6 +644,7 @@ describe("PlanbundleClient", () => {
                     updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                 },
                 planVersion: {
+                    baseVersionId: "base_version_id",
                     createdAt: new Date("2024-01-15T09:30:00.000Z"),
                     description: "description",
                     environmentId: "environment_id",
@@ -647,6 +658,7 @@ describe("PlanbundleClient", () => {
                         planId: "plan_id",
                     },
                     renewalPolicy: "auto_renew",
+                    startsAt: new Date("2024-01-15T09:30:00.000Z"),
                     status: "published",
                     updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                     version: 1000000,
@@ -876,6 +888,7 @@ describe("PlanbundleClient", () => {
                         plan_id: "plan_id",
                         plan_name: "plan_name",
                         postpaid_enabled: true,
+                        postpaid_user_controlled: true,
                         price_tiers: [{ from: 1000000 }],
                         rollover_percentage: 1000000,
                         scaling: "fixed",
@@ -909,6 +922,7 @@ describe("PlanbundleClient", () => {
                     updated_at: "2024-01-15T09:30:00Z",
                 },
                 plan_version: {
+                    base_version_id: "base_version_id",
                     created_at: "2024-01-15T09:30:00Z",
                     description: "description",
                     environment_id: "environment_id",
@@ -919,6 +933,7 @@ describe("PlanbundleClient", () => {
                     plan_type: "plan",
                     renewal_destination: { billing_period: "monthly", plan_id: "plan_id" },
                     renewal_policy: "auto_renew",
+                    starts_at: "2024-01-15T09:30:00Z",
                     status: "published",
                     updated_at: "2024-01-15T09:30:00Z",
                     version: 1000000,
@@ -980,6 +995,7 @@ describe("PlanbundleClient", () => {
                         planId: "plan_id",
                         planName: "plan_name",
                         postpaidEnabled: true,
+                        postpaidUserControlled: true,
                         priceTiers: [
                             {
                                 from: 1000000,
@@ -1033,6 +1049,7 @@ describe("PlanbundleClient", () => {
                     updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                 },
                 planVersion: {
+                    baseVersionId: "base_version_id",
                     createdAt: new Date("2024-01-15T09:30:00.000Z"),
                     description: "description",
                     environmentId: "environment_id",
@@ -1046,6 +1063,7 @@ describe("PlanbundleClient", () => {
                         planId: "plan_id",
                     },
                     renewalPolicy: "auto_renew",
+                    startsAt: new Date("2024-01-15T09:30:00.000Z"),
                     status: "published",
                     updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                     version: 1000000,

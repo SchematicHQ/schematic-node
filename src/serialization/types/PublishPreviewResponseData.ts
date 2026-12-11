@@ -23,6 +23,7 @@ export const PublishPreviewResponseData: core.serialization.ObjectSchema<
     currentPeriodStart: core.serialization.property("current_period_start", core.serialization.date().optional()),
     defaultCollectionMethod: core.serialization.property("default_collection_method", BillingCollectionMethod),
     defaultDaysUntilDue: core.serialization.property("default_days_until_due", core.serialization.number()),
+    defaultEndDate: core.serialization.property("default_end_date", core.serialization.date().optional()),
     defaultSendInvoice: core.serialization.property("default_send_invoice", core.serialization.boolean()),
     earliestEndDate: core.serialization.property("earliest_end_date", core.serialization.date().optional()),
     effectiveAt: core.serialization.property("effective_at", core.serialization.date().optional()),
@@ -64,6 +65,7 @@ export declare namespace PublishPreviewResponseData {
         current_period_start?: string | null;
         default_collection_method: BillingCollectionMethod.Raw;
         default_days_until_due: number;
+        default_end_date?: string | null;
         default_send_invoice: boolean;
         earliest_end_date?: string | null;
         effective_at?: string | null;

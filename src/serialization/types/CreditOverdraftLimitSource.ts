@@ -7,8 +7,8 @@ import type * as serializers from "../index";
 export const CreditOverdraftLimitSource: core.serialization.Schema<
     serializers.CreditOverdraftLimitSource.Raw,
     Schematic.CreditOverdraftLimitSource
-> = core.serialization.enum_(["admin", "company", "plan"]);
+> = core.serialization.enum_(["admin", "company", "contract", "plan"]);
 
 export declare namespace CreditOverdraftLimitSource {
-    export type Raw = "admin" | "company" | "plan";
+    export type Raw = "admin" | "company" | "contract" | "plan";
 }

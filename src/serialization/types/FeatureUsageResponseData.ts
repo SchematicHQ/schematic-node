@@ -54,6 +54,10 @@ export const FeatureUsageResponseData: core.serialization.ObjectSchema<
     entitlementType: core.serialization.property("entitlement_type", EntitlementType),
     feature: FeatureInPlanResponseData.optional(),
     hasValidAllocation: core.serialization.property("has_valid_allocation", core.serialization.boolean().optional()),
+    inheritedFromCompanyId: core.serialization.property(
+        "inherited_from_company_id",
+        core.serialization.string().optional(),
+    ),
     isUnlimited: core.serialization.property("is_unlimited", core.serialization.boolean().optional()),
     metricResetAt: core.serialization.property("metric_reset_at", core.serialization.date().optional()),
     monthReset: core.serialization.property("month_reset", MetricPeriodMonthReset.optional()),
@@ -93,6 +97,7 @@ export declare namespace FeatureUsageResponseData {
         entitlement_type: EntitlementType.Raw;
         feature?: FeatureInPlanResponseData.Raw | null;
         has_valid_allocation?: boolean | null;
+        inherited_from_company_id?: string | null;
         is_unlimited?: boolean | null;
         metric_reset_at?: string | null;
         month_reset?: MetricPeriodMonthReset.Raw | null;

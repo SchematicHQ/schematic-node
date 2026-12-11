@@ -5782,9 +5782,24 @@ describe("BillingClient", () => {
 
         const rawResponseBody = {
             data: {
+                business_details: {
+                    address: {
+                        city: "city",
+                        country: "country",
+                        line1: "line1",
+                        line2: "line2",
+                        postal_code: "postal_code",
+                        state: "state",
+                    },
+                    email: "email",
+                    legal_name: "legal_name",
+                    phone: "phone",
+                    tax_ids: [{ type: "ae_trn", value: "value" }],
+                },
                 default_collector: "external",
                 default_provider_type: "metronome",
                 invoice_reply_to_email: "invoice_reply_to_email",
+                payment_instructions: "payment_instructions",
                 schematic_billing_enabled: true,
             },
             params: { key: "value" },
@@ -5795,9 +5810,29 @@ describe("BillingClient", () => {
         const response = await client.billing.getBillingSettings();
         expect(response).toEqual({
             data: {
+                businessDetails: {
+                    address: {
+                        city: "city",
+                        country: "country",
+                        line1: "line1",
+                        line2: "line2",
+                        postalCode: "postal_code",
+                        state: "state",
+                    },
+                    email: "email",
+                    legalName: "legal_name",
+                    phone: "phone",
+                    taxIds: [
+                        {
+                            type: "ae_trn",
+                            value: "value",
+                        },
+                    ],
+                },
                 defaultCollector: "external",
                 defaultProviderType: "metronome",
                 invoiceReplyToEmail: "invoice_reply_to_email",
+                paymentInstructions: "payment_instructions",
                 schematicBillingEnabled: true,
             },
             params: {
@@ -5864,9 +5899,24 @@ describe("BillingClient", () => {
         const rawRequestBody = {};
         const rawResponseBody = {
             data: {
+                business_details: {
+                    address: {
+                        city: "city",
+                        country: "country",
+                        line1: "line1",
+                        line2: "line2",
+                        postal_code: "postal_code",
+                        state: "state",
+                    },
+                    email: "email",
+                    legal_name: "legal_name",
+                    phone: "phone",
+                    tax_ids: [{ type: "ae_trn", value: "value" }],
+                },
                 default_collector: "external",
                 default_provider_type: "metronome",
                 invoice_reply_to_email: "invoice_reply_to_email",
+                payment_instructions: "payment_instructions",
                 schematic_billing_enabled: true,
             },
             params: { key: "value" },
@@ -5884,9 +5934,29 @@ describe("BillingClient", () => {
         const response = await client.billing.updateBillingSettings();
         expect(response).toEqual({
             data: {
+                businessDetails: {
+                    address: {
+                        city: "city",
+                        country: "country",
+                        line1: "line1",
+                        line2: "line2",
+                        postalCode: "postal_code",
+                        state: "state",
+                    },
+                    email: "email",
+                    legalName: "legal_name",
+                    phone: "phone",
+                    taxIds: [
+                        {
+                            type: "ae_trn",
+                            value: "value",
+                        },
+                    ],
+                },
                 defaultCollector: "external",
                 defaultProviderType: "metronome",
                 invoiceReplyToEmail: "invoice_reply_to_email",
+                paymentInstructions: "payment_instructions",
                 schematicBillingEnabled: true,
             },
             params: {

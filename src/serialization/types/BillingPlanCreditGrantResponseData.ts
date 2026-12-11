@@ -73,6 +73,7 @@ export const BillingPlanCreditGrantResponseData: core.serialization.ObjectSchema
         "postpaid_rate_per_unit_decimal",
         core.serialization.string().optional(),
     ),
+    postpaidUserControlled: core.serialization.property("postpaid_user_controlled", core.serialization.boolean()),
     price: BillingPriceResponseData.optional(),
     priceTiers: core.serialization.property(
         "price_tiers",
@@ -132,6 +133,7 @@ export declare namespace BillingPlanCreditGrantResponseData {
         postpaid_enabled: boolean;
         postpaid_rate_per_unit?: number | null;
         postpaid_rate_per_unit_decimal?: string | null;
+        postpaid_user_controlled: boolean;
         price?: BillingPriceResponseData.Raw | null;
         price_tiers: BillingPlanCreditGrantPriceTierResponseData.Raw[];
         reset_cadence?: BillingPlanCreditGrantResetCadence.Raw | null;

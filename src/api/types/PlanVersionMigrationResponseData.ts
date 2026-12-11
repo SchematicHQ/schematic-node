@@ -22,6 +22,8 @@ export interface PlanVersionMigrationResponseData {
     startedAt?: Date;
     status: Schematic.PlanVersionMigrationStatus;
     strategy: Schematic.PlanVersionMigrationStrategy;
+    /** next_term when the migration starts a custom plan's next term as a new version, current_term otherwise. */
+    term: Schematic.PlanVersionTerm;
     totalCompanies: number;
     updatedAt: Date;
 }

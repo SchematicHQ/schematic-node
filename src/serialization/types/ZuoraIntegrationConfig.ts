@@ -8,6 +8,7 @@ export const ZuoraIntegrationConfig: core.serialization.ObjectSchema<
     serializers.ZuoraIntegrationConfig.Raw,
     Schematic.ZuoraIntegrationConfig
 > = core.serialization.object({
+    accountCompanyType: core.serialization.property("account_company_type", core.serialization.string().optional()),
     baseUrl: core.serialization.property("base_url", core.serialization.string().optional()),
     calloutSigningSecretMasked: core.serialization.property(
         "callout_signing_secret_masked",
@@ -17,16 +18,29 @@ export const ZuoraIntegrationConfig: core.serialization.ObjectSchema<
         "callout_signing_secret_set_at",
         core.serialization.date().optional(),
     ),
+    childCompanyType: core.serialization.property("child_company_type", core.serialization.string().optional()),
     clientId: core.serialization.property("client_id", core.serialization.string().optional()),
     hasCalloutSigningSecret: core.serialization.property("has_callout_signing_secret", core.serialization.boolean()),
+    importAccountHierarchy: core.serialization.property(
+        "import_account_hierarchy",
+        core.serialization.boolean().optional(),
+    ),
+    subscriptionCompanyKeyField: core.serialization.property(
+        "subscription_company_key_field",
+        core.serialization.string().optional(),
+    ),
 });
 
 export declare namespace ZuoraIntegrationConfig {
     export interface Raw {
+        account_company_type?: string | null;
         base_url?: string | null;
         callout_signing_secret_masked?: string | null;
         callout_signing_secret_set_at?: string | null;
+        child_company_type?: string | null;
         client_id?: string | null;
         has_callout_signing_secret: boolean;
+        import_account_hierarchy?: boolean | null;
+        subscription_company_key_field?: string | null;
     }
 }

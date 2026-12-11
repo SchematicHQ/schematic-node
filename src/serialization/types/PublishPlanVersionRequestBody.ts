@@ -11,6 +11,7 @@ import { CustomPlanActivationStrategy } from "./CustomPlanActivationStrategy";
 import { MigrationProrationBehavior } from "./MigrationProrationBehavior";
 import { PaymentGating } from "./PaymentGating";
 import { PlanVersionMigrationStrategy } from "./PlanVersionMigrationStrategy";
+import { PlanVersionTerm } from "./PlanVersionTerm";
 import { SetDiscount } from "./SetDiscount";
 import { TaxIdInput } from "./TaxIdInput";
 
@@ -51,6 +52,7 @@ export const PublishPlanVersionRequestBody: core.serialization.ObjectSchema<
     scheduledAt: core.serialization.property("scheduled_at", core.serialization.date().optional()),
     sendInvoice: core.serialization.property("send_invoice", core.serialization.boolean().optional()),
     taxId: core.serialization.property("tax_id", TaxIdInput.optional()),
+    term: PlanVersionTerm.optional(),
     trialEnd: core.serialization.property("trial_end", core.serialization.date().optional()),
     trialEndBehavior: core.serialization.property("trial_end_behavior", BillingSubscriptionTrialEndSetting.optional()),
 });
@@ -81,6 +83,7 @@ export declare namespace PublishPlanVersionRequestBody {
         scheduled_at?: string | null;
         send_invoice?: boolean | null;
         tax_id?: TaxIdInput.Raw | null;
+        term?: PlanVersionTerm.Raw | null;
         trial_end?: string | null;
         trial_end_behavior?: BillingSubscriptionTrialEndSetting.Raw | null;
     }

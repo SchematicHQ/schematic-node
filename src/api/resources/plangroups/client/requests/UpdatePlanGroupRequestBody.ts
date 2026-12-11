@@ -76,4 +76,5 @@ export interface UpdatePlanGroupRequestBody {
     trialExpiryPlanId?: string;
     trialExpiryPlanPriceId?: string;
     trialPaymentMethodRequired?: boolean;
+    upgradeActivation?: Schematic.UpgradeActivation;
 }

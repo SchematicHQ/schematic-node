@@ -15,6 +15,8 @@ export interface PublishPreviewResponseData {
     defaultCollectionMethod: Schematic.BillingCollectionMethod;
     /** Payment terms the amendment invoice gets when the publish request leaves days_until_due out. */
     defaultDaysUntilDue: number;
+    /** For a next term (term next_term) whose version doesn't renew, the end the term takes by default: as long as the current term, or a year, from the next term's start, moved back to a renewal. Null otherwise. */
+    defaultEndDate?: Date;
     /** Whether the amendment invoice is emailed when the publish request leaves send_invoice out. */
     defaultSendInvoice: boolean;
     /** For a version that doesn't renew, the soonest end_date the publish accepts: the first renewal after now, or after the amendment applies when that is later, on the interval the subscription has once it applies. The term's last day is the day before. Reported whether or not the request sends an end date. Null when the version renews. */

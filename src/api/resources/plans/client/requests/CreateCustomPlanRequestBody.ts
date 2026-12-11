@@ -10,6 +10,8 @@ import type * as Schematic from "../../../../index";
  *     }
  */
 export interface CreateCustomPlanRequestBody {
+    /** Who bills the plan: stripe or schematic. Schematic needs Schematic Billing on, and Stripe needs a Stripe connection that bills. Omit it to bill through the environment's default provider. */
+    billingProvider?: Schematic.BillingProviderType;
     companyId: string;
     copiedFromPlanId?: string;
     copiedPriceId?: string;

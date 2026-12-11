@@ -3,11 +3,13 @@
 import type * as Schematic from "../../api/index";
 import * as core from "../../core";
 import type * as serializers from "../index";
+import { ZuoraCalloutHealth } from "./ZuoraCalloutHealth";
 
 export const ZuoraConnectionHealth: core.serialization.ObjectSchema<
     serializers.ZuoraConnectionHealth.Raw,
     Schematic.ZuoraConnectionHealth
 > = core.serialization.object({
+    callouts: ZuoraCalloutHealth,
     checkedAt: core.serialization.property("checked_at", core.serialization.date()),
     healthy: core.serialization.boolean(),
     message: core.serialization.string().optional(),
@@ -15,6 +17,7 @@ export const ZuoraConnectionHealth: core.serialization.ObjectSchema<
 
 export declare namespace ZuoraConnectionHealth {
     export interface Raw {
+        callouts: ZuoraCalloutHealth.Raw;
         checked_at: string;
         healthy: boolean;
         message?: string | null;
