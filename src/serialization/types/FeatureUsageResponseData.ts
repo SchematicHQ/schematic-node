@@ -39,6 +39,7 @@ export const FeatureUsageResponseData: core.serialization.ObjectSchema<
     ),
     creditGrantReason: core.serialization.property("credit_grant_reason", BillingCreditGrantReason.optional()),
     creditRemaining: core.serialization.property("credit_remaining", core.serialization.number().optional()),
+    creditResetAt: core.serialization.property("credit_reset_at", core.serialization.date().optional()),
     creditTotal: core.serialization.property("credit_total", core.serialization.number().optional()),
     creditTypeIcon: core.serialization.property("credit_type_icon", core.serialization.string().optional()),
     creditUsageAggregation: core.serialization.property("credit_usage_aggregation", CreditUsageAggregation.optional()),
@@ -85,6 +86,7 @@ export declare namespace FeatureUsageResponseData {
         credit_grant_details?: CreditGrantDetail.Raw[] | null;
         credit_grant_reason?: BillingCreditGrantReason.Raw | null;
         credit_remaining?: number | null;
+        credit_reset_at?: string | null;
         credit_total?: number | null;
         credit_type_icon?: string | null;
         credit_usage_aggregation?: CreditUsageAggregation.Raw | null;

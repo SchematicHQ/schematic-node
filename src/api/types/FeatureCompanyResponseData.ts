@@ -18,6 +18,8 @@ export interface FeatureCompanyResponseData {
     /** Reason for the credit grant */
     creditGrantReason?: Schematic.BillingCreditGrantReason;
     creditRemaining?: number;
+    /** For credit-based entitlements, when a plan or add-on grant next replenishes the credit. Null when no plan or add-on grant for the credit renews. */
+    creditResetAt?: Date;
     /** Deprecated: Use credit_remaining instead. */
     creditTotal?: number;
     /** Icon identifier for the credit type */
@@ -42,16 +44,16 @@ export interface FeatureCompanyResponseData {
     inheritedFromCompanyId?: string;
     /** Whether this is an unlimited allocation */
     isUnlimited?: boolean;
-    /** The time at which the metric will reset. */
+    /** The time at which the metric will reset. Not meaningful for credit-based entitlements, whose metric period is not tied to the credit grant; use credit_reset_at instead. */
     metricResetAt?: Date;
-    /** If the period is current_month, when the month resets. */
+    /** If the period is current_month, when the month resets. Deprecated for credit-based entitlements, whose metric period is not tied to the credit grant; use credit_reset_at instead. */
     monthReset?: Schematic.MetricPeriodMonthReset;
     monthlyUsageBasedPrice?: Schematic.BillingPriceView;
     /** Amount of usage exceeding soft limit (overage pricing only) */
     overuse?: number;
     /** Percentage of allocation consumed (0-100+) */
     percentUsed?: number;
-    /** The period over which usage is measured. */
+    /** The period over which usage is measured. Deprecated for credit-based entitlements, whose metric period is not tied to the credit grant; use credit_reset_at instead. */
     period?: Schematic.MetricPeriod;
     plan?: Schematic.PlanResponseData;
     planEntitlement?: Schematic.PlanEntitlementResponseData;

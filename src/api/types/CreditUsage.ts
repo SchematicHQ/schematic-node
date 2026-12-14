@@ -7,6 +7,7 @@ export interface CreditUsage {
     creditGrantCounts?: Record<string, number>;
     creditGrantDetails?: Schematic.CreditGrantDetail[];
     creditRemaining?: number;
+    creditResetAt?: Date;
     creditTotal?: number;
     creditTypeIcon?: string;
     creditTypeName?: string;

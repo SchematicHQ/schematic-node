@@ -13,6 +13,8 @@ export interface RulesengineFeatureEntitlement {
     creditRemaining?: number;
     /** If the company has a credit-based entitlement for this feature, the unspent amount held by an open credit lease. Returns to credit_remaining when the lease is released */
     creditReserved?: number;
+    /** If the company has a credit-based entitlement for this feature, when a plan or add-on grant next replenishes the credit. Null when no plan or add-on grant for the credit renews */
+    creditResetAt?: Date;
     /** If the company has a credit-based entitlement for this feature, the balance net of actual consumption, unaffected by open lease holds (credit_remaining plus credit_reserved). The number to display to end users */
     creditSettled?: number;
     /** If the company has a credit-based entitlement for this feature, the total credit amount */
@@ -27,17 +29,17 @@ export interface RulesengineFeatureEntitlement {
     featureId: string;
     /** The key of the flag associated with the feature */
     featureKey: string;
-    /** For event-based feature entitlements, the period over which usage is tracked */
+    /** For event-based feature entitlements, the period over which usage is tracked. Deprecated for credit-based entitlements, whose period is not tied to the credit grant; use credit_reset_at instead */
     metricPeriod?: Schematic.RulesengineMetricPeriod;
-    /** For event-based feature entitlements, when the usage period will reset */
+    /** For event-based feature entitlements, when the usage period will reset. Not meaningful for credit-based entitlements, whose period is not tied to the credit grant; use credit_reset_at instead */
     metricResetAt?: Date;
-    /** For event-based feature entitlements that have a monthly period, whether that monthly reset is based on the calendar month or a billing cycle */
+    /** For event-based feature entitlements that have a monthly period, whether that monthly reset is based on the calendar month or a billing cycle. Deprecated for credit-based entitlements, whose period is not tied to the credit grant; use credit_reset_at instead */
     monthReset?: Schematic.RulesengineMetricPeriodMonthReset;
     /** If the company has a credit-based entitlement for this feature, the credit cost per unit of each quantity an event carries, keyed by quantity key (per token for inference features). Absent when the entitlement prices requests only */
     quantityRates?: Record<string, number>;
     /** For usage-based pricing, the soft limit for overage charges or the next tier boundary */
     softLimit?: number;
-    /** If the company has a numeric entitlement for this feature, the current usage amount */
+    /** If the company has a numeric entitlement for this feature, the current usage amount. Deprecated for credit-based entitlements, where it counts events over metric_period rather than credits; use credit_used instead */
     usage?: number;
     /** The type of the entitlement value */
     valueType: Schematic.RulesengineEntitlementValueType;

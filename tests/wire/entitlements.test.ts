@@ -5022,6 +5022,7 @@ describe("EntitlementsClient", () => {
                     credit_grant_details: [{ grant_reason: "adjustment", quantity: 1.1 }],
                     credit_grant_reason: "adjustment",
                     credit_remaining: 1.1,
+                    credit_reset_at: "2024-01-15T09:30:00Z",
                     credit_type_icon: "credit_type_icon",
                     credit_used: 1.1,
                     effective_limit: 1000000,
@@ -5527,6 +5528,7 @@ describe("EntitlementsClient", () => {
                     ],
                     creditGrantReason: "adjustment",
                     creditRemaining: 1.1,
+                    creditResetAt: new Date("2024-01-15T09:30:00.000Z"),
                     creditTypeIcon: "credit_type_icon",
                     creditUsed: 1.1,
                     effectiveLimit: 1000000,
@@ -5984,6 +5986,7 @@ describe("EntitlementsClient", () => {
                     credit_grant_details: [{ grant_reason: "adjustment", quantity: 1.1 }],
                     credit_grant_reason: "adjustment",
                     credit_remaining: 1.1,
+                    credit_reset_at: "2024-01-15T09:30:00Z",
                     credit_type_icon: "credit_type_icon",
                     credit_used: 1.1,
                     effective_limit: 1000000,
@@ -6219,6 +6222,7 @@ describe("EntitlementsClient", () => {
                     ],
                     creditGrantReason: "adjustment",
                     creditRemaining: 1.1,
+                    creditResetAt: new Date("2024-01-15T09:30:00.000Z"),
                     creditTypeIcon: "credit_type_icon",
                     creditUsed: 1.1,
                     effectiveLimit: 1000000,
@@ -12020,6 +12024,7 @@ describe("EntitlementsClient", () => {
                         ],
                         credit_grant_reason: "adjustment",
                         credit_remaining: 1.1,
+                        credit_reset_at: "2024-01-15T09:30:00Z",
                         credit_total: 1.1,
                         credit_type_icon: "credit_type_icon",
                         credit_usage_aggregation: {
@@ -13112,6 +13117,7 @@ describe("EntitlementsClient", () => {
                         ],
                         credit_grant_reason: "adjustment",
                         credit_remaining: 1.1,
+                        credit_reset_at: "2024-01-15T09:30:00Z",
                         credit_total: 1.1,
                         credit_type_icon: "credit_type_icon",
                         credit_usage_aggregation: {
@@ -14276,6 +14282,7 @@ describe("EntitlementsClient", () => {
                         ],
                         creditGrantReason: "adjustment",
                         creditRemaining: 1.1,
+                        creditResetAt: new Date("2024-01-15T09:30:00.000Z"),
                         creditTotal: 1.1,
                         creditTypeIcon: "credit_type_icon",
                         creditUsageAggregation: {
@@ -15462,6 +15469,7 @@ describe("EntitlementsClient", () => {
                         ],
                         creditGrantReason: "adjustment",
                         creditRemaining: 1.1,
+                        creditResetAt: new Date("2024-01-15T09:30:00.000Z"),
                         creditTotal: 1.1,
                         creditTypeIcon: "credit_type_icon",
                         creditUsageAggregation: {
