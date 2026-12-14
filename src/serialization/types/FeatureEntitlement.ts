@@ -17,6 +17,7 @@ export const FeatureEntitlement: core.serialization.ObjectSchema<
     creditId: core.serialization.property("credit_id", core.serialization.string().optional()),
     creditRemaining: core.serialization.property("credit_remaining", core.serialization.number().optional()),
     creditReserved: core.serialization.property("credit_reserved", core.serialization.number().optional()),
+    creditResetAt: core.serialization.property("credit_reset_at", core.serialization.date().optional()),
     creditSettled: core.serialization.property("credit_settled", core.serialization.number().optional()),
     creditTotal: core.serialization.property("credit_total", core.serialization.number().optional()),
     creditUsed: core.serialization.property("credit_used", core.serialization.number().optional()),
@@ -44,6 +45,7 @@ export declare namespace FeatureEntitlement {
         credit_id?: string | null;
         credit_remaining?: number | null;
         credit_reserved?: number | null;
+        credit_reset_at?: string | null;
         credit_settled?: number | null;
         credit_total?: number | null;
         credit_used?: number | null;

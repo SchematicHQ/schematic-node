@@ -21,6 +21,7 @@ export const CreditUsage: core.serialization.ObjectSchema<serializers.CreditUsag
             core.serialization.list(CreditGrantDetail).optional(),
         ),
         creditRemaining: core.serialization.property("credit_remaining", core.serialization.number().optional()),
+        creditResetAt: core.serialization.property("credit_reset_at", core.serialization.date().optional()),
         creditTotal: core.serialization.property("credit_total", core.serialization.number().optional()),
         creditTypeIcon: core.serialization.property("credit_type_icon", core.serialization.string().optional()),
         creditTypeName: core.serialization.property("credit_type_name", core.serialization.string().optional()),
@@ -34,6 +35,7 @@ export declare namespace CreditUsage {
         credit_grant_counts?: Record<string, number> | null;
         credit_grant_details?: CreditGrantDetail.Raw[] | null;
         credit_remaining?: number | null;
+        credit_reset_at?: string | null;
         credit_total?: number | null;
         credit_type_icon?: string | null;
         credit_type_name?: string | null;
