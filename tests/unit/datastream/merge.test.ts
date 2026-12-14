@@ -1,4 +1,5 @@
 import * as Schematic from '../../../src/api/types';
+import { RulesEngineClient } from '../../../src/rules-engine';
 import {
     partialCompany,
     partialUser,
@@ -332,6 +333,28 @@ describe('partialCompany', () => {
         expect(m.billingProductIds).toEqual(['bp-1']);
     });
 
+    test('parent_id sets and clears the parent', () => {
+        const existing = baseCompany();
+
+        const merged = partialCompany(existing, { parent_id: 'comp_parent' });
+        const cleared = partialCompany(merged, { parent_id: null });
+
+        expect((merged as unknown as Record<string, unknown>).parentId).toBe('comp_parent');
+        expect(merged).not.toHaveProperty('parent_id');
+        expect(existing).not.toHaveProperty('parentId');
+        expect(cleared).not.toHaveProperty('parentId');
+        expect(cleared).not.toHaveProperty('parent_id');
+    });
+
+    test('parent_id replaces a snake_case parent id with one spelling', () => {
+        const existing = { ...baseCompany(), parent_id: 'comp_old' } as unknown as Schematic.RulesengineCompany;
+
+        const merged = partialCompany(existing, { parent_id: 'comp_new' });
+
+        expect((merged as unknown as Record<string, unknown>).parentId).toBe('comp_new');
+        expect(merged).not.toHaveProperty('parent_id');
+    });
+
     test('tolerates missing id - cache lookup uses envelope entity_id', () => {
         const existing = baseCompany();
         // Wire shape from the API: data is wrapped under the field name,
@@ -640,5 +663,194 @@ describe('deepCopyUser', () => {
 
         (cpRaw.rules as Record<string, unknown>[])[0] = makeRule('r2');
         expect(((origRaw.rules as Record<string, unknown>[])[0]).id).toBe('r1');
+    });
+});
+
+const CREDIT_ID = 'cred_1';
+const PARENT_ID = 'comp_parent';
+
+function creditEntitlement(remaining: number, reserved: number, total?: number, used?: number) {
+    return {
+        featureId: 'feat_1',
+        featureKey: 'feature-1',
+        valueType: 'credit',
+        creditId: CREDIT_ID,
+        creditRemaining: remaining,
+        creditReserved: reserved,
+        creditSettled: remaining + reserved,
+        creditTotal: total,
+        creditUsed: used,
+    };
+}
+
+function childCompany(balance: number, entitlement: object): Schematic.RulesengineCompany {
+    return {
+        id: 'comp_child',
+        accountId: 'acct_1',
+        environmentId: 'env_1',
+        creditBalances: { [CREDIT_ID]: balance, cred_other: 12 },
+        entitlements: [entitlement],
+        parentId: PARENT_ID,
+    } as unknown as Schematic.RulesengineCompany;
+}
+
+function parentCompany(balance: number, total?: number): Schematic.RulesengineCompany {
+    return {
+        id: PARENT_ID,
+        accountId: 'acct_1',
+        environmentId: 'env_1',
+        creditBalances: { [CREDIT_ID]: balance },
+        entitlements: [creditEntitlement(balance, 0, total, 0)],
+    } as unknown as Schematic.RulesengineCompany;
+}
+
+function entitlementOf(company: Schematic.RulesengineCompany) {
+    return company.entitlements![0];
+}
+
+describe('mergeParent', () => {
+    const engine = new RulesEngineClient();
+
+    beforeAll(async () => {
+        await engine.initialize();
+    });
+
+    test('pools the parent balance into the child', () => {
+        const parent = { ...parentCompany(100), creditPostpaid: { [CREDIT_ID]: {} } } as Schematic.RulesengineCompany;
+
+        const merged = engine.mergeParent(childCompany(10, creditEntitlement(10, 5)), parent);
+
+        expect(merged.creditBalances).toEqual({ [CREDIT_ID]: 110, cred_other: 12 });
+        const ent = entitlementOf(merged);
+        expect(ent.creditRemaining).toBe(110);
+        expect(ent.creditReserved).toBe(5);
+        expect(ent.creditSettled).toBe(115);
+        expect(ent.creditTotal ?? undefined).toBeUndefined();
+        expect(ent.creditUsed ?? undefined).toBeUndefined();
+        expect(merged).not.toHaveProperty('parentId');
+    });
+
+    test.each([
+        { name: 'both carry a total', childTotal: 50, childUsed: 40, parentTotal: 300, wantTotal: 350, wantUsed: 240 },
+        {
+            name: 'both carry a total and the pool is unspent',
+            childTotal: 10,
+            childUsed: 0,
+            parentTotal: 100,
+            wantTotal: 110,
+            wantUsed: 0,
+        },
+        { name: 'neither carries a total', childUsed: 40, wantUsed: 40 },
+        { name: 'only the child carries a total', childTotal: 50, childUsed: 40, wantTotal: 50, wantUsed: 40 },
+        { name: 'only the parent carries a total', childUsed: 40, parentTotal: 300, wantTotal: 300, wantUsed: 40 },
+        { name: 'child without credit used', childTotal: 50, parentTotal: 300, wantTotal: 350 },
+    ])('credit total and used: $name', ({ childTotal, childUsed, parentTotal, wantTotal, wantUsed }) => {
+        const child = childCompany(10, creditEntitlement(10, 5, childTotal, childUsed));
+
+        const merged = engine.mergeParent(child, parentCompany(100, parentTotal));
+
+        const ent = entitlementOf(merged);
+        expect(ent.creditRemaining).toBe(110);
+        expect(ent.creditSettled).toBe(115);
+        expect(ent.creditTotal ?? undefined).toBe(wantTotal);
+        expect(ent.creditUsed ?? undefined).toBe(wantUsed);
+    });
+
+    test.each([0, -20])('a parent balance of %d shares nothing', (balance) => {
+        const child = childCompany(10, creditEntitlement(10, 5, 50, 40));
+        delete (child.creditBalances as Record<string, number>)[CREDIT_ID];
+
+        const merged = engine.mergeParent(child, parentCompany(balance, 300));
+
+        expect(merged.creditBalances).not.toHaveProperty(CREDIT_ID);
+        const ent = entitlementOf(merged);
+        expect(ent.creditRemaining).toBe(10);
+        expect(ent.creditSettled).toBe(15);
+        expect(ent.creditTotal).toBe(50);
+        expect(ent.creditUsed).toBe(40);
+    });
+
+    test('a parent holding only packs shares', () => {
+        const parent = {
+            ...parentCompany(100),
+            subscription: { id: 'sub_parent', periodStart: '2026-12-01T00:00:00Z', periodEnd: '2027-01-01T00:00:00Z' },
+        } as unknown as Schematic.RulesengineCompany;
+
+        const merged = engine.mergeParent(childCompany(10, creditEntitlement(10, 5)), parent);
+
+        expect(merged.creditBalances[CREDIT_ID]).toBe(110);
+        expect(entitlementOf(merged).creditRemaining).toBe(110);
+    });
+
+    test('inserts a credit the child lacks', () => {
+        const child = {
+            id: 'comp_child',
+            accountId: 'acct_1',
+            environmentId: 'env_1',
+            parentId: PARENT_ID,
+        } as unknown as Schematic.RulesengineCompany;
+
+        const merged = engine.mergeParent(child, parentCompany(100));
+
+        expect(merged.creditBalances).toEqual({ [CREDIT_ID]: 100 });
+        expect(merged.entitlements ?? []).toEqual([]);
+    });
+
+    test('pools every credit the parent holds', () => {
+        const parent = parentCompany(100);
+        parent.creditBalances.cred_other = 40;
+        parent.creditBalances.cred_parent_only = 70;
+
+        const merged = engine.mergeParent(childCompany(10, creditEntitlement(10, 5)), parent);
+
+        expect(merged.creditBalances).toEqual({ [CREDIT_ID]: 110, cred_other: 52, cred_parent_only: 70 });
+    });
+
+    test('clears the parent id so a second merge is a no-op', () => {
+        const child = childCompany(10, creditEntitlement(10, 5, 50, 40));
+        const parent = parentCompany(100, 300);
+
+        const merged = engine.mergeParent(child, parent);
+        const again = engine.mergeParent(merged, parent);
+
+        expect((child as unknown as Record<string, unknown>).parentId).toBe(PARENT_ID);
+        expect(again.creditBalances).toEqual(merged.creditBalances);
+        const ent = entitlementOf(again);
+        expect(ent.creditRemaining).toBe(110);
+        expect(ent.creditSettled).toBe(115);
+        expect(ent.creditTotal).toBe(350);
+        expect(ent.creditUsed).toBe(240);
+    });
+
+    test('leaves a company without a parent id alone', () => {
+        const child = childCompany(10, creditEntitlement(10, 5, 50, 40));
+        delete (child as unknown as Record<string, unknown>).parentId;
+
+        const merged = engine.mergeParent(child, parentCompany(100, 300));
+
+        expect(merged.creditBalances).toEqual({ [CREDIT_ID]: 10, cred_other: 12 });
+        const ent = entitlementOf(merged);
+        expect(ent.creditRemaining).toBe(10);
+        expect(ent.creditTotal).toBe(50);
+        expect(ent.creditUsed).toBe(40);
+    });
+
+    test('reads a snake_case parent id', () => {
+        const child = childCompany(10, creditEntitlement(10, 5));
+        const raw = child as unknown as Record<string, unknown>;
+        raw.parent_id = raw.parentId;
+        delete raw.parentId;
+
+        const merged = engine.mergeParent(child, parentCompany(100));
+
+        expect(merged.creditBalances[CREDIT_ID]).toBe(110);
+    });
+
+    test('refuses a company that is not the parent', () => {
+        const stranger = { ...parentCompany(100), id: 'comp_stranger' } as Schematic.RulesengineCompany;
+
+        expect(() => engine.mergeParent(childCompany(10, creditEntitlement(10, 5)), stranger)).toThrow(
+            'WASM parent merge failed',
+        );
     });
 });

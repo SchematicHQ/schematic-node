@@ -51,6 +51,7 @@ const mockDataStream = {
     getFlag: jest.fn(),
     getCachedCompany: jest.fn(),
     getCompany: jest.fn(),
+    getCompanyWithoutParent: jest.fn(),
     getCachedUser: jest.fn().mockResolvedValue(null),
     getUser: jest.fn(),
     getRulesEngine: jest.fn(),
@@ -963,7 +964,7 @@ describe("SchematicClient wrapper - credit lease store backend selection", () =>
         // surfaces. Its timer is unref'd and the loop reads the closing flag,
         // so close() neither hangs on it nor leaves a handle behind.
         mockDataStream.getCachedCompany.mockResolvedValue(null);
-        mockDataStream.getCompany.mockResolvedValue(null);
+        mockDataStream.getCompanyWithoutParent.mockResolvedValue(null);
         const client = new SchematicClient({
             apiKey: "test-key",
             logger: mockLogger,

@@ -16,6 +16,23 @@ function canonicalize<Raw, Parsed>(schema: Schema<Raw, Parsed>, raw: unknown): P
     return result.ok ? result.value : (raw as Parsed);
 }
 
+// The generated company type has no parent id yet, so it lives outside the
+// schema; the engine reads either spelling but rejects a company carrying both.
+export function setParentId(company: Record<string, unknown>, parentId: unknown): void {
+    delete company.parent_id;
+    if (typeof parentId === "string" && parentId !== "") {
+        company.parentId = parentId;
+    } else {
+        delete company.parentId;
+    }
+}
+
+export function parentIdOf(company: Schematic.RulesengineCompany): string | undefined {
+    const raw = company as unknown as Record<string, unknown>;
+    const parentId = raw.parentId ?? raw.parent_id;
+    return typeof parentId === "string" && parentId !== "" ? parentId : undefined;
+}
+
 export function deepCopyCompany(c: Schematic.RulesengineCompany): Schematic.RulesengineCompany {
     return JSON.parse(JSON.stringify(c));
 }
@@ -69,6 +86,9 @@ export function partialCompany(
                 break;
             case "billing_product_ids":
                 merged.billingProductIds = partial[key];
+                break;
+            case "parent_id":
+                setParentId(merged, partial[key]);
                 break;
             case "plan_ids":
                 merged.planIds = partial[key];

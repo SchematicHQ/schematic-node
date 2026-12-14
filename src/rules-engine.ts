@@ -85,10 +85,6 @@ export class RulesEngineClient {
     ): Promise<WasmCheckFlagResult> {
         this.ensureInitialized();
 
-        // Strip null values — WASM/Rust serde expects arrays not null, and
-        // uses #[serde(default)] to default missing fields to empty values.
-        const stripNulls = (_key: string, value: unknown) => (value === null ? undefined : value);
-
         try {
             const flagJson = JSON.stringify(flag, stripNulls);
             const companyJson = company ? JSON.stringify(company, stripNulls) : undefined;
@@ -100,6 +96,20 @@ export class RulesEngineClient {
             return JSON.parse(resultJson);
         } catch (error) {
             throw new Error(`WASM flag check failed: ${error}`);
+        }
+    }
+
+    mergeParent(company: object, parent: object): Schematic.RulesengineCompany {
+        this.ensureInitialized();
+
+        try {
+            const mergedJson = this.wasmInstance!.mergeParent(
+                JSON.stringify(company, stripNulls),
+                JSON.stringify(parent, stripNulls),
+            );
+            return JSON.parse(mergedJson);
+        } catch (error) {
+            throw new Error(`WASM parent merge failed: ${error}`);
         }
     }
 
@@ -124,6 +134,12 @@ export class RulesEngineClient {
             throw new Error("WASM rules engine not initialized. Call initialize() first.");
         }
     }
+}
+
+// Strip null values — WASM/Rust serde expects arrays not null, and
+// uses #[serde(default)] to default missing fields to empty values.
+function stripNulls(_key: string, value: unknown): unknown {
+    return value === null ? undefined : value;
 }
 
 // Serialize CheckFlagOptions to the snake_case envelope the WASM expects.
