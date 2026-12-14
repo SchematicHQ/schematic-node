@@ -62,7 +62,8 @@
         "sharp": "^0.35.4",
         "undici": "7.30.1",
         "glob": "14.0.6",
-        "test-exclude": "8.0.0"
+        "test-exclude": "8.0.0",
+        "test-exclude/minimatch": "11.0.13"
     },
     "packageManager": "yarn@1.22.22",
     "engines": {
@@ -82,6 +83,7 @@
         "sharp": "^0.35.4",
         "undici": "7.30.1",
         "glob": "14.0.6",
-        "test-exclude": "8.0.0"
+        "test-exclude": "8.0.0",
+        "test-exclude/minimatch": "11.0.13"
     }
 }
