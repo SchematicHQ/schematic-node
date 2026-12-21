@@ -58,6 +58,36 @@
         "crypto": false,
         "timers": false
     },
+    "resolutions": {
+        "sharp": "^0.35.4",
+        "undici": "7.30.1",
+        "glob": "14.0.6",
+        "test-exclude": "8.0.0"
+    },
+    "resolutions": {
+        "sharp": "^0.35.4",
+        "undici": "7.30.1",
+        "glob": "14.0.6",
+        "test-exclude": "8.0.0"
+    },
+    "resolutions": {
+        "sharp": "^0.35.4",
+        "undici": "7.30.1",
+        "glob": "14.0.6",
+        "test-exclude": "8.0.0"
+    },
+    "resolutions": {
+        "sharp": "^0.35.4",
+        "undici": "7.30.1",
+        "glob": "14.0.6",
+        "test-exclude": "8.0.0"
+    },
+    "resolutions": {
+        "sharp": "^0.35.4",
+        "undici": "7.30.1",
+        "glob": "14.0.6",
+        "test-exclude": "8.0.0"
+    },
     "packageManager": "yarn@1.22.22",
     "engines": {
         "node": ">=18.0.0"
