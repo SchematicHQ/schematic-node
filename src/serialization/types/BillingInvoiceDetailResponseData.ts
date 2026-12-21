@@ -4,6 +4,7 @@ import type * as Schematic from "../../api/index";
 import * as core from "../../core";
 import type * as serializers from "../index";
 import { BillingInvoiceLineResponseData } from "./BillingInvoiceLineResponseData";
+import { BillingInvoiceReferenceResponseData } from "./BillingInvoiceReferenceResponseData";
 import { BillingInvoiceSettlementResponseData } from "./BillingInvoiceSettlementResponseData";
 import { BillingInvoiceTermsResponseData } from "./BillingInvoiceTermsResponseData";
 import { BillingProviderType } from "./BillingProviderType";
@@ -20,6 +21,7 @@ export const BillingInvoiceDetailResponseData: core.serialization.ObjectSchema<
     amountDue: core.serialization.property("amount_due", core.serialization.number()),
     amountPaid: core.serialization.property("amount_paid", core.serialization.number()),
     amountRemaining: core.serialization.property("amount_remaining", core.serialization.number()),
+    billingProfileId: core.serialization.property("billing_profile_id", core.serialization.string().optional()),
     collectionState: core.serialization.property("collection_state", InvoiceCollectionState.optional()),
     collector: Collector.optional(),
     companyId: core.serialization.property("company_id", core.serialization.string()),
@@ -40,6 +42,8 @@ export const BillingInvoiceDetailResponseData: core.serialization.ObjectSchema<
     periodEnd: core.serialization.property("period_end", core.serialization.date().optional()),
     periodStart: core.serialization.property("period_start", core.serialization.date().optional()),
     providerType: core.serialization.property("provider_type", BillingProviderType),
+    replacedBy: core.serialization.property("replaced_by", BillingInvoiceReferenceResponseData.optional()),
+    replaces: BillingInvoiceReferenceResponseData.optional(),
     settlements: core.serialization.list(BillingInvoiceSettlementResponseData),
     startingBalance: core.serialization.property("starting_balance", core.serialization.number()),
     status: InvoiceStatus,
@@ -60,6 +64,7 @@ export declare namespace BillingInvoiceDetailResponseData {
         amount_due: number;
         amount_paid: number;
         amount_remaining: number;
+        billing_profile_id?: string | null;
         collection_state?: InvoiceCollectionState.Raw | null;
         collector?: Collector.Raw | null;
         company_id: string;
@@ -80,6 +85,8 @@ export declare namespace BillingInvoiceDetailResponseData {
         period_end?: string | null;
         period_start?: string | null;
         provider_type: BillingProviderType.Raw;
+        replaced_by?: BillingInvoiceReferenceResponseData.Raw | null;
+        replaces?: BillingInvoiceReferenceResponseData.Raw | null;
         settlements: BillingInvoiceSettlementResponseData.Raw[];
         starting_balance: number;
         status: InvoiceStatus.Raw;

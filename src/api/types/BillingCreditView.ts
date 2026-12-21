@@ -23,5 +23,6 @@ export interface BillingCreditView {
     pricePerUnitDecimal?: string;
     product?: Schematic.BillingProductRecordResponseData;
     singularName?: string;
+    unpriced: boolean;
     updatedAt: Date;
 }

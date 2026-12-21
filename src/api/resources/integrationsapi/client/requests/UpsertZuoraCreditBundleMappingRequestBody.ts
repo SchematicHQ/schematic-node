@@ -10,6 +10,6 @@
 export interface UpsertZuoraCreditBundleMappingRequestBody {
     /** The credit bundle a payment for the rate plan grants */
     creditBundleId: string;
-    /** ID of the Zuora product rate plan the credit pack is sold as */
+    /** ID of the Zuora product rate plan the credit bundle is sold as */
     ratePlanId: string;
 }

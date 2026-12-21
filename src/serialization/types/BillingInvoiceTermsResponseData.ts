@@ -5,6 +5,7 @@ import * as core from "../../core";
 import type * as serializers from "../index";
 import { BillingCollectionMethod } from "./BillingCollectionMethod";
 import { BillingInvoiceBillingDetailsResponseData } from "./BillingInvoiceBillingDetailsResponseData";
+import { BusinessDetailsResponseData } from "./BusinessDetailsResponseData";
 import { Collector } from "./Collector";
 import { Currency } from "./Currency";
 import { PaymentGating } from "./PaymentGating";
@@ -20,6 +21,7 @@ export const BillingInvoiceTermsResponseData: core.serialization.ObjectSchema<
     daysUntilDue: core.serialization.property("days_until_due", core.serialization.number().optional()),
     paymentGating: core.serialization.property("payment_gating", PaymentGating),
     purchaseOrder: core.serialization.property("purchase_order", core.serialization.string().optional()),
+    seller: BusinessDetailsResponseData.optional(),
 });
 
 export declare namespace BillingInvoiceTermsResponseData {
@@ -31,5 +33,6 @@ export declare namespace BillingInvoiceTermsResponseData {
         days_until_due?: number | null;
         payment_gating: PaymentGating.Raw;
         purchase_order?: string | null;
+        seller?: BusinessDetailsResponseData.Raw | null;
     }
 }

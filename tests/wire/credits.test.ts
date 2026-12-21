@@ -49,6 +49,7 @@ describe("CreditsClient", () => {
                         updated_at: "2024-01-15T09:30:00Z",
                     },
                     singular_name: "singular_name",
+                    unpriced: true,
                     updated_at: "2024-01-15T09:30:00Z",
                 },
             ],
@@ -107,6 +108,7 @@ describe("CreditsClient", () => {
                         updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                     },
                     singularName: "singular_name",
+                    unpriced: true,
                     updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                 },
             ],
@@ -230,6 +232,7 @@ describe("CreditsClient", () => {
                     updated_at: "2024-01-15T09:30:00Z",
                 },
                 singular_name: "singular_name",
+                unpriced: true,
                 updated_at: "2024-01-15T09:30:00Z",
             },
             params: { key: "value" },
@@ -295,6 +298,7 @@ describe("CreditsClient", () => {
                     updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                 },
                 singularName: "singular_name",
+                unpriced: true,
                 updatedAt: new Date("2024-01-15T09:30:00.000Z"),
             },
             params: {
@@ -469,6 +473,7 @@ describe("CreditsClient", () => {
                     updated_at: "2024-01-15T09:30:00Z",
                 },
                 singular_name: "singular_name",
+                unpriced: true,
                 updated_at: "2024-01-15T09:30:00Z",
             },
             params: { key: "value" },
@@ -529,6 +534,7 @@ describe("CreditsClient", () => {
                     updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                 },
                 singularName: "singular_name",
+                unpriced: true,
                 updatedAt: new Date("2024-01-15T09:30:00.000Z"),
             },
             params: {
@@ -659,6 +665,7 @@ describe("CreditsClient", () => {
                     updated_at: "2024-01-15T09:30:00Z",
                 },
                 singular_name: "singular_name",
+                unpriced: true,
                 updated_at: "2024-01-15T09:30:00Z",
             },
             params: { key: "value" },
@@ -723,6 +730,7 @@ describe("CreditsClient", () => {
                     updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                 },
                 singularName: "singular_name",
+                unpriced: true,
                 updatedAt: new Date("2024-01-15T09:30:00.000Z"),
             },
             params: {
@@ -3087,6 +3095,161 @@ describe("CreditsClient", () => {
         }).rejects.toThrow(Schematic.InternalServerError);
     });
 
+    test("deductCompanyCredits (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { company_id: "company_id", credit_id: "credit_id", quantity: 1.1 };
+        const rawResponseBody = {
+            data: { company_id: "company_id", credit_id: "credit_id", quantity: 1.1 },
+            params: { key: "value" },
+        };
+
+        server
+            .mockEndpoint()
+            .post("/billing/credits/deductions")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.credits.deductCompanyCredits({
+            companyId: "company_id",
+            creditId: "credit_id",
+            quantity: 1.1,
+        });
+        expect(response).toEqual({
+            data: {
+                companyId: "company_id",
+                creditId: "credit_id",
+                quantity: 1.1,
+            },
+            params: {
+                key: "value",
+            },
+        });
+    });
+
+    test("deductCompanyCredits (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { company_id: "company_id", credit_id: "credit_id", quantity: 1.1 };
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/billing/credits/deductions")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.credits.deductCompanyCredits({
+                companyId: "company_id",
+                creditId: "credit_id",
+                quantity: 1.1,
+            });
+        }).rejects.toThrow(Schematic.BadRequestError);
+    });
+
+    test("deductCompanyCredits (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { company_id: "company_id", credit_id: "credit_id", quantity: 1.1 };
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/billing/credits/deductions")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.credits.deductCompanyCredits({
+                companyId: "company_id",
+                creditId: "credit_id",
+                quantity: 1.1,
+            });
+        }).rejects.toThrow(Schematic.UnauthorizedError);
+    });
+
+    test("deductCompanyCredits (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { company_id: "company_id", credit_id: "credit_id", quantity: 1.1 };
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/billing/credits/deductions")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.credits.deductCompanyCredits({
+                companyId: "company_id",
+                creditId: "credit_id",
+                quantity: 1.1,
+            });
+        }).rejects.toThrow(Schematic.ForbiddenError);
+    });
+
+    test("deductCompanyCredits (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { company_id: "company_id", credit_id: "credit_id", quantity: 1.1 };
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/billing/credits/deductions")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.credits.deductCompanyCredits({
+                companyId: "company_id",
+                creditId: "credit_id",
+                quantity: 1.1,
+            });
+        }).rejects.toThrow(Schematic.NotFoundError);
+    });
+
+    test("deductCompanyCredits (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { company_id: "company_id", credit_id: "credit_id", quantity: 1.1 };
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/billing/credits/deductions")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.credits.deductCompanyCredits({
+                companyId: "company_id",
+                creditId: "credit_id",
+                quantity: 1.1,
+            });
+        }).rejects.toThrow(Schematic.InternalServerError);
+    });
+
     test("zeroOutGrant (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
@@ -4960,6 +5123,7 @@ describe("CreditsClient", () => {
                         id: "id",
                         ledger_authority: "schematic_authoritative",
                         name: "name",
+                        unpriced: true,
                         updated_at: "2024-01-15T09:30:00Z",
                     },
                     credit_amount: 1000000,
@@ -5068,6 +5232,7 @@ describe("CreditsClient", () => {
                         id: "id",
                         ledgerAuthority: "schematic_authoritative",
                         name: "name",
+                        unpriced: true,
                         updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                     },
                     creditAmount: 1000000,
@@ -5299,6 +5464,7 @@ describe("CreditsClient", () => {
                         updated_at: "2024-01-15T09:30:00Z",
                     },
                     singular_name: "singular_name",
+                    unpriced: true,
                     updated_at: "2024-01-15T09:30:00Z",
                 },
                 credit_amount: 1000000,
@@ -5423,6 +5589,7 @@ describe("CreditsClient", () => {
                         updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                     },
                     singularName: "singular_name",
+                    unpriced: true,
                     updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                 },
                 creditAmount: 1000000,
@@ -5709,6 +5876,7 @@ describe("CreditsClient", () => {
                         updated_at: "2024-01-15T09:30:00Z",
                     },
                     singular_name: "singular_name",
+                    unpriced: true,
                     updated_at: "2024-01-15T09:30:00Z",
                 },
                 credit_amount: 1000000,
@@ -5826,6 +5994,7 @@ describe("CreditsClient", () => {
                         updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                     },
                     singularName: "singular_name",
+                    unpriced: true,
                     updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                 },
                 creditAmount: 1000000,
@@ -6028,6 +6197,7 @@ describe("CreditsClient", () => {
                         updated_at: "2024-01-15T09:30:00Z",
                     },
                     singular_name: "singular_name",
+                    unpriced: true,
                     updated_at: "2024-01-15T09:30:00Z",
                 },
                 credit_amount: 1000000,
@@ -6149,6 +6319,7 @@ describe("CreditsClient", () => {
                         updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                     },
                     singularName: "singular_name",
+                    unpriced: true,
                     updatedAt: new Date("2024-01-15T09:30:00.000Z"),
                 },
                 creditAmount: 1000000,

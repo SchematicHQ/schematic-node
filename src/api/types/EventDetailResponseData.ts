@@ -10,11 +10,11 @@ export interface EventDetailResponseData {
     capturedAt: Date;
     company?: Schematic.PreviewObject;
     companyId?: string;
-    /** What the inference call cost, as a decimal amount in currency (dollars, not cents, for usd). Absent when the call has no price, for other event types, and when listing events. */
+    /** What the event cost, as a decimal amount in currency (dollars, not cents, for usd). Set on inference events that have a price and on track events sent with a cost. Absent when listing events. */
     cost?: string;
-    /** Where the inference call's cost came from: provided when the request reported it, list_price when Schematic priced it from the model's list price, unpriced when neither applied. Absent for other event types and when listing events. */
+    /** Where the cost came from: provided when the request reported it, list_price when Schematic priced an inference call from the model's list price, unpriced when an inference call has no price. Absent on track events sent without a cost, for other event types, and when listing events. */
     costSource?: Schematic.InferenceCostSource;
-    /** Lowercase ISO currency code for cost. Absent for other event types and when listing events. */
+    /** Lowercase ISO currency code for cost. Absent on track events sent without a cost, for other event types, and when listing events. */
     currency?: string;
     enrichedAt?: Date;
     environmentId?: string;

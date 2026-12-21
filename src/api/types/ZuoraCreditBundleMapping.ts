@@ -11,7 +11,7 @@ export interface ZuoraCreditBundleMapping {
     creditId: string;
     creditName: string;
     id: string;
-    /** ID of the Zuora product rate plan the credit pack is sold as */
+    /** ID of the Zuora product rate plan the credit bundle is sold as */
     ratePlanId: string;
     /** Name of the rate plan in the Zuora catalog mirrored by Refresh Data */
     ratePlanName?: string;

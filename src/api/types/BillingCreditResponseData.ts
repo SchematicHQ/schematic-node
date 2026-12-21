@@ -19,5 +19,6 @@ export interface BillingCreditResponseData {
     price?: Schematic.BillingPriceResponseData;
     product?: Schematic.BillingProductResponseData;
     singularName?: string;
+    unpriced: boolean;
     updatedAt: Date;
 }

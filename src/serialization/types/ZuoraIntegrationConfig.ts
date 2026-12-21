@@ -3,6 +3,7 @@
 import type * as Schematic from "../../api/index";
 import * as core from "../../core";
 import type * as serializers from "../index";
+import { ZuoraIntegrationConfigCalloutSetupError } from "./ZuoraIntegrationConfigCalloutSetupError";
 
 export const ZuoraIntegrationConfig: core.serialization.ObjectSchema<
     serializers.ZuoraIntegrationConfig.Raw,
@@ -10,6 +11,10 @@ export const ZuoraIntegrationConfig: core.serialization.ObjectSchema<
 > = core.serialization.object({
     accountCompanyType: core.serialization.property("account_company_type", core.serialization.string().optional()),
     baseUrl: core.serialization.property("base_url", core.serialization.string().optional()),
+    calloutSetupError: core.serialization.property(
+        "callout_setup_error",
+        ZuoraIntegrationConfigCalloutSetupError.optional(),
+    ),
     calloutSigningSecretMasked: core.serialization.property(
         "callout_signing_secret_masked",
         core.serialization.string().optional(),
@@ -35,6 +40,7 @@ export declare namespace ZuoraIntegrationConfig {
     export interface Raw {
         account_company_type?: string | null;
         base_url?: string | null;
+        callout_setup_error?: ZuoraIntegrationConfigCalloutSetupError.Raw | null;
         callout_signing_secret_masked?: string | null;
         callout_signing_secret_set_at?: string | null;
         child_company_type?: string | null;

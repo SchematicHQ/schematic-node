@@ -8,6 +8,7 @@ export const DataExportType: core.serialization.Schema<serializers.DataExportTyp
     core.serialization.enum_([
         "audit-log",
         "company-feature-usage",
+        "configuration",
         "credit-balance",
         "credit-ledger",
         "event",
@@ -15,5 +16,12 @@ export const DataExportType: core.serialization.Schema<serializers.DataExportTyp
     ]);
 
 export declare namespace DataExportType {
-    export type Raw = "audit-log" | "company-feature-usage" | "credit-balance" | "credit-ledger" | "event" | "user";
+    export type Raw =
+        | "audit-log"
+        | "company-feature-usage"
+        | "configuration"
+        | "credit-balance"
+        | "credit-ledger"
+        | "event"
+        | "user";
 }

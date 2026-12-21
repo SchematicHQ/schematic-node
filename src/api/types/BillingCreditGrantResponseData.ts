@@ -23,7 +23,7 @@ export interface BillingCreditGrantResponseData {
     licenseName?: string;
     planId?: string;
     planName?: string;
-    /** What the postpaid charges costs, in the currency's minor unit. */
+    /** What the postpaid charge costs, in the currency's minor unit. */
     postpaidChargeAmount?: number;
     postpaidChargeCurrency?: Schematic.Currency;
     /** Credits consumed past a zero balance in the window still open. */
