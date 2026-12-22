@@ -27,4 +27,6 @@ export type { StartCompanyTrialRequestBody } from "./StartCompanyTrialRequestBod
 export type { UpdateBillingSettingsRequestBody } from "./UpdateBillingSettingsRequestBody";
 export type { UpdateCompanyBillingProfileRequestBody } from "./UpdateCompanyBillingProfileRequestBody";
 export type { UpdateCompanyTrialRequestBody } from "./UpdateCompanyTrialRequestBody";
+export type { UpdateInvoicePaymentOptionsRequestBody } from "./UpdateInvoicePaymentOptionsRequestBody";
 export type { UploadContractDocumentRequest } from "./UploadContractDocumentRequest";
+export type { VoidAndReissueInvoiceRequestBody } from "./VoidAndReissueInvoiceRequestBody";

@@ -37,6 +37,7 @@ export const BillingCreditResponseData: core.serialization.ObjectSchema<
     price: BillingPriceResponseData.optional(),
     product: BillingProductResponseData.optional(),
     singularName: core.serialization.property("singular_name", core.serialization.string().optional()),
+    unpriced: core.serialization.boolean(),
     updatedAt: core.serialization.property("updated_at", core.serialization.date()),
 });
 
@@ -58,6 +59,7 @@ export declare namespace BillingCreditResponseData {
         price?: BillingPriceResponseData.Raw | null;
         product?: BillingProductResponseData.Raw | null;
         singular_name?: string | null;
+        unpriced: boolean;
         updated_at: string;
     }
 }

@@ -8,15 +8,21 @@ export const ZuoraNotification: core.serialization.ObjectSchema<
     serializers.ZuoraNotification.Raw,
     Schematic.ZuoraNotification
 > = core.serialization.object({
-    createdAt: core.serialization.property("created_at", core.serialization.date()),
+    createdAt: core.serialization.property("created_at", core.serialization.date().optional()),
+    event: core.serialization.string(),
     name: core.serialization.string(),
-    zuoraId: core.serialization.property("zuora_id", core.serialization.string()),
+    recorded: core.serialization.boolean(),
+    retired: core.serialization.boolean(),
+    zuoraId: core.serialization.property("zuora_id", core.serialization.string().optional()),
 });
 
 export declare namespace ZuoraNotification {
     export interface Raw {
-        created_at: string;
+        created_at?: string | null;
+        event: string;
         name: string;
-        zuora_id: string;
+        recorded: boolean;
+        retired: boolean;
+        zuora_id?: string | null;
     }
 }

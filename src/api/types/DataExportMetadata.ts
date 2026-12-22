@@ -5,6 +5,7 @@ import type * as Schematic from "../index";
 export type DataExportMetadata =
     | Schematic.DataExportMetadata.AuditLog
     | Schematic.DataExportMetadata.CompanyFeatureUsage
+    | Schematic.DataExportMetadata.Configuration
     | Schematic.DataExportMetadata.CreditBalance
     | Schematic.DataExportMetadata.CreditLedger
     | Schematic.DataExportMetadata.Event
@@ -17,6 +18,10 @@ export namespace DataExportMetadata {
 
     export interface CompanyFeatureUsage extends Schematic.CompanyFeatureUsageExportMetadata {
         exportType: "company-feature-usage";
+    }
+
+    export interface Configuration extends Schematic.ConfigurationExportMetadata {
+        exportType: "configuration";
     }
 
     export interface CreditBalance extends Schematic.CreditBalanceExportMetadata {

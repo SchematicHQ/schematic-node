@@ -38,6 +38,7 @@ export const BillingCreditView: core.serialization.ObjectSchema<
     pricePerUnitDecimal: core.serialization.property("price_per_unit_decimal", core.serialization.string().optional()),
     product: BillingProductRecordResponseData.optional(),
     singularName: core.serialization.property("singular_name", core.serialization.string().optional()),
+    unpriced: core.serialization.boolean(),
     updatedAt: core.serialization.property("updated_at", core.serialization.date()),
 });
 
@@ -63,6 +64,7 @@ export declare namespace BillingCreditView {
         price_per_unit_decimal?: string | null;
         product?: BillingProductRecordResponseData.Raw | null;
         singular_name?: string | null;
+        unpriced: boolean;
         updated_at: string;
     }
 }

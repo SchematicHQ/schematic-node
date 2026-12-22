@@ -10,6 +10,7 @@ export type { CreateBillingCreditRequestBody } from "./CreateBillingCreditReques
 export type { CreateCompanyCreditGrant } from "./CreateCompanyCreditGrant";
 export type { CreateCreditBundleRequestBody } from "./CreateCreditBundleRequestBody";
 export type { CreateCreditSpendPolicyRequestBody } from "./CreateCreditSpendPolicyRequestBody";
+export type { DeductCompanyCreditsRequestBody } from "./DeductCompanyCreditsRequestBody";
 export type { DeleteBillingPlanCreditGrantRequest } from "./DeleteBillingPlanCreditGrantRequest";
 export type { ExtendCreditLeaseRequestBody } from "./ExtendCreditLeaseRequestBody";
 export type { GetCreditBalanceTimeSeriesRequest } from "./GetCreditBalanceTimeSeriesRequest";

@@ -7,6 +7,8 @@ export interface BillingInvoiceDetailResponseData {
     amountDue: number;
     amountPaid: number;
     amountRemaining: number;
+    /** The company's billing profile that holds the invoice's contract. Null on a Stripe invoice. */
+    billingProfileId?: string;
     /** The collector's report on payment. Null on a draft and on a Stripe invoice. */
     collectionState?: Schematic.InvoiceCollectionState;
     collector?: Schematic.Collector;
@@ -37,6 +39,10 @@ export interface BillingInvoiceDetailResponseData {
     /** Null on a Stripe invoice. */
     periodStart?: Date;
     providerType: Schematic.BillingProviderType;
+    /** The invoice issued in place of this one when it was voided and reissued. */
+    replacedBy?: Schematic.BillingInvoiceReferenceResponseData;
+    /** The voided invoice this one was issued in place of. */
+    replaces?: Schematic.BillingInvoiceReferenceResponseData;
     settlements: Schematic.BillingInvoiceSettlementResponseData[];
     /** The company's balance before this invoice, in minor units. Below zero is credit applied to this invoice. */
     startingBalance: number;

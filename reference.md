@@ -3913,6 +3913,65 @@ await client.billing.markBillingInvoicePaid("invoice_id", {
 </dl>
 </details>
 
+<details><summary><code>client.billing.<a href="/src/api/resources/billing/client/Client.ts">updateInvoicePaymentOptions</a>(invoice_id, { ...params }) -> Schematic.UpdateInvoicePaymentOptionsResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.billing.updateInvoicePaymentOptions("invoice_id", {
+    collector: "external"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**invoice_id:** `string` — invoice_id
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Schematic.UpdateInvoicePaymentOptionsRequestBody` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BillingClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.billing.<a href="/src/api/resources/billing/client/Client.ts">downloadNativeInvoicePdf</a>(invoice_id) -> stream.Readable</code></summary>
 <dl>
 <dd>
@@ -3992,6 +4051,63 @@ await client.billing.voidNativeInvoice("invoice_id");
 <dd>
 
 **invoice_id:** `string` — invoice_id
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BillingClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.billing.<a href="/src/api/resources/billing/client/Client.ts">voidAndReissueInvoice</a>(invoice_id, { ...params }) -> Schematic.VoidAndReissueInvoiceResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.billing.voidAndReissueInvoice("invoice_id");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**invoice_id:** `string` — invoice_id
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Schematic.VoidAndReissueInvoiceRequestBody` 
     
 </dd>
 </dl>
@@ -4960,6 +5076,59 @@ await client.credits.countBillingCredits({
 <dd>
 
 **request:** `Schematic.CountBillingCreditsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CreditsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.credits.<a href="/src/api/resources/credits/client/Client.ts">deductCompanyCredits</a>({ ...params }) -> Schematic.DeductCompanyCreditsResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.credits.deductCompanyCredits({
+    companyId: "company_id",
+    creditId: "credit_id",
+    quantity: 1.1
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Schematic.DeductCompanyCreditsRequestBody` 
     
 </dd>
 </dl>
@@ -16766,6 +16935,65 @@ await client.integrationsapi.runIntegration("integration_id");
 </dl>
 </details>
 
+<details><summary><code>client.integrationsapi.<a href="/src/api/resources/integrationsapi/client/Client.ts">runIntegrationPartial</a>(integration_id, { ...params }) -> Schematic.RunIntegrationPartialResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.integrationsapi.runIntegrationPartial("integration_id", {
+    resourceTypes: ["resource_types"]
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**integration_id:** `string` — integration_id
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Schematic.RunIntegrationPartialRequestBody` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `IntegrationsapiClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.integrationsapi.<a href="/src/api/resources/integrationsapi/client/Client.ts">listIntegrations</a>({ ...params }) -> Schematic.ListIntegrationsResponse</code></summary>
 <dl>
 <dd>
@@ -17465,6 +17693,104 @@ await client.integrationsapi.getZuoraCalloutSigningSecret();
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `IntegrationsapiClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.integrationsapi.<a href="/src/api/resources/integrationsapi/client/Client.ts">deleteZuoraCallout</a>(event) -> Schematic.DeleteZuoraCalloutResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.integrationsapi.deleteZuoraCallout("event");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**event:** `string` — event
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `IntegrationsapiClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.integrationsapi.<a href="/src/api/resources/integrationsapi/client/Client.ts">retryZuoraCalloutSetup</a>({ ...params }) -> Schematic.RetryZuoraCalloutSetupResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.integrationsapi.retryZuoraCalloutSetup();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Schematic.RetryZuoraCalloutSetupRequestBody` 
+    
+</dd>
+</dl>
 
 <dl>
 <dd>

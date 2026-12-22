@@ -17,6 +17,7 @@ export * from "./CreateBillingCreditResponse";
 export * from "./CreateBillingPlanCreditGrantResponse";
 export * from "./CreateCreditBundleResponse";
 export * from "./CreateCreditSpendPolicyResponse";
+export * from "./DeductCompanyCreditsResponse";
 export * from "./DeleteBillingPlanCreditGrantParams";
 export * from "./DeleteBillingPlanCreditGrantResponse";
 export * from "./DeleteCreditBundleResponse";

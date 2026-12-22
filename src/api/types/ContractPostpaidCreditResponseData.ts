@@ -5,7 +5,10 @@ import type * as Schematic from "../index";
 export interface ContractPostpaidCreditResponseData {
     /** Whether owed counts against the contract's overdraft limit: only a credit priced in the contract's currency does. */
     countsTowardLimit: boolean;
+    /** Whether the credit has been deleted. Its overage is still owed. */
+    creditDeleted: boolean;
     creditId: string;
+    creditName: string;
     currency?: Schematic.Currency;
     /** Credits drawn past zero and not yet settled. */
     debt: number;
@@ -15,4 +18,6 @@ export interface ContractPostpaidCreditResponseData {
     owed?: number;
     /** What one credit past zero costs, in minor units of currency, as a decimal. Null when the credit has no rate. */
     ratePerUnit?: string;
+    /** Set when the credit's overage bills on a Zuora usage charge. */
+    zuora?: Schematic.ContractPostpaidZuoraResponseData;
 }

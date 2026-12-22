@@ -1,5 +1,6 @@
 export * from "./AssumeStripeInstalledResponse";
 export * from "./ClaimStripeSandboxKeysResponse";
+export * from "./DeleteZuoraCalloutResponse";
 export * from "./DeleteZuoraCreditBundleMappingResponse";
 export * from "./GetIntegrationWebhookUrlResponse";
 export * from "./GetStripeSandboxClaimLinkResponse";
@@ -16,6 +17,8 @@ export * from "./ListStripeSandboxCountriesResponse";
 export * from "./ListZuoraCreditBundleMappingsParams";
 export * from "./ListZuoraCreditBundleMappingsResponse";
 export * from "./LoadSampleDataSetResponse";
+export * from "./RetryZuoraCalloutSetupResponse";
+export * from "./RunIntegrationPartialResponse";
 export * from "./RunIntegrationResponse";
 export * from "./SetStripePaymentsOnlyResponse";
 export * from "./StartDataImportResponse";

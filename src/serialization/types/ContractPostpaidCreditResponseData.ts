@@ -3,6 +3,7 @@
 import type * as Schematic from "../../api/index";
 import * as core from "../../core";
 import type * as serializers from "../index";
+import { ContractPostpaidZuoraResponseData } from "./ContractPostpaidZuoraResponseData";
 import { Currency } from "./Currency";
 
 export const ContractPostpaidCreditResponseData: core.serialization.ObjectSchema<
@@ -10,22 +11,28 @@ export const ContractPostpaidCreditResponseData: core.serialization.ObjectSchema
     Schematic.ContractPostpaidCreditResponseData
 > = core.serialization.object({
     countsTowardLimit: core.serialization.property("counts_toward_limit", core.serialization.boolean()),
+    creditDeleted: core.serialization.property("credit_deleted", core.serialization.boolean()),
     creditId: core.serialization.property("credit_id", core.serialization.string()),
+    creditName: core.serialization.property("credit_name", core.serialization.string()),
     currency: Currency.optional(),
     debt: core.serialization.number(),
     grantCap: core.serialization.property("grant_cap", core.serialization.number().optional()),
     owed: core.serialization.number().optional(),
     ratePerUnit: core.serialization.property("rate_per_unit", core.serialization.string().optional()),
+    zuora: ContractPostpaidZuoraResponseData.optional(),
 });
 
 export declare namespace ContractPostpaidCreditResponseData {
     export interface Raw {
         counts_toward_limit: boolean;
+        credit_deleted: boolean;
         credit_id: string;
+        credit_name: string;
         currency?: Currency.Raw | null;
         debt: number;
         grant_cap?: number | null;
         owed?: number | null;
         rate_per_unit?: string | null;
+        zuora?: ContractPostpaidZuoraResponseData.Raw | null;
     }
 }

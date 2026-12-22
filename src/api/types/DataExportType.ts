@@ -3,6 +3,7 @@
 export const DataExportType = {
     AuditLog: "audit-log",
     CompanyFeatureUsage: "company-feature-usage",
+    Configuration: "configuration",
     CreditBalance: "credit-balance",
     CreditLedger: "credit-ledger",
     Event: "event",

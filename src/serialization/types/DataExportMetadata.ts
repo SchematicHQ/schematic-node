@@ -5,6 +5,7 @@ import * as core from "../../core";
 import type * as serializers from "../index";
 import { AuditLogExportMetadata } from "./AuditLogExportMetadata";
 import { CompanyFeatureUsageExportMetadata } from "./CompanyFeatureUsageExportMetadata";
+import { ConfigurationExportMetadata } from "./ConfigurationExportMetadata";
 import { CreditBalanceExportMetadata } from "./CreditBalanceExportMetadata";
 import { CreditLedgerExportMetadata } from "./CreditLedgerExportMetadata";
 import { EventExportMetadata } from "./EventExportMetadata";
@@ -17,6 +18,7 @@ export const DataExportMetadata: core.serialization.Schema<
     .union(core.serialization.discriminant("exportType", "export_type"), {
         "audit-log": AuditLogExportMetadata,
         "company-feature-usage": CompanyFeatureUsageExportMetadata,
+        configuration: ConfigurationExportMetadata,
         "credit-balance": CreditBalanceExportMetadata,
         "credit-ledger": CreditLedgerExportMetadata,
         event: EventExportMetadata,
@@ -31,6 +33,7 @@ export declare namespace DataExportMetadata {
     export type Raw =
         | DataExportMetadata.AuditLog
         | DataExportMetadata.CompanyFeatureUsage
+        | DataExportMetadata.Configuration
         | DataExportMetadata.CreditBalance
         | DataExportMetadata.CreditLedger
         | DataExportMetadata.Event
@@ -42,6 +45,10 @@ export declare namespace DataExportMetadata {
 
     export interface CompanyFeatureUsage extends CompanyFeatureUsageExportMetadata.Raw {
         export_type: "company-feature-usage";
+    }
+
+    export interface Configuration extends ConfigurationExportMetadata.Raw {
+        export_type: "configuration";
     }
 
     export interface CreditBalance extends CreditBalanceExportMetadata.Raw {

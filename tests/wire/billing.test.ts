@@ -5486,7 +5486,15 @@ describe("BillingClient", () => {
                 payment_gating_source: "contract",
                 payment_method_id: "payment_method_id",
                 postpaid: {
-                    credits: [{ counts_toward_limit: true, credit_id: "credit_id", debt: 1.1 }],
+                    credits: [
+                        {
+                            counts_toward_limit: true,
+                            credit_deleted: true,
+                            credit_id: "credit_id",
+                            credit_name: "credit_name",
+                            debt: 1.1,
+                        },
+                    ],
                     currency: "aed",
                     owed: 1000000,
                 },
@@ -5557,7 +5565,9 @@ describe("BillingClient", () => {
                     credits: [
                         {
                             countsTowardLimit: true,
+                            creditDeleted: true,
                             creditId: "credit_id",
+                            creditName: "credit_name",
                             debt: 1.1,
                         },
                     ],
@@ -6768,6 +6778,7 @@ describe("BillingClient", () => {
                     days_until_due: 1000000,
                     payment_gating: "default",
                     purchase_order: "purchase_order",
+                    seller: { tax_ids: [{ type: "ae_trn", value: "value" }] },
                 },
                 trial_end: "2024-01-15T09:30:00Z",
                 trial_end_setting: "cancel",
@@ -6865,6 +6876,14 @@ describe("BillingClient", () => {
                     daysUntilDue: 1000000,
                     paymentGating: "default",
                     purchaseOrder: "purchase_order",
+                    seller: {
+                        taxIds: [
+                            {
+                                type: "ae_trn",
+                                value: "value",
+                            },
+                        ],
+                    },
                 },
                 trialEnd: new Date("2024-01-15T09:30:00.000Z"),
                 trialEndSetting: "cancel",
@@ -8596,6 +8615,7 @@ describe("BillingClient", () => {
                 amount_due: 1000000,
                 amount_paid: 1000000,
                 amount_remaining: 1000000,
+                billing_profile_id: "billing_profile_id",
                 collection_state: "exported",
                 collector: "external",
                 company_id: "company_id",
@@ -8616,6 +8636,8 @@ describe("BillingClient", () => {
                 period_end: "2024-01-15T09:30:00Z",
                 period_start: "2024-01-15T09:30:00Z",
                 provider_type: "metronome",
+                replaced_by: { id: "id", number: "number" },
+                replaces: { id: "id", number: "number" },
                 settlements: [{ amount: 1000000, collector: "external", settled_at: "2024-01-15T09:30:00Z" }],
                 starting_balance: 1000000,
                 status: "draft",
@@ -8631,6 +8653,7 @@ describe("BillingClient", () => {
                     days_until_due: 1000000,
                     payment_gating: "default",
                     purchase_order: "purchase_order",
+                    seller: { tax_ids: [{ type: "ae_trn", value: "value" }] },
                 },
                 total: 1000000,
                 url: "url",
@@ -8652,6 +8675,7 @@ describe("BillingClient", () => {
                 amountDue: 1000000,
                 amountPaid: 1000000,
                 amountRemaining: 1000000,
+                billingProfileId: "billing_profile_id",
                 collectionState: "exported",
                 collector: "external",
                 companyId: "company_id",
@@ -8679,6 +8703,14 @@ describe("BillingClient", () => {
                 periodEnd: new Date("2024-01-15T09:30:00.000Z"),
                 periodStart: new Date("2024-01-15T09:30:00.000Z"),
                 providerType: "metronome",
+                replacedBy: {
+                    id: "id",
+                    number: "number",
+                },
+                replaces: {
+                    id: "id",
+                    number: "number",
+                },
                 settlements: [
                     {
                         amount: 1000000,
@@ -8707,6 +8739,14 @@ describe("BillingClient", () => {
                     daysUntilDue: 1000000,
                     paymentGating: "default",
                     purchaseOrder: "purchase_order",
+                    seller: {
+                        taxIds: [
+                            {
+                                type: "ae_trn",
+                                value: "value",
+                            },
+                        ],
+                    },
                 },
                 total: 1000000,
                 url: "url",
@@ -8802,6 +8842,7 @@ describe("BillingClient", () => {
                 amount_due: 1000000,
                 amount_paid: 1000000,
                 amount_remaining: 1000000,
+                billing_profile_id: "billing_profile_id",
                 collection_state: "exported",
                 collector: "external",
                 company_id: "company_id",
@@ -8822,6 +8863,8 @@ describe("BillingClient", () => {
                 period_end: "2024-01-15T09:30:00Z",
                 period_start: "2024-01-15T09:30:00Z",
                 provider_type: "metronome",
+                replaced_by: { id: "id", number: "number" },
+                replaces: { id: "id", number: "number" },
                 settlements: [{ amount: 1000000, collector: "external", settled_at: "2024-01-15T09:30:00Z" }],
                 starting_balance: 1000000,
                 status: "draft",
@@ -8837,6 +8880,7 @@ describe("BillingClient", () => {
                     days_until_due: 1000000,
                     payment_gating: "default",
                     purchase_order: "purchase_order",
+                    seller: { tax_ids: [{ type: "ae_trn", value: "value" }] },
                 },
                 total: 1000000,
                 url: "url",
@@ -8858,6 +8902,7 @@ describe("BillingClient", () => {
                 amountDue: 1000000,
                 amountPaid: 1000000,
                 amountRemaining: 1000000,
+                billingProfileId: "billing_profile_id",
                 collectionState: "exported",
                 collector: "external",
                 companyId: "company_id",
@@ -8885,6 +8930,14 @@ describe("BillingClient", () => {
                 periodEnd: new Date("2024-01-15T09:30:00.000Z"),
                 periodStart: new Date("2024-01-15T09:30:00.000Z"),
                 providerType: "metronome",
+                replacedBy: {
+                    id: "id",
+                    number: "number",
+                },
+                replaces: {
+                    id: "id",
+                    number: "number",
+                },
                 settlements: [
                     {
                         amount: 1000000,
@@ -8913,6 +8966,14 @@ describe("BillingClient", () => {
                     daysUntilDue: 1000000,
                     paymentGating: "default",
                     purchaseOrder: "purchase_order",
+                    seller: {
+                        taxIds: [
+                            {
+                                type: "ae_trn",
+                                value: "value",
+                            },
+                        ],
+                    },
                 },
                 total: 1000000,
                 url: "url",
@@ -9027,6 +9088,7 @@ describe("BillingClient", () => {
                 amount_due: 1000000,
                 amount_paid: 1000000,
                 amount_remaining: 1000000,
+                billing_profile_id: "billing_profile_id",
                 collection_state: "exported",
                 collector: "external",
                 company_id: "company_id",
@@ -9047,6 +9109,8 @@ describe("BillingClient", () => {
                 period_end: "2024-01-15T09:30:00Z",
                 period_start: "2024-01-15T09:30:00Z",
                 provider_type: "metronome",
+                replaced_by: { id: "id", number: "number" },
+                replaces: { id: "id", number: "number" },
                 settlements: [{ amount: 1000000, collector: "external", settled_at: "2024-01-15T09:30:00Z" }],
                 starting_balance: 1000000,
                 status: "draft",
@@ -9062,6 +9126,7 @@ describe("BillingClient", () => {
                     days_until_due: 1000000,
                     payment_gating: "default",
                     purchase_order: "purchase_order",
+                    seller: { tax_ids: [{ type: "ae_trn", value: "value" }] },
                 },
                 total: 1000000,
                 url: "url",
@@ -9083,6 +9148,7 @@ describe("BillingClient", () => {
                 amountDue: 1000000,
                 amountPaid: 1000000,
                 amountRemaining: 1000000,
+                billingProfileId: "billing_profile_id",
                 collectionState: "exported",
                 collector: "external",
                 companyId: "company_id",
@@ -9110,6 +9176,14 @@ describe("BillingClient", () => {
                 periodEnd: new Date("2024-01-15T09:30:00.000Z"),
                 periodStart: new Date("2024-01-15T09:30:00.000Z"),
                 providerType: "metronome",
+                replacedBy: {
+                    id: "id",
+                    number: "number",
+                },
+                replaces: {
+                    id: "id",
+                    number: "number",
+                },
                 settlements: [
                     {
                         amount: 1000000,
@@ -9138,6 +9212,14 @@ describe("BillingClient", () => {
                     daysUntilDue: 1000000,
                     paymentGating: "default",
                     purchaseOrder: "purchase_order",
+                    seller: {
+                        taxIds: [
+                            {
+                                type: "ae_trn",
+                                value: "value",
+                            },
+                        ],
+                    },
                 },
                 total: 1000000,
                 url: "url",
@@ -9252,6 +9334,7 @@ describe("BillingClient", () => {
                 amount_due: 1000000,
                 amount_paid: 1000000,
                 amount_remaining: 1000000,
+                billing_profile_id: "billing_profile_id",
                 collection_state: "exported",
                 collector: "external",
                 company_id: "company_id",
@@ -9272,6 +9355,8 @@ describe("BillingClient", () => {
                 period_end: "2024-01-15T09:30:00Z",
                 period_start: "2024-01-15T09:30:00Z",
                 provider_type: "metronome",
+                replaced_by: { id: "id", number: "number" },
+                replaces: { id: "id", number: "number" },
                 settlements: [{ amount: 1000000, collector: "external", settled_at: "2024-01-15T09:30:00Z" }],
                 starting_balance: 1000000,
                 status: "draft",
@@ -9287,6 +9372,7 @@ describe("BillingClient", () => {
                     days_until_due: 1000000,
                     payment_gating: "default",
                     purchase_order: "purchase_order",
+                    seller: { tax_ids: [{ type: "ae_trn", value: "value" }] },
                 },
                 total: 1000000,
                 url: "url",
@@ -9308,6 +9394,7 @@ describe("BillingClient", () => {
                 amountDue: 1000000,
                 amountPaid: 1000000,
                 amountRemaining: 1000000,
+                billingProfileId: "billing_profile_id",
                 collectionState: "exported",
                 collector: "external",
                 companyId: "company_id",
@@ -9335,6 +9422,14 @@ describe("BillingClient", () => {
                 periodEnd: new Date("2024-01-15T09:30:00.000Z"),
                 periodStart: new Date("2024-01-15T09:30:00.000Z"),
                 providerType: "metronome",
+                replacedBy: {
+                    id: "id",
+                    number: "number",
+                },
+                replaces: {
+                    id: "id",
+                    number: "number",
+                },
                 settlements: [
                     {
                         amount: 1000000,
@@ -9363,6 +9458,14 @@ describe("BillingClient", () => {
                     daysUntilDue: 1000000,
                     paymentGating: "default",
                     purchaseOrder: "purchase_order",
+                    seller: {
+                        taxIds: [
+                            {
+                                type: "ae_trn",
+                                value: "value",
+                            },
+                        ],
+                    },
                 },
                 total: 1000000,
                 url: "url",
@@ -9477,6 +9580,7 @@ describe("BillingClient", () => {
                 amount_due: 1000000,
                 amount_paid: 1000000,
                 amount_remaining: 1000000,
+                billing_profile_id: "billing_profile_id",
                 collection_state: "exported",
                 collector: "external",
                 company_id: "company_id",
@@ -9497,6 +9601,8 @@ describe("BillingClient", () => {
                 period_end: "2024-01-15T09:30:00Z",
                 period_start: "2024-01-15T09:30:00Z",
                 provider_type: "metronome",
+                replaced_by: { id: "id", number: "number" },
+                replaces: { id: "id", number: "number" },
                 settlements: [{ amount: 1000000, collector: "external", settled_at: "2024-01-15T09:30:00Z" }],
                 starting_balance: 1000000,
                 status: "draft",
@@ -9512,6 +9618,7 @@ describe("BillingClient", () => {
                     days_until_due: 1000000,
                     payment_gating: "default",
                     purchase_order: "purchase_order",
+                    seller: { tax_ids: [{ type: "ae_trn", value: "value" }] },
                 },
                 total: 1000000,
                 url: "url",
@@ -9533,6 +9640,7 @@ describe("BillingClient", () => {
                 amountDue: 1000000,
                 amountPaid: 1000000,
                 amountRemaining: 1000000,
+                billingProfileId: "billing_profile_id",
                 collectionState: "exported",
                 collector: "external",
                 companyId: "company_id",
@@ -9560,6 +9668,14 @@ describe("BillingClient", () => {
                 periodEnd: new Date("2024-01-15T09:30:00.000Z"),
                 periodStart: new Date("2024-01-15T09:30:00.000Z"),
                 providerType: "metronome",
+                replacedBy: {
+                    id: "id",
+                    number: "number",
+                },
+                replaces: {
+                    id: "id",
+                    number: "number",
+                },
                 settlements: [
                     {
                         amount: 1000000,
@@ -9588,6 +9704,14 @@ describe("BillingClient", () => {
                     daysUntilDue: 1000000,
                     paymentGating: "default",
                     purchaseOrder: "purchase_order",
+                    seller: {
+                        taxIds: [
+                            {
+                                type: "ae_trn",
+                                value: "value",
+                            },
+                        ],
+                    },
                 },
                 total: 1000000,
                 url: "url",
@@ -9702,6 +9826,7 @@ describe("BillingClient", () => {
                 amount_due: 1000000,
                 amount_paid: 1000000,
                 amount_remaining: 1000000,
+                billing_profile_id: "billing_profile_id",
                 collection_state: "exported",
                 collector: "external",
                 company_id: "company_id",
@@ -9722,6 +9847,8 @@ describe("BillingClient", () => {
                 period_end: "2024-01-15T09:30:00Z",
                 period_start: "2024-01-15T09:30:00Z",
                 provider_type: "metronome",
+                replaced_by: { id: "id", number: "number" },
+                replaces: { id: "id", number: "number" },
                 settlements: [{ amount: 1000000, collector: "external", settled_at: "2024-01-15T09:30:00Z" }],
                 starting_balance: 1000000,
                 status: "draft",
@@ -9737,6 +9864,7 @@ describe("BillingClient", () => {
                     days_until_due: 1000000,
                     payment_gating: "default",
                     purchase_order: "purchase_order",
+                    seller: { tax_ids: [{ type: "ae_trn", value: "value" }] },
                 },
                 total: 1000000,
                 url: "url",
@@ -9761,6 +9889,7 @@ describe("BillingClient", () => {
                 amountDue: 1000000,
                 amountPaid: 1000000,
                 amountRemaining: 1000000,
+                billingProfileId: "billing_profile_id",
                 collectionState: "exported",
                 collector: "external",
                 companyId: "company_id",
@@ -9788,6 +9917,14 @@ describe("BillingClient", () => {
                 periodEnd: new Date("2024-01-15T09:30:00.000Z"),
                 periodStart: new Date("2024-01-15T09:30:00.000Z"),
                 providerType: "metronome",
+                replacedBy: {
+                    id: "id",
+                    number: "number",
+                },
+                replaces: {
+                    id: "id",
+                    number: "number",
+                },
                 settlements: [
                     {
                         amount: 1000000,
@@ -9816,6 +9953,14 @@ describe("BillingClient", () => {
                     daysUntilDue: 1000000,
                     paymentGating: "default",
                     purchaseOrder: "purchase_order",
+                    seller: {
+                        taxIds: [
+                            {
+                                type: "ae_trn",
+                                value: "value",
+                            },
+                        ],
+                    },
                 },
                 total: 1000000,
                 url: "url",
@@ -9936,15 +10081,16 @@ describe("BillingClient", () => {
         }).rejects.toThrow(Schematic.InternalServerError);
     });
 
-    test("voidNativeInvoice (1)", async () => {
+    test("updateInvoicePaymentOptions (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
-
+        const rawRequestBody = { collector: "external" };
         const rawResponseBody = {
             data: {
                 amount_due: 1000000,
                 amount_paid: 1000000,
                 amount_remaining: 1000000,
+                billing_profile_id: "billing_profile_id",
                 collection_state: "exported",
                 collector: "external",
                 company_id: "company_id",
@@ -9965,6 +10111,8 @@ describe("BillingClient", () => {
                 period_end: "2024-01-15T09:30:00Z",
                 period_start: "2024-01-15T09:30:00Z",
                 provider_type: "metronome",
+                replaced_by: { id: "id", number: "number" },
+                replaces: { id: "id", number: "number" },
                 settlements: [{ amount: 1000000, collector: "external", settled_at: "2024-01-15T09:30:00Z" }],
                 starting_balance: 1000000,
                 status: "draft",
@@ -9980,6 +10128,7 @@ describe("BillingClient", () => {
                     days_until_due: 1000000,
                     payment_gating: "default",
                     purchase_order: "purchase_order",
+                    seller: { tax_ids: [{ type: "ae_trn", value: "value" }] },
                 },
                 total: 1000000,
                 url: "url",
@@ -9989,18 +10138,22 @@ describe("BillingClient", () => {
 
         server
             .mockEndpoint()
-            .post("/invoices/invoice_id/void")
+            .post("/invoices/invoice_id/payment-options")
+            .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(200)
             .jsonBody(rawResponseBody)
             .build();
 
-        const response = await client.billing.voidNativeInvoice("invoice_id");
+        const response = await client.billing.updateInvoicePaymentOptions("invoice_id", {
+            collector: "external",
+        });
         expect(response).toEqual({
             data: {
                 amountDue: 1000000,
                 amountPaid: 1000000,
                 amountRemaining: 1000000,
+                billingProfileId: "billing_profile_id",
                 collectionState: "exported",
                 collector: "external",
                 companyId: "company_id",
@@ -10028,6 +10181,14 @@ describe("BillingClient", () => {
                 periodEnd: new Date("2024-01-15T09:30:00.000Z"),
                 periodStart: new Date("2024-01-15T09:30:00.000Z"),
                 providerType: "metronome",
+                replacedBy: {
+                    id: "id",
+                    number: "number",
+                },
+                replaces: {
+                    id: "id",
+                    number: "number",
+                },
                 settlements: [
                     {
                         amount: 1000000,
@@ -10056,6 +10217,275 @@ describe("BillingClient", () => {
                     daysUntilDue: 1000000,
                     paymentGating: "default",
                     purchaseOrder: "purchase_order",
+                    seller: {
+                        taxIds: [
+                            {
+                                type: "ae_trn",
+                                value: "value",
+                            },
+                        ],
+                    },
+                },
+                total: 1000000,
+                url: "url",
+            },
+            params: {
+                key: "value",
+            },
+        });
+    });
+
+    test("updateInvoicePaymentOptions (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { collector: "external" };
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/invoices/invoice_id/payment-options")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.updateInvoicePaymentOptions("invoice_id", {
+                collector: "external",
+            });
+        }).rejects.toThrow(Schematic.BadRequestError);
+    });
+
+    test("updateInvoicePaymentOptions (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { collector: "external" };
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/invoices/invoice_id/payment-options")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.updateInvoicePaymentOptions("invoice_id", {
+                collector: "external",
+            });
+        }).rejects.toThrow(Schematic.UnauthorizedError);
+    });
+
+    test("updateInvoicePaymentOptions (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { collector: "external" };
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/invoices/invoice_id/payment-options")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.updateInvoicePaymentOptions("invoice_id", {
+                collector: "external",
+            });
+        }).rejects.toThrow(Schematic.ForbiddenError);
+    });
+
+    test("updateInvoicePaymentOptions (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { collector: "external" };
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/invoices/invoice_id/payment-options")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.updateInvoicePaymentOptions("invoice_id", {
+                collector: "external",
+            });
+        }).rejects.toThrow(Schematic.NotFoundError);
+    });
+
+    test("updateInvoicePaymentOptions (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { collector: "external" };
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/invoices/invoice_id/payment-options")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.updateInvoicePaymentOptions("invoice_id", {
+                collector: "external",
+            });
+        }).rejects.toThrow(Schematic.InternalServerError);
+    });
+
+    test("voidNativeInvoice (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {
+            data: {
+                amount_due: 1000000,
+                amount_paid: 1000000,
+                amount_remaining: 1000000,
+                billing_profile_id: "billing_profile_id",
+                collection_state: "exported",
+                collector: "external",
+                company_id: "company_id",
+                contract_id: "contract_id",
+                created_at: "2024-01-15T09:30:00Z",
+                currency: "aed",
+                discount: 1000000,
+                document_state: "credited",
+                due_at: "2024-01-15T09:30:00Z",
+                ending_balance: 1000000,
+                external_id: "external_id",
+                finalized_at: "2024-01-15T09:30:00Z",
+                id: "id",
+                lines: [{ amount: 1000000, charge_ids: ["charge_ids"], kind: "adjustment", taxable: true }],
+                number: "number",
+                payment_method_id: "payment_method_id",
+                pdf_url: "pdf_url",
+                period_end: "2024-01-15T09:30:00Z",
+                period_start: "2024-01-15T09:30:00Z",
+                provider_type: "metronome",
+                replaced_by: { id: "id", number: "number" },
+                replaces: { id: "id", number: "number" },
+                settlements: [{ amount: 1000000, collector: "external", settled_at: "2024-01-15T09:30:00Z" }],
+                starting_balance: 1000000,
+                status: "draft",
+                subscription_external_id: "subscription_external_id",
+                subscription_id: "subscription_id",
+                subtotal: 1000000,
+                tax: 1000000,
+                terms: {
+                    billing_details: { tax_ids: [{ type: "ae_trn", value: "value" }] },
+                    collection_method: "charge_automatically",
+                    collector: "external",
+                    currency: "aed",
+                    days_until_due: 1000000,
+                    payment_gating: "default",
+                    purchase_order: "purchase_order",
+                    seller: { tax_ids: [{ type: "ae_trn", value: "value" }] },
+                },
+                total: 1000000,
+                url: "url",
+            },
+            params: { key: "value" },
+        };
+
+        server
+            .mockEndpoint()
+            .post("/invoices/invoice_id/void")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.billing.voidNativeInvoice("invoice_id");
+        expect(response).toEqual({
+            data: {
+                amountDue: 1000000,
+                amountPaid: 1000000,
+                amountRemaining: 1000000,
+                billingProfileId: "billing_profile_id",
+                collectionState: "exported",
+                collector: "external",
+                companyId: "company_id",
+                contractId: "contract_id",
+                createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                currency: "aed",
+                discount: 1000000,
+                documentState: "credited",
+                dueAt: new Date("2024-01-15T09:30:00.000Z"),
+                endingBalance: 1000000,
+                externalId: "external_id",
+                finalizedAt: new Date("2024-01-15T09:30:00.000Z"),
+                id: "id",
+                lines: [
+                    {
+                        amount: 1000000,
+                        chargeIds: ["charge_ids"],
+                        kind: "adjustment",
+                        taxable: true,
+                    },
+                ],
+                number: "number",
+                paymentMethodId: "payment_method_id",
+                pdfUrl: "pdf_url",
+                periodEnd: new Date("2024-01-15T09:30:00.000Z"),
+                periodStart: new Date("2024-01-15T09:30:00.000Z"),
+                providerType: "metronome",
+                replacedBy: {
+                    id: "id",
+                    number: "number",
+                },
+                replaces: {
+                    id: "id",
+                    number: "number",
+                },
+                settlements: [
+                    {
+                        amount: 1000000,
+                        collector: "external",
+                        settledAt: new Date("2024-01-15T09:30:00.000Z"),
+                    },
+                ],
+                startingBalance: 1000000,
+                status: "draft",
+                subscriptionExternalId: "subscription_external_id",
+                subscriptionId: "subscription_id",
+                subtotal: 1000000,
+                tax: 1000000,
+                terms: {
+                    billingDetails: {
+                        taxIds: [
+                            {
+                                type: "ae_trn",
+                                value: "value",
+                            },
+                        ],
+                    },
+                    collectionMethod: "charge_automatically",
+                    collector: "external",
+                    currency: "aed",
+                    daysUntilDue: 1000000,
+                    paymentGating: "default",
+                    purchaseOrder: "purchase_order",
+                    seller: {
+                        taxIds: [
+                            {
+                                type: "ae_trn",
+                                value: "value",
+                            },
+                        ],
+                    },
                 },
                 total: 1000000,
                 url: "url",
@@ -10158,6 +10588,258 @@ describe("BillingClient", () => {
 
         await expect(async () => {
             return await client.billing.voidNativeInvoice("invoice_id");
+        }).rejects.toThrow(Schematic.InternalServerError);
+    });
+
+    test("voidAndReissueInvoice (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = {};
+        const rawResponseBody = {
+            data: {
+                amount_due: 1000000,
+                amount_paid: 1000000,
+                amount_remaining: 1000000,
+                billing_profile_id: "billing_profile_id",
+                collection_state: "exported",
+                collector: "external",
+                company_id: "company_id",
+                contract_id: "contract_id",
+                created_at: "2024-01-15T09:30:00Z",
+                currency: "aed",
+                discount: 1000000,
+                document_state: "credited",
+                due_at: "2024-01-15T09:30:00Z",
+                ending_balance: 1000000,
+                external_id: "external_id",
+                finalized_at: "2024-01-15T09:30:00Z",
+                id: "id",
+                lines: [{ amount: 1000000, charge_ids: ["charge_ids"], kind: "adjustment", taxable: true }],
+                number: "number",
+                payment_method_id: "payment_method_id",
+                pdf_url: "pdf_url",
+                period_end: "2024-01-15T09:30:00Z",
+                period_start: "2024-01-15T09:30:00Z",
+                provider_type: "metronome",
+                replaced_by: { id: "id", number: "number" },
+                replaces: { id: "id", number: "number" },
+                settlements: [{ amount: 1000000, collector: "external", settled_at: "2024-01-15T09:30:00Z" }],
+                starting_balance: 1000000,
+                status: "draft",
+                subscription_external_id: "subscription_external_id",
+                subscription_id: "subscription_id",
+                subtotal: 1000000,
+                tax: 1000000,
+                terms: {
+                    billing_details: { tax_ids: [{ type: "ae_trn", value: "value" }] },
+                    collection_method: "charge_automatically",
+                    collector: "external",
+                    currency: "aed",
+                    days_until_due: 1000000,
+                    payment_gating: "default",
+                    purchase_order: "purchase_order",
+                    seller: { tax_ids: [{ type: "ae_trn", value: "value" }] },
+                },
+                total: 1000000,
+                url: "url",
+            },
+            params: { key: "value" },
+        };
+
+        server
+            .mockEndpoint()
+            .post("/invoices/invoice_id/void-and-reissue")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.billing.voidAndReissueInvoice("invoice_id");
+        expect(response).toEqual({
+            data: {
+                amountDue: 1000000,
+                amountPaid: 1000000,
+                amountRemaining: 1000000,
+                billingProfileId: "billing_profile_id",
+                collectionState: "exported",
+                collector: "external",
+                companyId: "company_id",
+                contractId: "contract_id",
+                createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                currency: "aed",
+                discount: 1000000,
+                documentState: "credited",
+                dueAt: new Date("2024-01-15T09:30:00.000Z"),
+                endingBalance: 1000000,
+                externalId: "external_id",
+                finalizedAt: new Date("2024-01-15T09:30:00.000Z"),
+                id: "id",
+                lines: [
+                    {
+                        amount: 1000000,
+                        chargeIds: ["charge_ids"],
+                        kind: "adjustment",
+                        taxable: true,
+                    },
+                ],
+                number: "number",
+                paymentMethodId: "payment_method_id",
+                pdfUrl: "pdf_url",
+                periodEnd: new Date("2024-01-15T09:30:00.000Z"),
+                periodStart: new Date("2024-01-15T09:30:00.000Z"),
+                providerType: "metronome",
+                replacedBy: {
+                    id: "id",
+                    number: "number",
+                },
+                replaces: {
+                    id: "id",
+                    number: "number",
+                },
+                settlements: [
+                    {
+                        amount: 1000000,
+                        collector: "external",
+                        settledAt: new Date("2024-01-15T09:30:00.000Z"),
+                    },
+                ],
+                startingBalance: 1000000,
+                status: "draft",
+                subscriptionExternalId: "subscription_external_id",
+                subscriptionId: "subscription_id",
+                subtotal: 1000000,
+                tax: 1000000,
+                terms: {
+                    billingDetails: {
+                        taxIds: [
+                            {
+                                type: "ae_trn",
+                                value: "value",
+                            },
+                        ],
+                    },
+                    collectionMethod: "charge_automatically",
+                    collector: "external",
+                    currency: "aed",
+                    daysUntilDue: 1000000,
+                    paymentGating: "default",
+                    purchaseOrder: "purchase_order",
+                    seller: {
+                        taxIds: [
+                            {
+                                type: "ae_trn",
+                                value: "value",
+                            },
+                        ],
+                    },
+                },
+                total: 1000000,
+                url: "url",
+            },
+            params: {
+                key: "value",
+            },
+        });
+    });
+
+    test("voidAndReissueInvoice (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = {};
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/invoices/invoice_id/void-and-reissue")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.voidAndReissueInvoice("invoice_id");
+        }).rejects.toThrow(Schematic.BadRequestError);
+    });
+
+    test("voidAndReissueInvoice (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = {};
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/invoices/invoice_id/void-and-reissue")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.voidAndReissueInvoice("invoice_id");
+        }).rejects.toThrow(Schematic.UnauthorizedError);
+    });
+
+    test("voidAndReissueInvoice (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = {};
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/invoices/invoice_id/void-and-reissue")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.voidAndReissueInvoice("invoice_id");
+        }).rejects.toThrow(Schematic.ForbiddenError);
+    });
+
+    test("voidAndReissueInvoice (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = {};
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/invoices/invoice_id/void-and-reissue")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.voidAndReissueInvoice("invoice_id");
+        }).rejects.toThrow(Schematic.NotFoundError);
+    });
+
+    test("voidAndReissueInvoice (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = {};
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/invoices/invoice_id/void-and-reissue")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.billing.voidAndReissueInvoice("invoice_id");
         }).rejects.toThrow(Schematic.InternalServerError);
     });
 

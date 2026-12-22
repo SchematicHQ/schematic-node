@@ -119,6 +119,157 @@ describe("IntegrationsapiClient", () => {
         }).rejects.toThrow(Schematic.InternalServerError);
     });
 
+    test("runIntegrationPartial (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { resource_types: ["resource_types"] };
+        const rawResponseBody = {
+            data: {
+                created_at: "2024-01-15T09:30:00Z",
+                id: "id",
+                state: "active",
+                type: "clerk",
+                updated_at: "2024-01-15T09:30:00Z",
+            },
+            params: { key: "value" },
+        };
+
+        server
+            .mockEndpoint()
+            .post("/integration/start/integration_id/partial")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.integrationsapi.runIntegrationPartial("integration_id", {
+            resourceTypes: ["resource_types"],
+        });
+        expect(response).toEqual({
+            data: {
+                createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                id: "id",
+                state: "active",
+                type: "clerk",
+                updatedAt: new Date("2024-01-15T09:30:00.000Z"),
+            },
+            params: {
+                key: "value",
+            },
+        });
+    });
+
+    test("runIntegrationPartial (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { resource_types: ["resource_types", "resource_types"] };
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/integration/start/integration_id/partial")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrationsapi.runIntegrationPartial("integration_id", {
+                resourceTypes: ["resource_types", "resource_types"],
+            });
+        }).rejects.toThrow(Schematic.BadRequestError);
+    });
+
+    test("runIntegrationPartial (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { resource_types: ["resource_types", "resource_types"] };
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/integration/start/integration_id/partial")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrationsapi.runIntegrationPartial("integration_id", {
+                resourceTypes: ["resource_types", "resource_types"],
+            });
+        }).rejects.toThrow(Schematic.UnauthorizedError);
+    });
+
+    test("runIntegrationPartial (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { resource_types: ["resource_types", "resource_types"] };
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/integration/start/integration_id/partial")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrationsapi.runIntegrationPartial("integration_id", {
+                resourceTypes: ["resource_types", "resource_types"],
+            });
+        }).rejects.toThrow(Schematic.ForbiddenError);
+    });
+
+    test("runIntegrationPartial (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { resource_types: ["resource_types", "resource_types"] };
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/integration/start/integration_id/partial")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrationsapi.runIntegrationPartial("integration_id", {
+                resourceTypes: ["resource_types", "resource_types"],
+            });
+        }).rejects.toThrow(Schematic.NotFoundError);
+    });
+
+    test("runIntegrationPartial (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = { resource_types: ["resource_types", "resource_types"] };
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/integration/start/integration_id/partial")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrationsapi.runIntegrationPartial("integration_id", {
+                resourceTypes: ["resource_types", "resource_types"],
+            });
+        }).rejects.toThrow(Schematic.InternalServerError);
+    });
+
     test("listIntegrations (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
@@ -2229,6 +2380,278 @@ describe("IntegrationsapiClient", () => {
         }).rejects.toThrow(Schematic.InternalServerError);
     });
 
+    test("deleteZuoraCallout (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { data: { deleted: true }, params: { key: "value" } };
+
+        server
+            .mockEndpoint()
+            .delete("/integrations/zuora/callouts/event")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.integrationsapi.deleteZuoraCallout("event");
+        expect(response).toEqual({
+            data: {
+                deleted: true,
+            },
+            params: {
+                key: "value",
+            },
+        });
+    });
+
+    test("deleteZuoraCallout (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .delete("/integrations/zuora/callouts/event")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrationsapi.deleteZuoraCallout("event");
+        }).rejects.toThrow(Schematic.BadRequestError);
+    });
+
+    test("deleteZuoraCallout (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .delete("/integrations/zuora/callouts/event")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrationsapi.deleteZuoraCallout("event");
+        }).rejects.toThrow(Schematic.UnauthorizedError);
+    });
+
+    test("deleteZuoraCallout (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .delete("/integrations/zuora/callouts/event")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrationsapi.deleteZuoraCallout("event");
+        }).rejects.toThrow(Schematic.ForbiddenError);
+    });
+
+    test("deleteZuoraCallout (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .delete("/integrations/zuora/callouts/event")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrationsapi.deleteZuoraCallout("event");
+        }).rejects.toThrow(Schematic.NotFoundError);
+    });
+
+    test("deleteZuoraCallout (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .delete("/integrations/zuora/callouts/event")
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrationsapi.deleteZuoraCallout("event");
+        }).rejects.toThrow(Schematic.InternalServerError);
+    });
+
+    test("retryZuoraCalloutSetup (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = {};
+        const rawResponseBody = {
+            data: {
+                notifications: [{ event: "event", name: "name", recorded: true, retired: true }],
+                setup_error: {
+                    events: ["events"],
+                    failed_at: "2024-01-15T09:30:00Z",
+                    message: "message",
+                    reasons: ["reasons"],
+                    status_code: 1000000,
+                },
+            },
+            params: { key: "value" },
+        };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/zuora/callouts/setup")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.integrationsapi.retryZuoraCalloutSetup();
+        expect(response).toEqual({
+            data: {
+                notifications: [
+                    {
+                        event: "event",
+                        name: "name",
+                        recorded: true,
+                        retired: true,
+                    },
+                ],
+                setupError: {
+                    events: ["events"],
+                    failedAt: new Date("2024-01-15T09:30:00.000Z"),
+                    message: "message",
+                    reasons: ["reasons"],
+                    statusCode: 1000000,
+                },
+            },
+            params: {
+                key: "value",
+            },
+        });
+    });
+
+    test("retryZuoraCalloutSetup (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = {};
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/zuora/callouts/setup")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrationsapi.retryZuoraCalloutSetup();
+        }).rejects.toThrow(Schematic.BadRequestError);
+    });
+
+    test("retryZuoraCalloutSetup (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = {};
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/zuora/callouts/setup")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrationsapi.retryZuoraCalloutSetup();
+        }).rejects.toThrow(Schematic.UnauthorizedError);
+    });
+
+    test("retryZuoraCalloutSetup (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = {};
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/zuora/callouts/setup")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrationsapi.retryZuoraCalloutSetup();
+        }).rejects.toThrow(Schematic.ForbiddenError);
+    });
+
+    test("retryZuoraCalloutSetup (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = {};
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/zuora/callouts/setup")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrationsapi.retryZuoraCalloutSetup();
+        }).rejects.toThrow(Schematic.NotFoundError);
+    });
+
+    test("retryZuoraCalloutSetup (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
+        const rawRequestBody = {};
+        const rawResponseBody = { error: "error" };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/zuora/callouts/setup")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(500)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrationsapi.retryZuoraCalloutSetup();
+        }).rejects.toThrow(Schematic.InternalServerError);
+    });
+
     test("listZuoraCreditBundleMappings (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
@@ -2677,7 +3100,16 @@ describe("IntegrationsapiClient", () => {
 
         const rawResponseBody = {
             data: {
-                callouts: { last_received_at: "2024-01-15T09:30:00Z", stale: true },
+                callouts: {
+                    last_received_at: "2024-01-15T09:30:00Z",
+                    setup_error: {
+                        events: ["events"],
+                        failed_at: "2024-01-15T09:30:00Z",
+                        message: "message",
+                        reasons: ["reasons"],
+                    },
+                    stale: true,
+                },
                 checked_at: "2024-01-15T09:30:00Z",
                 healthy: true,
                 message: "message",
@@ -2698,6 +3130,12 @@ describe("IntegrationsapiClient", () => {
             data: {
                 callouts: {
                     lastReceivedAt: new Date("2024-01-15T09:30:00.000Z"),
+                    setupError: {
+                        events: ["events"],
+                        failedAt: new Date("2024-01-15T09:30:00.000Z"),
+                        message: "message",
+                        reasons: ["reasons"],
+                    },
                     stale: true,
                 },
                 checkedAt: new Date("2024-01-15T09:30:00.000Z"),
@@ -2791,7 +3229,7 @@ describe("IntegrationsapiClient", () => {
         const client = new SchematicClient({ maxRetries: 0, apiKey: "test", environment: server.baseUrl });
 
         const rawResponseBody = {
-            data: { notifications: [{ created_at: "2024-01-15T09:30:00Z", name: "name", zuora_id: "zuora_id" }] },
+            data: { notifications: [{ event: "event", name: "name", recorded: true, retired: true }] },
             params: { key: "value" },
         };
 
@@ -2808,9 +3246,10 @@ describe("IntegrationsapiClient", () => {
             data: {
                 notifications: [
                     {
-                        createdAt: new Date("2024-01-15T09:30:00.000Z"),
+                        event: "event",
                         name: "name",
-                        zuoraId: "zuora_id",
+                        recorded: true,
+                        retired: true,
                     },
                 ],
             },

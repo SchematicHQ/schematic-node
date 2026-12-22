@@ -3,10 +3,12 @@
 import type * as Schematic from "../../api/index";
 import * as core from "../../core";
 import type * as serializers from "../index";
+import { EventBodyTrackCost } from "./EventBodyTrackCost";
 
 export const EventBodyTrack: core.serialization.ObjectSchema<serializers.EventBodyTrack.Raw, Schematic.EventBodyTrack> =
     core.serialization.object({
         company: core.serialization.record(core.serialization.string(), core.serialization.string()).optional(),
+        cost: EventBodyTrackCost.optional(),
         event: core.serialization.string(),
         leaseId: core.serialization.property("lease_id", core.serialization.string().optional()),
         quantity: core.serialization.number().optional(),
@@ -18,6 +20,7 @@ export const EventBodyTrack: core.serialization.ObjectSchema<serializers.EventBo
 export declare namespace EventBodyTrack {
     export interface Raw {
         company?: Record<string, string> | null;
+        cost?: EventBodyTrackCost.Raw | null;
         event: string;
         lease_id?: string | null;
         quantity?: number | null;

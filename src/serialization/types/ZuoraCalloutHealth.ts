@@ -3,18 +3,21 @@
 import type * as Schematic from "../../api/index";
 import * as core from "../../core";
 import type * as serializers from "../index";
+import { ZuoraCalloutSetupError } from "./ZuoraCalloutSetupError";
 
 export const ZuoraCalloutHealth: core.serialization.ObjectSchema<
     serializers.ZuoraCalloutHealth.Raw,
     Schematic.ZuoraCalloutHealth
 > = core.serialization.object({
     lastReceivedAt: core.serialization.property("last_received_at", core.serialization.date().optional()),
+    setupError: core.serialization.property("setup_error", ZuoraCalloutSetupError.optional()),
     stale: core.serialization.boolean(),
 });
 
 export declare namespace ZuoraCalloutHealth {
     export interface Raw {
         last_received_at?: string | null;
+        setup_error?: ZuoraCalloutSetupError.Raw | null;
         stale: boolean;
     }
 }

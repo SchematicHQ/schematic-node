@@ -11,4 +11,6 @@ export interface BillingInvoiceTermsResponseData {
     daysUntilDue?: number;
     paymentGating: Schematic.PaymentGating;
     purchaseOrder?: string;
+    /** Who invoices come from. On an invoice, these are the business details copied when it was finalized. Null when the billing settings hold none. */
+    seller?: Schematic.BusinessDetailsResponseData;
 }

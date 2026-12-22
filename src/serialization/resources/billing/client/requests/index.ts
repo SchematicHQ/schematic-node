@@ -12,3 +12,5 @@ export { StartCompanyTrialRequestBody } from "./StartCompanyTrialRequestBody";
 export { UpdateBillingSettingsRequestBody } from "./UpdateBillingSettingsRequestBody";
 export { UpdateCompanyBillingProfileRequestBody } from "./UpdateCompanyBillingProfileRequestBody";
 export { UpdateCompanyTrialRequestBody } from "./UpdateCompanyTrialRequestBody";
+export { UpdateInvoicePaymentOptionsRequestBody } from "./UpdateInvoicePaymentOptionsRequestBody";
+export { VoidAndReissueInvoiceRequestBody } from "./VoidAndReissueInvoiceRequestBody";

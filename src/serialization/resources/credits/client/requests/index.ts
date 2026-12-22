@@ -3,6 +3,7 @@ export { CreateBillingCreditRequestBody } from "./CreateBillingCreditRequestBody
 export { CreateCompanyCreditGrant } from "./CreateCompanyCreditGrant";
 export { CreateCreditBundleRequestBody } from "./CreateCreditBundleRequestBody";
 export { CreateCreditSpendPolicyRequestBody } from "./CreateCreditSpendPolicyRequestBody";
+export { DeductCompanyCreditsRequestBody } from "./DeductCompanyCreditsRequestBody";
 export { ExtendCreditLeaseRequestBody } from "./ExtendCreditLeaseRequestBody";
 export { ReserveCreditsRequestBody } from "./ReserveCreditsRequestBody";
 export { SaveCompanyCreditOverdraftRequestBody } from "./SaveCompanyCreditOverdraftRequestBody";
