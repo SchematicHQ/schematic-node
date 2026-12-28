@@ -6,6 +6,7 @@ import type * as serializers from "../index";
 import { BillingCollectionMethod } from "./BillingCollectionMethod";
 import { BillingSubscriptionTrialEndSetting } from "./BillingSubscriptionTrialEndSetting";
 import { CheckoutFieldValue } from "./CheckoutFieldValue";
+import { Collector } from "./Collector";
 import { CustomerBillingAddress } from "./CustomerBillingAddress";
 import { CustomPlanActivationStrategy } from "./CustomPlanActivationStrategy";
 import { MigrationProrationBehavior } from "./MigrationProrationBehavior";
@@ -29,6 +30,7 @@ export const PublishPlanVersionRequestBody: core.serialization.ObjectSchema<
     billingEntityId: core.serialization.property("billing_entity_id", core.serialization.string().optional()),
     billingStartDate: core.serialization.property("billing_start_date", core.serialization.date().optional()),
     collectionMethod: core.serialization.property("collection_method", BillingCollectionMethod.optional()),
+    collector: Collector.optional(),
     couponExternalId: core.serialization.property("coupon_external_id", core.serialization.string().optional()),
     customFieldValues: core.serialization.property(
         "custom_field_values",
@@ -43,15 +45,18 @@ export const PublishPlanVersionRequestBody: core.serialization.ObjectSchema<
         core.serialization.list(core.serialization.string()),
     ),
     gatingDays: core.serialization.property("gating_days", core.serialization.number().optional()),
+    legalName: core.serialization.property("legal_name", core.serialization.string().optional()),
     migrationStrategy: core.serialization.property("migration_strategy", PlanVersionMigrationStrategy),
     paymentGating: core.serialization.property("payment_gating", PaymentGating.optional()),
     phone: core.serialization.string().optional(),
     prorateFirstPeriod: core.serialization.property("prorate_first_period", core.serialization.boolean().optional()),
     prorationBehavior: core.serialization.property("proration_behavior", MigrationProrationBehavior.optional()),
+    purchaseOrder: core.serialization.property("purchase_order", core.serialization.string().optional()),
     requireNoMigration: core.serialization.property("require_no_migration", core.serialization.boolean().optional()),
     scheduledAt: core.serialization.property("scheduled_at", core.serialization.date().optional()),
     sendInvoice: core.serialization.property("send_invoice", core.serialization.boolean().optional()),
     taxId: core.serialization.property("tax_id", TaxIdInput.optional()),
+    taxIds: core.serialization.property("tax_ids", core.serialization.list(TaxIdInput).optional()),
     term: PlanVersionTerm.optional(),
     trialEnd: core.serialization.property("trial_end", core.serialization.date().optional()),
     trialEndBehavior: core.serialization.property("trial_end_behavior", BillingSubscriptionTrialEndSetting.optional()),
@@ -66,6 +71,7 @@ export declare namespace PublishPlanVersionRequestBody {
         billing_entity_id?: string | null;
         billing_start_date?: string | null;
         collection_method?: BillingCollectionMethod.Raw | null;
+        collector?: Collector.Raw | null;
         coupon_external_id?: string | null;
         custom_field_values?: CheckoutFieldValue.Raw[] | null;
         customer_email?: string | null;
@@ -74,15 +80,18 @@ export declare namespace PublishPlanVersionRequestBody {
         end_date?: string | null;
         excluded_company_ids: string[];
         gating_days?: number | null;
+        legal_name?: string | null;
         migration_strategy: PlanVersionMigrationStrategy.Raw;
         payment_gating?: PaymentGating.Raw | null;
         phone?: string | null;
         prorate_first_period?: boolean | null;
         proration_behavior?: MigrationProrationBehavior.Raw | null;
+        purchase_order?: string | null;
         require_no_migration?: boolean | null;
         scheduled_at?: string | null;
         send_invoice?: boolean | null;
         tax_id?: TaxIdInput.Raw | null;
+        tax_ids?: TaxIdInput.Raw[] | null;
         term?: PlanVersionTerm.Raw | null;
         trial_end?: string | null;
         trial_end_behavior?: BillingSubscriptionTrialEndSetting.Raw | null;

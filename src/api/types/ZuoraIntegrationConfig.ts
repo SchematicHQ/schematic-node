@@ -19,8 +19,8 @@ export interface ZuoraIntegrationConfig {
     clientId?: string;
     /** Whether a callout signing secret is set. The secret itself is never returned. */
     hasCalloutSigningSecret: boolean;
-    /** Whether each Zuora child account imports as a child company of its top-level account */
+    /** Whether imports create child companies: one for each Zuora child account at any level, under its top-level account, and one for each subscription_company_key_field value */
     importAccountHierarchy?: boolean;
-    /** The Zuora subscription field whose value keys the child company a subscription imports as; absent when subscriptions import onto their account's company */
+    /** The Zuora subscription field whose value keys the child company a subscription imports onto. Applies only when import_account_hierarchy is true; otherwise subscriptions import onto their account's company. */
     subscriptionCompanyKeyField?: string;
 }

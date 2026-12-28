@@ -7,7 +7,9 @@ export interface BillingSettingsResponseData {
     businessDetails?: Schematic.BusinessDetailsResponseData;
     defaultCollector: Schematic.Collector;
     defaultProviderType?: Schematic.BillingProviderType;
-    /** Where a payer's reply to an invoice email goes. Null until set, and Schematic sends no invoice email while it is null. */
+    /** Who Schematic emails each invoice it finalizes to: the billing email on the invoice, or no one. */
+    invoiceEmailMode: Schematic.InvoiceEmailMode;
+    /** Where a payer's reply to an invoice email goes. Null until set. */
     invoiceReplyToEmail?: string;
     /** Printed under the total of each invoice Schematic issues. Null until set. */
     paymentInstructions?: string;
