@@ -10,8 +10,8 @@ export const CreditsCreditPurchaseSuccess: core.serialization.ObjectSchema<
     serializers.CreditsCreditPurchaseSuccess.Raw,
     Schematic.CreditsCreditPurchaseSuccess
 > = core.serialization.object({
-    bundleId: core.serialization.property("bundle_id", core.serialization.string()),
-    bundleName: core.serialization.property("bundle_name", core.serialization.string()),
+    bundleId: core.serialization.property("bundle_id", core.serialization.string().optional()),
+    bundleName: core.serialization.property("bundle_name", core.serialization.string().optional()),
     company: CreditsWebhookCompanySummary.optional(),
     credit: CreditsWebhookCreditSummary.optional(),
     grantIds: core.serialization.property("grant_ids", core.serialization.list(core.serialization.string())),
@@ -20,8 +20,8 @@ export const CreditsCreditPurchaseSuccess: core.serialization.ObjectSchema<
 
 export declare namespace CreditsCreditPurchaseSuccess {
     export interface Raw {
-        bundle_id: string;
-        bundle_name: string;
+        bundle_id?: string | null;
+        bundle_name?: string | null;
         company?: CreditsWebhookCompanySummary.Raw | null;
         credit?: CreditsWebhookCreditSummary.Raw | null;
         grant_ids: string[];

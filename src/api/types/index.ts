@@ -402,6 +402,7 @@ export * from "./IntegrationType";
 export * from "./IntegrationWebhookUrlResponseData";
 export * from "./InvoiceCollectionState";
 export * from "./InvoiceDocumentState";
+export * from "./InvoiceEmailMode";
 export * from "./InvoiceLineKind";
 export * from "./InvoiceRequestBody";
 export * from "./InvoiceResponseData";
