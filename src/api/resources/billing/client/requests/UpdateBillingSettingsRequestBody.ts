@@ -12,7 +12,9 @@ export interface UpdateBillingSettingsRequestBody {
     defaultCollector?: Schematic.Collector;
     /** The provider that bills new plans and contracts when nothing else names one. Stripe needs a Stripe connection that bills, and Schematic needs Schematic Billing on. Send null to use the connected provider. */
     defaultProviderType?: Schematic.BillingProviderType;
-    /** Where a payer's reply to an invoice email goes. Schematic sends no invoice email until it is set. Send null to clear it. */
+    /** Who Schematic emails each invoice it finalizes to. customer sends it to the billing email on the invoice and needs invoice_reply_to_email. none sends no invoice email. Left out, it stays as it is. */
+    invoiceEmailMode?: Schematic.InvoiceEmailMode;
+    /** Where a payer's reply to an invoice email goes. Send null to clear it, which needs invoice_email_mode to be none. */
     invoiceReplyToEmail?: string;
     /** Free text printed under the total of each invoice Schematic issues, such as bank details. Send null to clear it. */
     paymentInstructions?: string;

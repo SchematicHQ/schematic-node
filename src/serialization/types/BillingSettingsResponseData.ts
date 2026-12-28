@@ -6,6 +6,7 @@ import type * as serializers from "../index";
 import { BillingProviderType } from "./BillingProviderType";
 import { BusinessDetailsResponseData } from "./BusinessDetailsResponseData";
 import { Collector } from "./Collector";
+import { InvoiceEmailMode } from "./InvoiceEmailMode";
 
 export const BillingSettingsResponseData: core.serialization.ObjectSchema<
     serializers.BillingSettingsResponseData.Raw,
@@ -14,6 +15,7 @@ export const BillingSettingsResponseData: core.serialization.ObjectSchema<
     businessDetails: core.serialization.property("business_details", BusinessDetailsResponseData.optional()),
     defaultCollector: core.serialization.property("default_collector", Collector),
     defaultProviderType: core.serialization.property("default_provider_type", BillingProviderType.optional()),
+    invoiceEmailMode: core.serialization.property("invoice_email_mode", InvoiceEmailMode),
     invoiceReplyToEmail: core.serialization.property("invoice_reply_to_email", core.serialization.string().optional()),
     paymentInstructions: core.serialization.property("payment_instructions", core.serialization.string().optional()),
     schematicBillingEnabled: core.serialization.property("schematic_billing_enabled", core.serialization.boolean()),
@@ -24,6 +26,7 @@ export declare namespace BillingSettingsResponseData {
         business_details?: BusinessDetailsResponseData.Raw | null;
         default_collector: Collector.Raw;
         default_provider_type?: BillingProviderType.Raw | null;
+        invoice_email_mode: InvoiceEmailMode.Raw;
         invoice_reply_to_email?: string | null;
         payment_instructions?: string | null;
         schematic_billing_enabled: boolean;

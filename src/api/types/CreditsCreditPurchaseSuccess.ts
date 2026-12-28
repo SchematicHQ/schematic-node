@@ -3,8 +3,8 @@
 import type * as Schematic from "../index";
 
 export interface CreditsCreditPurchaseSuccess {
-    bundleId: string;
-    bundleName: string;
+    bundleId?: string;
+    bundleName?: string;
     company?: Schematic.CreditsWebhookCompanySummary;
     credit?: Schematic.CreditsWebhookCreditSummary;
     grantIds: string[];

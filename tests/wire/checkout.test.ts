@@ -4240,8 +4240,10 @@ describe("CheckoutClient", () => {
                     },
                 ],
                 email: "email",
+                invoiced: true,
                 legal_name: "legal_name",
                 phone: "phone",
+                purchase_order: "purchase_order",
                 tax_ids: [{ country: "country", id: "id", type: "type", value: "value" }],
             },
             params: { key: "value" },
@@ -4282,8 +4284,10 @@ describe("CheckoutClient", () => {
                     },
                 ],
                 email: "email",
+                invoiced: true,
                 legalName: "legal_name",
                 phone: "phone",
+                purchaseOrder: "purchase_order",
                 taxIds: [
                     {
                         country: "country",
@@ -4405,8 +4409,10 @@ describe("CheckoutClient", () => {
                     },
                 ],
                 email: "email",
+                invoiced: true,
                 legal_name: "legal_name",
                 phone: "phone",
+                purchase_order: "purchase_order",
                 tax_ids: [{ country: "country", id: "id", type: "type", value: "value" }],
             },
             params: { key: "value" },
@@ -4455,8 +4461,10 @@ describe("CheckoutClient", () => {
                     },
                 ],
                 email: "email",
+                invoiced: true,
                 legalName: "legal_name",
                 phone: "phone",
+                purchaseOrder: "purchase_order",
                 taxIds: [
                     {
                         country: "country",

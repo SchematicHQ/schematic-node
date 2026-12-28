@@ -7,7 +7,11 @@ export interface CompanyBillingDetailsView {
     checkoutSettings: Schematic.CompanyBillingCheckoutSettings;
     customFields: Schematic.CheckoutFieldWithValue[];
     email?: string;
+    /** Whether the company has been sent an invoice, by Schematic or by Stripe. Drafts and upcoming previews don't count. */
+    invoiced: boolean;
     legalName?: string;
     phone?: string;
+    /** The purchase order on the company's default billing profile, printed on every invoice. */
+    purchaseOrder?: string;
     taxIds: Schematic.CompanyTaxIdView[];
 }

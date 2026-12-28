@@ -1,7 +1,7 @@
 {
     "cliVersion": "5.215.1",
     "generatorName": "fernapi/fern-typescript-node-sdk",
-    "generatorVersion": "3.110.1",
+    "generatorVersion": "3.111.0",
     "generatorConfig": {
         "allowCustomFetcher": true,
         "includeApiReference": true,
@@ -39,7 +39,8 @@
                 "sharp": "^0.35.4",
                 "undici": "7.30.1",
                 "glob": "14.0.6",
-                "test-exclude": "8.0.0"
+                "test-exclude": "8.0.0",
+                "test-exclude/minimatch": "11.0.20"
             },
             "scripts": {
                 "build": "node build.js",
@@ -59,10 +60,10 @@
             ]
         }
     },
-    "originGitCommit": "5d9e22eb8ea4ef9ca60de9000c833771615b8cf7",
+    "originGitCommit": "1b5fc52db6665ee5c24fde1464e5bc975ee0be22",
     "originGitCommitIsDirty": false,
     "invokedBy": "ci",
-    "requestedVersion": "1.6.16",
+    "requestedVersion": "1.6.17",
     "ciProvider": "github",
-    "sdkVersion": "1.6.16"
+    "sdkVersion": "1.6.17"
 }
